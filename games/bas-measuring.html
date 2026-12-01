@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game</title>
+<style>:root{--red:#6B3226;--green:#3C6255;--tan:#D9C4A3;--cream:#F3ECE1;--ink:#2B2118;--muted:#6E6255;--gold:#C47A2C;--ok:#2f7a3e;--bad:#a33a2a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.4;overflow-x:hidden}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.band{background:var(--green);color:#fff;padding:18px 14px 14px;border-bottom:5px solid var(--red)}
+.band .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);font-weight:700}
+.band h1{font-size:30px;line-height:1.15;margin-top:4px}
+.band p{margin:6px 0 0;color:#e9e2d4}
+.card{background:#fff;border:1px solid var(--tan);border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid #b9a888;border-radius:8px;background:#fff;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-block;font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;background:var(--red);color:#fff;margin:6px 6px 0 0}
+.btn.alt{background:var(--green)}
+.btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
+.small{font-size:14px;color:var(--muted)}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:4px}
+.err{color:var(--bad);font-weight:700;min-height:1.2em}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--red);color:#fff;padding:8px 14px;font-weight:700;position:sticky;top:0;z-index:5}
+.hud .rd{font-family:Cambria,Georgia,serif;font-size:17px}
+.hud .sc{background:var(--gold);border-radius:20px;padding:3px 12px;white-space:nowrap}
+.bar{height:7px;background:var(--tan)}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.qnum{color:var(--green);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.prompt{font-family:Cambria,Georgia,serif;font-size:21px;margin:4px 0 10px}
+.media{text-align:center;margin:6px 0 12px}
+.media img{max-width:100%;max-height:300px;border-radius:8px;border:1px solid var(--tan);background:#fff}
+.media svg{width:100%;height:auto;display:block}
+.opts{display:grid;grid-template-columns:1fr;gap:9px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{font:inherit;text-align:left;background:var(--cream);border:2px solid var(--tan);border-radius:9px;padding:12px 14px;cursor:pointer;color:var(--ink);min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt.img{padding:6px;text-align:center;background:#fff}
+.opt.img img{width:100%;height:130px;object-fit:contain;display:block}
+.opt.right{border-color:var(--ok);background:#e3f1e5}
+.opt.wrong{border-color:var(--bad);background:#f7e1dc}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-left:6px solid var(--green);background:var(--cream);padding:10px 12px;border-radius:6px}
+.fb.no{border-left-color:var(--bad)}
+.fb b.v{font-family:Cambria,Georgia,serif;font-size:18px}
+.fb .ref{display:block;color:var(--muted);font-style:italic;font-size:14px;margin-top:4px}
+.order-pool,.order-ans{display:flex;flex-direction:column;gap:7px}
+.order-ans{min-height:50px;border:2px dashed var(--tan);border-radius:9px;padding:8px;margin:8px 0;background:#fffdf8}
+.order-ans .opt::before{content:attr(data-n) ". ";color:var(--green);font-weight:700}
+.sumrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--tan);padding:7px 0}
+.big{font-family:Cambria,Georgia,serif;font-size:44px;color:var(--red);line-height:1}
+#cert{background:#fff;border:6px double var(--red);padding:22px;text-align:center;border-radius:4px}
+#cert .kick{color:var(--green);letter-spacing:.14em;font-size:12px;font-weight:700;text-transform:uppercase}
+#cert h2{font-size:28px;margin:4px 0 6px}
+#cert .nm{font-family:Cambria,Georgia,serif;font-size:30px;color:var(--red);border-bottom:2px solid var(--tan);display:inline-block;padding:0 16px 2px;margin:6px 0}
+#cert table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;text-align:left}
+#cert td,#cert th{border:1px solid var(--tan);padding:6px 8px}
+#cert th{background:var(--cream)}
+.code{font-family:Consolas,"Courier New",monospace;font-size:26px;letter-spacing:.12em;color:var(--green);font-weight:700}
+.tag{display:inline-block;background:var(--cream);border:1px solid var(--tan);border-radius:14px;padding:2px 10px;margin:2px;font-size:14px}
+.flash{perspective:1000px}
+.fcard{background:#fff;border:2px solid var(--tan);border-radius:12px;padding:12px;text-align:center;min-height:330px;cursor:pointer}
+.fcard img{max-width:100%;max-height:260px}
+.fcard .back h3{font-size:28px;color:var(--red);margin:20px 0 6px}
+@media (max-width:480px){.band h1{font-size:25px}.prompt{font-size:19px}.opt.img img{height:105px}.row2{grid-template-columns:1fr}.big{font-size:38px}}
+@media print{
+ body{background:#fff}
+ body *{visibility:hidden}
+ #cert,#cert *{visibility:visible}
+ #cert{position:absolute;left:0;top:0;width:100%;border-color:#6B3226}
+ .noprint{display:none!important}
+}
+</style>
+</head>
+<body>
+<section class="screen" id="home">
+  <div class="band"><div class="wrap" style="padding:0 0 0 0"><div class="kick" id="gkick"></div><h1 id="gtitle"></h1><p id="gsub"></p></div></div>
+  <div class="wrap">
+    <div class="card">
+      <div class="row2"><div><label for="fn">First name</label><input id="fn" autocomplete="given-name"></div><div><label for="ln">Last name</label><input id="ln" autocomplete="family-name"></div></div>
+      <label for="per">Class period</label>
+      <select id="per"><option value="">Pick one</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+      <div class="err" id="serr"></div>
+      <button class="btn" id="startbtn">Start the challenge</button>
+      <button class="btn alt" id="studybtn" hidden>Study with flash cards</button>
+      <p class="small" id="best"></p>
+    </div>
+    <div class="card"><h3 style="color:var(--red)">How it works</h3><div id="ghow"></div></div>
+    <div style="text-align:right"><button class="link" id="tlink">Teacher check</button></div>
+  </div>
+</section>
+<section class="screen" id="play" hidden>
+  <div class="hud"><span class="rd" id="hrd"></span><span class="sc" id="hsc"></span></div>
+  <div class="bar"><i id="hbar"></i></div>
+  <div class="wrap" id="stage"></div>
+</section>
+<section class="screen" id="done" hidden>
+  <div class="wrap">
+    <div id="cert"></div>
+    <div class="noprint" style="margin-top:10px">
+      <button class="btn" id="print">Print / Save as PDF</button>
+      <button class="btn ghost" id="again">Play again</button>
+    </div>
+  </div>
+</section>
+<section class="screen" id="study" hidden>
+  <div class="wrap"><button class="btn ghost" id="sback">Back to start</button><div id="studybox"></div></div>
+</section>
+<section class="screen" id="teach" hidden>
+  <div class="wrap"><div class="card">
+    <h2 style="color:var(--red)">Teacher check</h2>
+    <label for="tpin">PIN</label><input id="tpin" type="password" inputmode="numeric">
+    <div class="err" id="tpinerr"></div><button class="btn" id="tunlock">Unlock</button>
+    <div id="tbody" hidden>
+      <p class="small">Type what the certificate shows. The code is rebuilt from these values.</p>
+      <label for="tname">Student name (as on certificate)</label><input id="tname">
+      <div class="row2"><div><label for="tper">Period</label><input id="tper"></div><div><label for="tpct">Percent (number only)</label><input id="tpct" inputmode="numeric"></div></div>
+      <div class="row2"><div><label for="tdate">Date (YYYY-MM-DD)</label><input id="tdate"></div><div><label for="tmin">Minutes played</label><input id="tmin" inputmode="numeric"></div></div>
+      <label for="tcode">Completion code</label><input id="tcode">
+      <button class="btn alt" id="tcheck">Check code</button>
+      <p id="tres" style="font-weight:700"></p>
+    </div>
+    <button class="btn ghost" id="tback">Back</button>
+  </div></div>
+</section>
+<script>// lengths are counted in sixteenths of an inch
+function red(r){var n=r,d=16;while(n>0&&n%2===0){n/=2;d/=2}return [n,d]}
+function fmt(s){var w=Math.floor(s/16),r=s%16;if(!r)return w+'"';var f=red(r);return (w?w+" ":"")+f[0]+"/"+f[1]+'"'}
+function fmtRaw(s){var w=Math.floor(s/16),r=s%16;return (w?w+" ":"")+r+'/16"'}
+function X(s){return 20+s*100/16}
+function ruler(L,extra){
+  var w=L*100+40,h='<svg viewBox="0 0 '+w+' 132" role="img" aria-label="ruler">';
+  h+=extra.under||"";
+  h+='<rect x="8" y="50" width="'+(w-16)+'" height="80" rx="4" fill="#f4dd8a" stroke="#8a6d1f"/>';
+  for(var s=0;s<=L*16;s++){var len=s%16===0?44:s%8===0?33:s%4===0?25:s%2===0?18:11;var sw=s%16===0?2.2:1.3;
+    h+='<line x1="'+X(s)+'" y1="50" x2="'+X(s)+'" y2="'+(50+len)+'" stroke="#2B2118" stroke-width="'+sw+'"/>';
+    if(s%16===0&&s>0)h+='<text x="'+X(s)+'" y="118" font-size="22" text-anchor="middle" font-family="Arial" fill="#2B2118">'+(s/16)+'</text>';}
+  h+='<text x="16" y="124" font-size="11" font-family="Arial" fill="#6E6255">INCHES</text>';
+  h+=extra.over||"";
+  return h+'</svg>';
+}
+function board(s){return {under:'<rect x="'+X(0)+'" y="10" width="'+(X(s)-X(0))+'" height="38" fill="#c8955c" stroke="#6B3226" stroke-width="2"/><line x1="'+X(0)+'" y1="22" x2="'+X(s)+'" y2="22" stroke="#a8743f"/><line x1="'+X(0)+'" y1="35" x2="'+X(s)+'" y2="35" stroke="#a8743f"/>',over:'<line x1="'+X(s)+'" y1="8" x2="'+X(s)+'" y2="100" stroke="#a33a2a" stroke-width="2.5" stroke-dasharray="5 3"/>'}}
+function points(a,b){function p(s,l){return '<line x1="'+X(s)+'" y1="30" x2="'+X(s)+'" y2="98" stroke="#a33a2a" stroke-width="2.5"/><circle cx="'+X(s)+'" cy="18" r="14" fill="#3C6255"/><text x="'+X(s)+'" y="24" font-size="17" font-weight="bold" text-anchor="middle" fill="#fff" font-family="Arial">'+l+'</text>'}return {over:p(a,"A")+p(b,"B")}}
+function numOpts(ans,lo,hi,extraWrong){
+  var o=[{html:fmt(ans),correct:true}],seen={};seen[fmt(ans)]=1;
+  (extraWrong||[]).concat([ans+1,ans-1,ans+2,ans-2,ans+16,ans-16,ans+4,ans-4]).forEach(function(c){
+    var v=typeof c==="object"?c:{s:c};var t=v.t||fmt(v.s);if(o.length>=4||seen[t])return;if(v.s!==undefined&&(v.s<lo||v.s>hi))return;seen[t]=1;o.push({html:t,miss:v.miss||""})});
+  return o;
+}
+function readQ(s){
+  var r=s%16,w=Math.floor(s/16),wr=[];
+  if(r&&r%2===0)wr.push({t:fmtRaw(s),miss:"Right spot, but you have to reduce the fraction."});
+  wr.push({s:s+16,miss:"Check the whole number: it is the last inch mark the board passes."});
+  if(s-16>0)wr.push({s:s-16,miss:"Check the whole number: it is the last inch mark the board passes."});
+  wr.push({s:s+1,miss:"You were off by one mark (1/16)."});wr.push({s:s-1,miss:"You were off by one mark (1/16)."});
+  var o=numOpts(s,1,47,U.shuffle(wr).sort(function(a,b){return (a.t?0:1)-(b.t?0:1)}));
+  var why="The board passes the <b>"+w+"</b> inch mark"+(w?"":" (zero)")+". Count <b>"+r+"</b> marks past it: "+r+"/16"+(r%2===0&&r?", which reduces to "+red(r)[0]+"/"+red(r)[1]:"")+". Answer: <b>"+fmt(s)+"</b>";
+  return {prompt:"How long is the board?",media:ruler(3,board(s)),options:o,why:why,ref:"Using a Ruler, slides 9 to 14"};
+}
+var STAT1=[
+ {prompt:"On a 1/16 inch ruler, how many marks are there in one inch?",options:[{html:"16",correct:true},{html:"8"},{html:"10"},{html:"12"}],why:"Each mark is a 16th of an inch, so 16 is the bottom number of your fraction.",ref:"Using a Ruler, slides 5 and 11"},
+ {prompt:"A ruler has no label. You count 10 dashes between the numbers. What units is it in?",options:[{html:"Centimeters",correct:true},{html:"Inches"},{html:"Feet"},{html:"Eighths"}],why:"10 dashes means centimeters. 8 or 16 dashes means inches.",ref:"Using a Ruler, slide 9"},
+ {prompt:"The longest marks on the inch side of a ruler are the...",options:[{html:"Inch marks (your whole number)",correct:true},{html:"Half inch marks"},{html:"Sixteenth marks"},{html:"Centimeter marks"}],why:"The longest marks are the inch marks. The last one the object passes is your whole number.",ref:"Using a Ruler, slide 10"},
+ {prompt:"You count the lines from the last whole number to the end of the object. That count is the ___ of your fraction.",options:[{html:"Top number",correct:true},{html:"Bottom number"},{html:"Whole number"},{html:"Units label"}],why:"The count of lines past the last inch mark is the top number. The marks in one inch are the bottom number.",ref:"Using a Ruler, slide 12"},
+ {prompt:"Which of these is NOT a way to label inches?",options:[{html:"An apostrophe ( ' )",correct:true},{html:"in."},{html:"Quotation marks ( \" )"},{html:"inches"}],why:"An apostrophe means feet, not inches. Inches, in., and quotation marks all mean the same thing.",ref:"Using a Ruler, slide 14"},
+ {prompt:"Which measuring system is based on inches and feet?",options:[{html:"The English System",correct:true},{html:"The Metric System"},{html:"The Decimal System"},{html:"The Scientific System"}],why:"The English System uses inches and feet and is used by the U.S. and England.",ref:"Using a Ruler, slide 4"},
+ {prompt:"Which system is used in science because it is easier with calculators and a little more accurate?",options:[{html:"The Metric System",correct:true},{html:"The English System"},{html:"The Foot System"},{html:"The Fraction System"}],why:"The Metric System is based on centimeters and is used scientifically.",ref:"Using a Ruler, slide 4"},
+ {prompt:"When reducing a fraction, you keep dividing the top and bottom by two until...",options:[{html:"The top number is odd",correct:true},{html:"The bottom number is odd"},{html:"The top number is zero"},{html:"Both numbers are even"}],why:"Keep dividing both numbers by two until the top number is an odd number.",ref:"Using a Ruler, slide 13"},
+ {prompt:"Why do you need a units label on your measurement?",options:[{html:"Without a label it is just a fraction, not a measurement",correct:true},{html:"It makes the number smaller"},{html:"It reduces the fraction"},{html:"Labels are only for metric"}],why:"Without a label it is just a fraction, not a measurement.",ref:"Using a Ruler, slide 14"},
+ {prompt:"On your folded model ruler, the very first fold makes the mark in the middle. What is it labeled?",options:[{html:"1/2",correct:true},{html:"1/4"},{html:"1/8"},{html:"1"}],why:"The first fold splits the inch in half, so the middle line is labeled 1/2.",ref:"Ruler Foldable, slide 6"},
+ {prompt:"After four folds, your model ruler is divided into how many sections?",options:[{html:"16",correct:true},{html:"8"},{html:"4"},{html:"32"}],why:"Each fold doubles the sections: 2, 4, 8, then 16. Those are your 16ths.",ref:"Ruler Foldable, slide 13"}
+];
+function reduceQs(){
+  return U.pick([2,4,6,8,10,12,14],3).map(function(r){
+    var c=red(r),ans=c[0]+"/"+c[1];
+    var pool=["1/8","1/4","3/8","1/2","5/8","3/4","7/8","3/16","5/16","7/16","2/8","6/8"].filter(function(x){return x!==ans});
+    var wr=[r+"/8",c[0]+"/16"].filter(function(x){return x!==ans&&pool.indexOf(x)<0});
+    var opts=[{html:ans,correct:true}];wr.concat(U.shuffle(pool)).forEach(function(x){if(opts.length<4&&!opts.some(function(o){return o.html===x}))opts.push({html:x})});
+    return {prompt:"Reduce <b>"+r+"/16</b> to lowest terms.",options:opts,why:"Divide the top and bottom by 2 until the top is odd: "+r+"/16 = <b>"+ans+"</b>.",ref:"Using a Ruler, slides 6 and 13"};
+  });
+}
+var STAT3=[
+ {prompt:"Jump-a-Peg: your board is 5 3/4\" long. Where is the center mark?",options:[{html:"2 7/8\"",correct:true},{html:"2 3/4\""},{html:"2 5/8\""},{html:"3\""}],why:"Half of 5 3/4\" is 2 7/8\" (5 3/4 = 92/16, half is 46/16 = 2 14/16 = 2 7/8).",ref:"Jump-a-Peg Game Project, step 3 (lesson p. 20)"},
+ {prompt:"Tic-Tac-Toe: the board is 4\" x 4\". You mark points 1\" in from each side and 1\" apart. How many holes do you drill?",options:[{html:"9",correct:true},{html:"16"},{html:"12"},{html:"4"}],why:"Marks at 1\", 2\", and 3\" each way make a 3 by 3 grid: 9 holes.",ref:"Tic-Tac-Toe Game Project, step 4 (lesson p. 18)"},
+ {prompt:"How deep do you drill the peg holes on the game boards?",options:[{html:"1/2\" (not all the way through)",correct:true},{html:"1/4\""},{html:"All the way through"},{html:"1\""}],why:"Drill holes 1/2\" deep. Do NOT drill all the way through the board.",ref:"Game Board Projects, drilling step (lesson pp. 18 and 20)"},
+ {prompt:"Jump-a-Peg: the horizontal lines go at 1/2\", 1 1/2\", 2 1/2\", 3 1/2\". Where is the fifth line?",options:[{html:"4 1/2\"",correct:true},{html:"4\""},{html:"5\""},{html:"4 1/4\""}],why:"The lines are every inch starting at 1/2\", so the fifth is at 4 1/2\".",ref:"Jump-a-Peg Game Project, step 7b (lesson p. 20)"},
+ {prompt:"What is the best way to mark a long straight cut line on a board?",options:[{html:"Measure and mark in several places, then connect the marks with a straight edge",correct:true},{html:"Measure once at one end and draw freehand"},{html:"Eyeball it and cut"},{html:"Mark the center only"}],why:"Measure and mark in several places, then use a straight edge to connect the marks.",ref:"Beginning Woodworking, slide 3"}
+];
+function distQ(){
+  var a=U.rand(1,30),b=U.rand(a+6,62);
+  return {prompt:"How far is it from point <b>A</b> to point <b>B</b>?",media:ruler(4,points(a,b)),options:numOpts(b-a,1,63,[{s:b,miss:"That is where B is from zero. Subtract where A is."}]),why:"A is at "+fmt(a)+" and B is at "+fmt(b)+". "+fmt(b)+" minus "+fmt(a)+" = <b>"+fmt(b-a)+"</b>.",ref:"Practice Reading a Ruler, Extended Practice (lesson p. 13)",topic:"Distance between two points"};
+}
+function centerQ(){
+  var L=U.rand(4,11)*16+U.pick([0,2,4,6,8,10,12,14],1)[0];
+  return {prompt:"You need to mark the center of a board that is <b>"+fmt(L)+"</b> long. Where do you mark?",options:numOpts(L/2,1,400,[{s:L/2+8,miss:"Halve the whole number AND the fraction."}]),why:"Half of "+fmt(L)+" is <b>"+fmt(L/2)+"</b>. Tip: change to 16ths ("+L+"/16), cut in half ("+(L/2)+"/16), then reduce.",ref:"Jump-a-Peg Game Project, finding center (lesson p. 20)",topic:"Finding the center"};
+}
+function wormQ(){
+  var p=[U.rand(10,40),U.rand(10,40),U.rand(10,40)],t=p[0]+p[1]+p[2];
+  return {prompt:"Longest Gummy Worm: you line up three pieces that are <b>"+p.map(fmt).join("</b>, <b>")+"</b>. How long is the whole worm?",options:numOpts(t,1,400),why:"Add them up in 16ths: "+p.join(" + ")+" = "+t+"/16 = <b>"+fmt(t)+"</b>.",ref:"The Longest Gummy Worm activity (lesson p. 14)",topic:"Adding measurements"};
+}
+var GAME={
+ id:"measure",salt:"NPFFA-MEASURE-v1",ppq:10,
+ kicker:"Basic Ag Science • Measuring",
+ title:"Read the Ruler: Cut List Challenge",
+ sub:"Measure twice, cut once.",
+ how:"<p>3 rounds, 24 questions. The rulers and numbers change every time you play.</p><ul><li><b>Mark Meanings:</b> what the marks mean and how to reduce fractions.</li><li><b>Read the Ruler:</b> measure the board to the nearest 1/16 inch.</li><li><b>Shop Math:</b> distances, centers, and the game board projects.</li></ul><p class='small'>Answers must be reduced. 4/16\" is right on the ruler, but the answer is 1/4\".</p>",
+ scoreText:function(p,c){return c+" clean cuts"},
+ rank:function(p){return p>=95?"Master Measurer":p>=85?"Cut List Pro":p>=70?"Measure Twice":"Back to the Foldable"},
+ right:["Correct!","Dead on.","Measured right.","Clean cut."],
+ wrong:["Not quite.","Off the mark.","Measure again."],
+ rounds:[
+  {name:"Mark Meanings",topic:"Ruler marks and reducing fractions",intro:"What do all those little lines mean? Reduce fractions and remember the steps for reading a ruler.",build:function(){return U.shuffle(reduceQs().concat(U.pick(STAT1,4)))}},
+  {name:"Read the Ruler",topic:"Reading a ruler to 1/16 inch",intro:"The board starts at zero. Find where it ends. Whole number first, then count the 16ths, then reduce.",build:function(){
+    var used={},out=[];while(out.length<10){var s=U.rand(3,47);if(s%16===0||used[s])continue;if(out.length<5&&s%2===0)continue;used[s]=1;out.push(readQ(s))}return U.shuffle(out)}},
+  {name:"Shop Math",topic:"Shop math with measurements",intro:"Put your ruler skills to work: distances, centers, and the game board projects.",build:function(){return [distQ(),distQ(),centerQ(),wormQ()].concat(U.pick(STAT3,3))}}
+ ]
+};
+</script>
+<script>(function(){
+"use strict";
+var G=window.GAME;
+var TEACHER_PIN=G.pin||"0545";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a,n){return shuffle(a).slice(0,n)}
+function rand(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+window.U={esc:esc,shuffle:shuffle,pick:pick,rand:rand};
+var LS={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+var BEST="npffa_best_"+G.id;
+var S=null;
+
+function show(id){var all=document.querySelectorAll(".screen");for(var i=0;i<all.length;i++)all[i].hidden=true;$("#"+id).hidden=false;window.scrollTo(0,0)}
+function pad(n){return (n<10?"0":"")+n}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function normName(s){return String(s).toLowerCase().replace(/[^a-z]/g,"")}
+var ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
+function makeCode(name,period,pct,date,mins){
+  var h=fnv(G.salt+"|"+normName(name)+"|"+String(period).trim().toLowerCase()+"|"+pct+"|"+date+"|"+mins);
+  var out="";for(var i=0;i<6;i++){out+=ALPH[h%ALPH.length];h=Math.floor(h/ALPH.length)}
+  return out.slice(0,3)+"-"+out.slice(3);
+}
+window.__makeCode=makeCode;
+
+/* ---------- start screen ---------- */
+function renderBest(){
+  var b=null;try{b=JSON.parse(LS.get(BEST)||"null")}catch(e){b=null}
+  $("#best").textContent=b?("Best score on this device: "+b.pct+"% ("+b.name+")"):"No score saved on this device yet.";
+}
+function start(){
+  var f=$("#fn").value.trim(),l=$("#ln").value.trim(),p=$("#per").value;
+  if(!f||!l){$("#serr").textContent="Enter your first and last name.";return}
+  if(!p){$("#serr").textContent="Pick your class period.";return}
+  $("#serr").textContent="";
+  var qs=[];G.rounds.forEach(function(r,ri){var list=r.build();list.forEach(function(q){q.round=ri;q.topic=q.topic||r.topic;qs.push(q)})});
+  S={name:f+" "+l,period:p,qs:qs,i:0,correct:0,pts:0,t0:Date.now(),byRound:G.rounds.map(function(){return {c:0,n:0}}),missed:{}};
+  qs.forEach(function(q){S.byRound[q.round].n++});
+  roundIntro(0);
+}
+function hud(){
+  var q=S.qs[Math.min(S.i,S.qs.length-1)];
+  $("#hrd").textContent="Round "+(q.round+1)+": "+G.rounds[q.round].name;
+  $("#hsc").textContent=G.scoreText(S.pts,S.correct);
+  $("#hbar").style.width=(100*S.i/S.qs.length)+"%";
+}
+function roundIntro(ri){
+  show("play");hud();
+  var r=G.rounds[ri];
+  $("#stage").innerHTML='<div class="card"><div class="qnum">Round '+(ri+1)+' of '+G.rounds.length+'</div><h2 style="color:var(--red);margin:4px 0 8px">'+esc(r.name)+'</h2><p>'+r.intro+'</p><p class="small">'+S.byRound[ri].n+' questions</p><button class="btn" id="go">Start round</button></div>';
+  $("#go").onclick=function(){ask()};
+}
+function ask(){
+  var q=S.qs[S.i];hud();
+  var h='<div class="card"><div class="qnum">Question '+(S.i+1)+' of '+S.qs.length+'</div><div class="prompt">'+q.prompt+'</div>';
+  if(q.media)h+='<div class="media">'+q.media+'</div>';
+  if(q.type==="order"){
+    h+='<div class="small">Tap the items in the correct order. Tap an item in your list to take it back out.</div><div class="order-ans" id="oa"></div><div class="order-pool" id="op"></div><button class="btn" id="chk" disabled>Check order</button>';
+  }else{
+    var img=q.layout==="img";
+    q._opts=q.keep?q.options.slice():shuffle(q.options);
+    h+='<div class="opts'+((img||q.layout==="two")?" two":"")+'" id="opts">';
+    q._opts.forEach(function(o,k){h+='<button class="opt'+(img?" img":"")+'" data-k="'+k+'">'+o.html+'</button>'});
+    h+='</div>';
+  }
+  h+='<div id="fbx"></div></div>';
+  $("#stage").innerHTML=h;
+  if(q.type==="order")setupOrder(q);
+  else{var bs=document.querySelectorAll("#opts .opt");for(var i=0;i<bs.length;i++)bs[i].onclick=function(){answerMC(q,+this.getAttribute("data-k"))}}
+}
+function setupOrder(q){
+  var pool=shuffle(q.items.map(function(t,i){return {t:t,i:i}}));var ans=[];
+  // make sure it does not start already solved
+  var tries=0;while(pool.every(function(p,k){return p.i===k})&&tries++<10)pool=shuffle(pool);
+  function draw(){
+    $("#op").innerHTML=pool.map(function(p,k){return '<button class="opt" data-k="'+k+'">'+p.t+'</button>'}).join("");
+    $("#oa").innerHTML=ans.length?ans.map(function(p,k){return '<button class="opt" data-n="'+(k+1)+'" data-k="'+k+'">'+p.t+'</button>'}).join(""):'<span class="small">Your order shows here.</span>';
+    var a=document.querySelectorAll("#op .opt");for(var i=0;i<a.length;i++)a[i].onclick=function(){ans.push(pool.splice(+this.getAttribute("data-k"),1)[0]);draw()};
+    var b=document.querySelectorAll("#oa .opt");for(var j=0;j<b.length;j++)b[j].onclick=function(){pool.push(ans.splice(+this.getAttribute("data-k"),1)[0]);draw()};
+    $("#chk").disabled=pool.length>0;
+  }
+  draw();
+  $("#chk").onclick=function(){
+    var ok=ans.every(function(p,k){return p.i===k});
+    var all=document.querySelectorAll("#oa .opt,#op .opt");for(var i=0;i<all.length;i++)all[i].disabled=true;
+    var b=document.querySelectorAll("#oa .opt");for(var j=0;j<b.length;j++)b[j].className+=(ans[j].i===j?" right":" wrong");
+    $("#chk").style.display="none";
+    var why=(q.why?q.why+"<br>":"")+"<b>Correct order:</b> "+q.items.map(function(t,k){return (k+1)+". "+t}).join(" &nbsp; ");
+    feedback(q,ok,why);
+  };
+}
+function answerMC(q,k){
+  var bs=document.querySelectorAll("#opts .opt");
+  for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(q._opts[i].correct)bs[i].className+=" right"}
+  var ok=!!q._opts[k].correct;if(!ok)bs[k].className+=" wrong";
+  var why=q.why;if(!ok&&q._opts[k].miss)why=q._opts[k].miss+" "+why;
+  feedback(q,ok,why);
+}
+function feedback(q,ok,why){
+  S.byRound[q.round].c+=ok?1:0;
+  if(ok){S.correct++;S.pts+=G.ppq}else{S.missed[q.topic]=(S.missed[q.topic]||0)+1}
+  hud();
+  var last=S.i===S.qs.length-1;var endRound=last||S.qs[S.i+1].round!==q.round;
+  $("#fbx").innerHTML='<div class="fb'+(ok?"":" no")+'"><b class="v">'+(ok?pickMsg(G.right):pickMsg(G.wrong))+'</b><div>'+why+'</div><span class="ref">Source: '+esc(q.ref)+'</span></div><button class="btn alt" id="nx">'+(last?"See my results":(endRound?"Finish round":"Next"))+'</button>';
+  $("#nx").onclick=function(){
+    S.i++;
+    if(last)finish();
+    else if(endRound)roundSummary(q.round);
+    else ask();
+  };
+  $("#nx").focus();
+}
+function pickMsg(a){return a[Math.floor(Math.random()*a.length)]}
+function roundSummary(ri){
+  var r=S.byRound[ri];
+  $("#hbar").style.width=(100*S.i/S.qs.length)+"%";
+  $("#stage").innerHTML='<div class="card" style="text-align:center"><div class="qnum">Round '+(ri+1)+' complete</div><div class="big">'+r.c+' / '+r.n+'</div><p>'+esc(G.rounds[ri].name)+'</p><button class="btn" id="nr">Next round</button></div>';
+  $("#nr").onclick=function(){roundIntro(ri+1)};
+}
+function finish(){
+  var total=S.qs.length,pct=Math.round(100*S.correct/total);
+  var mins=Math.max(1,Math.round((Date.now()-S.t0)/60000));
+  var now=new Date(),date=ymd(now);
+  var code=makeCode(S.name,S.period,pct,date,mins);
+  var b=null;try{b=JSON.parse(LS.get(BEST)||"null")}catch(e){}
+  if(!b||pct>b.pct)LS.set(BEST,JSON.stringify({pct:pct,name:S.name}));
+  var rows=G.rounds.map(function(r,ri){var x=S.byRound[ri];var p=x.n?Math.round(100*x.c/x.n):0;return '<tr><td>'+esc(r.name)+'</td><td>'+x.c+' / '+x.n+'</td><td>'+(p>=80?"Solid":"Review: "+esc(r.topic))+'</td></tr>'}).join("");
+  var miss=Object.keys(S.missed);
+  var time=now.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+  show("done");
+  $("#cert").innerHTML='<div class="kick">North Paulding FFA &bull; Basic Agriculture Science</div><h2>'+esc(G.title)+'</h2><div>This certifies that</div><div class="nm">'+esc(S.name)+'</div><div>Period '+esc(S.period)+'</div>'+
+   '<div style="margin:12px 0"><span class="big">'+pct+'%</span><div>'+S.correct+' of '+total+' correct &bull; '+esc(G.scoreText(S.pts,S.correct))+'</div><div style="color:var(--green);font-weight:700;font-family:Cambria,Georgia,serif;font-size:20px">'+esc(G.rank(pct))+'</div></div>'+
+   '<table><tr><th>Round</th><th>Score</th><th>Status</th></tr>'+rows+'</table>'+
+   (miss.length?'<div class="small" style="text-align:left"><b>Topics to review:</b> '+miss.map(function(m){return '<span class="tag">'+esc(m)+'</span>'}).join(" ")+'</div>':'<div class="small">No misses. Nice work.</div>')+
+   '<div style="margin-top:12px" class="small">'+date+' at '+esc(time)+' &bull; '+mins+' min played</div><div class="small">Completion code</div><div class="code">'+code+'</div>';
+}
+/* ---------- teacher check ---------- */
+function teacher(){
+  show("teach");$("#tpin").value="";$("#tbody").hidden=true;$("#tres").textContent="";$("#tpinerr").textContent="";
+  $("#tdate").value=ymd(new Date());
+}
+function tUnlock(){if($("#tpin").value.trim()===TEACHER_PIN){$("#tbody").hidden=false;$("#tpinerr").textContent=""}else $("#tpinerr").textContent="Wrong PIN."}
+function tCheck(){
+  var c=makeCode($("#tname").value,$("#tper").value,parseInt($("#tpct").value,10),$("#tdate").value,parseInt($("#tmin").value,10));
+  var typed=$("#tcode").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  var ok=typed===c.replace("-","");
+  $("#tres").innerHTML=ok?'<span style="color:var(--ok)">MATCH. This certificate is genuine.</span>':'<span style="color:var(--bad)">NO MATCH. Check spelling of the name, period, percent, date, and minutes.</span>';
+}
+/* ---------- wire up ---------- */
+document.addEventListener("DOMContentLoaded",function(){
+  document.title=G.title;
+  $("#gkick").textContent=G.kicker;$("#gtitle").textContent=G.title;$("#gsub").innerHTML=G.sub;$("#ghow").innerHTML=G.how;
+  renderBest();
+  $("#startbtn").onclick=start;
+  $("#tlink").onclick=teacher;
+  $("#tunlock").onclick=tUnlock;$("#tcheck").onclick=tCheck;$("#tback").onclick=function(){show("home")};
+  $("#print").onclick=function(){window.print()};
+  $("#again").onclick=function(){renderBest();show("home")};
+  if(G.study){$("#studybtn").hidden=false;$("#studybtn").onclick=function(){show("study");G.study($("#studybox"))};$("#sback").onclick=function(){show("home")}}
+  show("home");
+});
+})();
+</script>
+</body>
+</html>
