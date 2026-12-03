@@ -315,7 +315,7 @@ function makeCode(name,per,pct,date,mins){
 var LCOL=["#6B3226","#3C6255","#C47A2C","#2f6fb0"];
 
 /* lights image swap */
-(function(){var im=new Image();im.onload=function(){var b=$("lightsBar");b.className="lights img";b.appendChild(im);};im.src="photos/holiday/lights.png";})();
+(function(){var im=new Image();im.onload=function(){var b=$("lightsBar");b.style.background="url(photos/holiday/lights.png) repeat-x 0 50%";b.style.backgroundSize="auto 54px";b.style.height="60px";b.style.border="0";};im.src="photos/holiday/lights.png";})();
 /* optional sleigh image */
 var sleighImg=null;(function(){var im=new Image();im.onload=function(){sleighImg=im;};im.src="photos/holiday/sleigh.png";})();
 
@@ -370,12 +370,10 @@ function drawHouse(i){
   if(lit){var cols=["#e74c3c","#2ecc71","#f1c40f","#3498db"];for(var k=0;k<7;k++){ctx.fillStyle=cols[k%4];ctx.beginPath();ctx.arc(x-6+k*(bw+12)/6,y+2,3,0,7);ctx.fill();}}
   if(houseFlash[0]===i&&houseFlash[1]>0){ctx.strokeStyle=houseFlash[2]?"#7CFC00":"#ff4d4d";ctx.lineWidth=4;ctx.strokeRect(x-6,y-bh*0.65,bw+12,bh*1.65+4);}
 }
+function drawDeer(x,y){x-=34;ctx.fillStyle="#8B5A2B";ctx.fillRect(x+34,y-2,24,10);ctx.fillRect(x+54,y-10,8,10);ctx.fillRect(x+36,y+8,3,8);ctx.fillRect(x+52,y+8,3,8);ctx.strokeStyle="#5a3a1a";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+58,y-10);ctx.lineTo(x+54,y-18);ctx.moveTo(x+58,y-10);ctx.lineTo(x+64,y-18);ctx.stroke();ctx.fillStyle="#e74c3c";ctx.beginPath();ctx.arc(x+63,y-6,2.5,0,7);ctx.fill();}
 function drawSleigh(x,y){
-  if(sleighImg){var w=110,h=w*sleighImg.height/sleighImg.width;ctx.drawImage(sleighImg,x-w/2,y-h/2,w,h);return;}
-  // reindeer
-  ctx.fillStyle="#8B5A2B";ctx.fillRect(x+34,y-2,24,10);ctx.fillRect(x+54,y-10,8,10);ctx.fillRect(x+36,y+8,3,8);ctx.fillRect(x+52,y+8,3,8);
-  ctx.strokeStyle="#5a3a1a";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+58,y-10);ctx.lineTo(x+54,y-18);ctx.moveTo(x+58,y-10);ctx.lineTo(x+64,y-18);ctx.stroke();
-  ctx.fillStyle="#e74c3c";ctx.beginPath();ctx.arc(x+63,y-6,2.5,0,7);ctx.fill();
+  if(sleighImg){var w=84,h=w*sleighImg.height/sleighImg.width;drawDeer(x+46,y+4);ctx.strokeStyle="#C47A2C";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+30,y+2);ctx.lineTo(x+48,y+6);ctx.stroke();ctx.drawImage(sleighImg,x-w/2,y-h/2,w,h);return;}
+  drawDeer(x+34,y);
   ctx.strokeStyle="#C47A2C";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+18,y+2);ctx.lineTo(x+36,y+2);ctx.stroke();
   // sleigh body
   ctx.fillStyle="#b3261e";ctx.beginPath();ctx.moveTo(x-30,y-8);ctx.lineTo(x+18,y-8);ctx.quadraticCurveTo(x+24,y+10,x+10,y+12);ctx.lineTo(x-26,y+12);ctx.quadraticCurveTo(x-36,y+4,x-30,y-8);ctx.fill();
