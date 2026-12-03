@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleigh Delivery: Holiday Horticulture | North Paulding FFA</title>
+<style>
+/* ===== Teacher settings ===== */
+:root{
+  --red:#6B3226; --green:#3C6255; --tan:#D9C4A3; --cream:#F3ECE1; --ink:#2B2118; --muted:#6E6255; --gold:#C47A2C;
+  --night:#1E2E36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.4;overflow-x:hidden}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:12px}
+.lights{height:26px;background:repeating-linear-gradient(90deg,transparent 0 14px,#c0392b 14px 24px,transparent 24px 46px,#2e8b57 46px 56px,transparent 56px 78px,#d4a017 78px 88px,transparent 88px 110px,#2f6fb0 110px 120px,transparent 120px 142px);background-size:142px 12px;background-repeat:repeat-x;background-position:0 10px;border-top:3px solid #2B2118}
+.lights.img{background:none;border:0;height:auto}
+.lights.img img{display:block;width:100%;height:auto;max-height:70px;object-fit:cover}
+header.band{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--red);padding:8px 0 10px;margin-bottom:10px}
+header.band .t{flex:1;min-width:0}
+.kicker{color:var(--green);font-weight:bold;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+header.band h1{font-size:28px;color:var(--red);line-height:1.1}
+.deco{width:64px;height:64px;object-fit:contain;flex:none}
+.card{background:#fff;border:1px solid var(--tan);border-radius:10px;padding:14px;margin-bottom:12px}
+.cream{background:var(--cream)}
+label{display:block;font-weight:bold;margin:8px 0 3px}
+input,select{width:100%;padding:10px;font-size:16px;border:1px solid var(--tan);border-radius:6px;background:#fff;font-family:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>div{flex:1;min-width:140px}
+button{font-family:inherit;font-size:16px;cursor:pointer;border-radius:8px;border:0;padding:10px 16px}
+.btn{background:var(--green);color:#fff;font-weight:bold}
+.btn.red{background:var(--red)}
+.btn.gold{background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--tan)}
+.btn:disabled{opacity:.5;cursor:default}
+.small{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+.err{color:#a01e1e;font-weight:bold;margin-top:6px}
+ul.how{margin:6px 0 0 18px;padding:0}
+.hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pill{background:#fff;border:1px solid var(--tan);border-radius:20px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.pill b{color:var(--red)}
+.pill.streak{position:relative}
+.pill.streak img{position:absolute;width:26px;top:-14px;left:-8px;transform:rotate(-20deg)}
+.q{font-family:Cambria,Georgia,serif;font-size:19px;font-weight:bold;margin-bottom:6px}
+.qmeta{font-size:12px;color:var(--green);font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.stage{position:relative;border-radius:10px;overflow:hidden;border:2px solid var(--ink);background:var(--night)}
+canvas{display:block;width:100%;height:260px;touch-action:manipulation}
+.controls{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.controls button{background:var(--ink);color:#fff;font-weight:bold;min-width:70px;padding:12px 14px}
+.controls button.drop{background:var(--red);min-width:120px}
+.answers{display:grid;grid-template-columns:1fr;gap:6px}
+.ans{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--tan);color:var(--ink);padding:8px 10px;border-radius:8px;font-size:16px}
+.ans .L{flex:none;width:28px;height:28px;border-radius:50%;color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;font-family:Cambria,Georgia,serif}
+.ans.good{border-color:#2e7d32;background:#eaf5ea}
+.ans.bad{border-color:#a01e1e;background:#fbeaea}
+.fb{border-left:6px solid var(--green)}
+.fb.no{border-left-color:var(--red)}
+.fb h3{font-size:20px;margin-bottom:4px}
+.fb .std{font-size:13px;color:var(--muted);font-style:italic;margin-top:6px}
+.treebox{display:flex;gap:12px;align-items:center}
+.treebox svg{flex:none}
+/* certificate */
+.cert{border:6px double var(--red);background:#fff;padding:18px;text-align:center;position:relative}
+.cert h2{color:var(--red);font-size:28px}
+.cert .nm{font-family:Cambria,Georgia,serif;font-size:26px;border-bottom:2px solid var(--tan);display:inline-block;padding:0 20px;margin:6px 0}
+.cert table{margin:10px auto;border-collapse:collapse;font-size:15px}
+.cert td{padding:4px 10px;border:1px solid var(--tan);text-align:left}
+.cert td:first-child{background:var(--cream);font-weight:bold}
+.code{font-family:Consolas,"Courier New",monospace;font-size:26px;letter-spacing:3px;color:var(--green);font-weight:bold}
+.cert .corner{position:absolute;width:60px;height:60px;object-fit:contain;top:8px}
+.cert .corner.l{left:8px}.cert .corner.r{right:8px}
+.bd{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.bd td,.bd th{border:1px solid var(--tan);padding:5px 8px;text-align:left}
+.bd th{background:var(--cream)}
+@media (max-width:480px){header.band h1{font-size:22px}.deco{width:44px;height:44px}canvas{height:220px}.q{font-size:17px}}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  #certPrint,#certPrint *{visibility:visible}
+  #certPrint{position:absolute;left:0;top:0;width:100%}
+  .noprint{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="lights" id="lightsBar"></div>
+<div class="wrap">
+<header class="band">
+  <img class="deco" src="photos/holiday/wreath.png" alt="" onerror="this.style.display='none'">
+  <div class="t">
+    <div class="kicker">General Horticulture &bull; Holiday Review</div>
+    <h1>Sleigh Delivery</h1>
+  </div>
+  <img class="deco" src="photos/holiday/tree.png" alt="" onerror="this.style.display='none'">
+</header>
+
+<!-- START -->
+<section id="scrStart">
+  <div class="card">
+    <p style="margin-top:0">Santa's running late and the delivery list is full of horticulture questions. Steer the sleigh over the house that matches the right answer and drop the gift down the chimney. Every right answer lights a house and hangs an ornament on your tree.</p>
+    <ul class="how small">
+      <li>4 rounds, 5 deliveries each (20 total). Questions change every time you play.</li>
+      <li>Move: arrow keys or the &#9664; &#9654; buttons. Drop: space bar or the DROP button. Or just tap a house.</li>
+      <li>3 in a row earns the Santa hat streak bonus.</li>
+    </ul>
+    <div class="row">
+      <div><label for="fn">First name</label><input id="fn" autocomplete="given-name"></div>
+      <div><label for="ln">Last name</label><input id="ln" autocomplete="family-name"></div>
+      <div><label for="per">Class period</label>
+        <select id="per"><option value="">Choose...</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    </div>
+    <div id="startErr" class="err hidden"></div>
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn red" id="btnStart">Start deliveries</button>
+      <span class="small" id="bestLine"></span>
+    </div>
+  </div>
+  <p class="small" style="text-align:right"><a href="#" id="lnkTeacher" style="color:var(--muted)">Teacher check</a></p>
+</section>
+
+<!-- TEACHER -->
+<section id="scrTeacher" class="hidden">
+  <div class="card">
+    <h2 style="color:var(--red);font-size:22px">Teacher Check</h2>
+    <p class="small">Type what's on the student's certificate. The code is rebuilt from these values.</p>
+    <label for="tpin">PIN</label><input id="tpin" type="password" inputmode="numeric">
+    <div class="row">
+      <div><label for="tname">Student name (first last)</label><input id="tname"></div>
+      <div><label for="tper">Period</label><input id="tper"></div>
+    </div>
+    <div class="row">
+      <div><label for="tpct">Percent (number only)</label><input id="tpct" inputmode="numeric"></div>
+      <div><label for="tdate">Date (YYYY-MM-DD)</label><input id="tdate"></div>
+      <div><label for="tmin">Minutes played</label><input id="tmin" inputmode="numeric"></div>
+    </div>
+    <label for="tcode">Completion code</label><input id="tcode" placeholder="XXX-XXX">
+    <div style="margin-top:10px;display:flex;gap:10px">
+      <button class="btn" id="btnVerify">Verify</button>
+      <button class="btn ghost" id="btnTBack">Back</button>
+    </div>
+    <div id="tResult" style="margin-top:10px;font-weight:bold"></div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="scrGame" class="hidden">
+  <div class="hud">
+    <span class="pill">Round <b id="hRound">1</b>/4: <span id="hTopic"></span></span>
+    <span class="pill">Delivery <b id="hQ">1</b>/20</span>
+    <span class="pill">Cheer <b id="hScore">0</b></span>
+    <span class="pill streak"><img src="photos/holiday/santa-hat.png" alt="" id="hatImg" class="hidden" onerror="this.remove()">Streak <b id="hStreak">0</b></span>
+  </div>
+  <div class="card" style="padding:10px 14px">
+    <div class="qmeta" id="qStd"></div>
+    <div class="q" id="qText"></div>
+  </div>
+  <div class="stage"><canvas id="cv" aria-label="Sleigh over four houses labeled A to D"></canvas></div>
+  <div class="controls">
+    <button id="bLeft" aria-label="Move left">&#9664;</button>
+    <button id="bDrop" class="drop">DROP</button>
+    <button id="bRight" aria-label="Move right">&#9654;</button>
+  </div>
+  <div class="answers" id="ansList"></div>
+  <div class="card fb hidden" id="fbBox" style="margin-top:10px">
+    <h3 id="fbTitle"></h3>
+    <div id="fbWhy"></div>
+    <div class="std" id="fbStd"></div>
+    <div style="margin-top:10px"><button class="btn" id="btnNext">Next delivery</button></div>
+  </div>
+</section>
+
+<!-- ROUND BREAK -->
+<section id="scrBreak" class="hidden">
+  <div class="card cream treebox">
+    <svg id="treeSvgBreak" width="120" height="150" viewBox="0 0 120 150"></svg>
+    <div>
+      <h2 style="color:var(--red)" id="brTitle"></h2>
+      <p id="brText"></p>
+      <button class="btn red" id="btnBreakGo">Next round</button>
+    </div>
+  </div>
+</section>
+
+<!-- END -->
+<section id="scrEnd" class="hidden">
+  <div id="certPrint">
+    <div class="cert">
+      <img class="corner l" src="photos/holiday/wreath.png" alt="" onerror="this.style.display='none'">
+      <img class="corner r" src="photos/holiday/gift.png" alt="" onerror="this.style.display='none'">
+      <div class="kicker">North Paulding FFA &bull; General Horticulture</div>
+      <h2>Certificate of Delivery</h2>
+      <div>This certifies that</div>
+      <div class="nm" id="cName"></div>
+      <div>completed <b>Sleigh Delivery: Holiday Horticulture</b></div>
+      <table>
+        <tr><td>Class period</td><td id="cPer"></td></tr>
+        <tr><td>Score</td><td id="cPct"></td></tr>
+        <tr><td>Gifts delivered</td><td id="cRight"></td></tr>
+        <tr><td>Holiday Cheer</td><td id="cCheer"></td></tr>
+        <tr><td>Minutes played</td><td id="cMin"></td></tr>
+        <tr><td>Date and time</td><td id="cWhen"></td></tr>
+      </table>
+      <div class="small">Completion code</div>
+      <div class="code" id="cCode"></div>
+      <table class="bd" id="bdTable"></table>
+      <div class="small" id="cReview" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div class="noprint" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn red" id="btnPrint">Print / Save as PDF</button>
+    <button class="btn" id="btnAgain">Play again</button>
+  </div>
+  <p class="small noprint">Save this certificate as a PDF (or take a screenshot showing the whole certificate) and turn it in on Canvas.</p>
+</section>
+</div>
+
+<script>
+/* ===== Teacher settings ===== */
+var TEACHER_PIN = "0545";
+var SALT = "NPFFA-HORT-SLEIGH-2026";
+var PER_ROUND = 5;
+
+/* ===== Question banks (all tied to GaDOE General Horticulture and Plant Science standards) ===== */
+function Q(q,a,d,why,std){return {q:q,a:a,d:d,why:why,std:std};}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+var ROUNDS = [
+ {name:"Plant Parts and Growth", std:"AFNR-GHPS-3 and 4", bank:[
+  Q("The bright red \"petals\" on a poinsettia are actually what plant part?","Bracts (modified leaves)",["Petals","Sepals","Stamens"],"The colored parts are bracts, which are modified leaves. The true flowers are the tiny yellow buds (cyathia) in the center.","GHPS 3.3: vegetative structures and functions"),
+  Q("Poinsettias are short-day plants. A grower leaves a security light on over the poinsettia bench every night in October. What is most likely to happen?","The bracts may not color up because the long dark period is interrupted",["The plants will color up faster","The plants will flower twice","Nothing, since light at night does not matter"],"Poinsettias need long, unbroken nights (about 14 hours of darkness) to start coloring. Even a little light at night can break the dark period and delay color.","GHPS 4: factors that affect plant development and growth"),
+  Q("What triggers a Christmas cactus to set flower buds?","Long nights and cool temperatures",["Extra fertilizer every day","Long days and hot temperatures","Repotting it into a bigger pot"],"Like the poinsettia, the Christmas cactus responds to long nights. Cool temperatures (around 50 to 60 F) help too.","GHPS 4: factors that affect plant development and growth"),
+  Q("Why can a Fraser fir stay green all winter?","It keeps its needles, which can still photosynthesize on mild days",["It stops photosynthesis completely","Its needles are painted with wax","It pulls all its food from the soil, not from photosynthesis"],"Evergreens keep their needles, and those needles keep chlorophyll. On mild, sunny winter days they can still photosynthesize, just more slowly.","GHPS 4.1: photosynthesis and factors that affect it"),
+  Q("An amaryllis bulb is best described as:","An underground stem with fleshy leaf scales that store food",["A large seed","A swollen root","A fruit"],"A bulb is a short underground stem wrapped in fleshy scale leaves that store food for the next bloom.","GHPS 3.3: vegetative structures and functions"),
+  Q("A cut Christmas tree in a warm living room can drink a quart or more of water a day. Most of that water leaves through the needles by:","Transpiration",["Respiration","Photosynthesis","Germination"],"Transpiration is water vapor leaving the plant, mostly through stomata in the leaves (needles). That is why a cut tree needs its stand checked every day.","GHPS 4.3: growth processes of plants"),
+  Q("Why do florists keep holiday wreaths and cut greens in a cooler?","Cool temperatures slow respiration, so the greens use stored food more slowly",["Cold air speeds up photosynthesis","Cold makes the needles grow longer","Coolers add nutrients to the greens"],"Respiration burns stored food. The warmer it is, the faster it happens. Keeping greens cool makes them last longer.","GHPS 4.2: respiration and factors that affect it"),
+  Q("In December the oaks and maples around NPHS have dropped their leaves. Which phase of plant life are they in?","Dormancy",["Vegetative","Reproductive","Germination"],"Deciduous trees go dormant in winter. Growth basically stops until spring.","GHPS 3.1: dormancy, vegetative, and reproductive phases"),
+  Q("In its native Mexico, the poinsettia grows into a shrub that lives for many years. That makes it a:","Perennial",["Annual","Biennial","Bulb"],"Plants that live more than two years are perennials. Most people toss poinsettias after the holidays, but the plant itself is a perennial shrub.","GHPS 3.2: annuals, biennials, and perennials"),
+  Q("A customer's holly bush never makes red berries. What is the most likely reason?","It is a male plant, or a female with no male holly nearby",["It gets too much sun","Holly only makes berries every 10 years","The berries fall off before anyone sees them"],"Hollies have separate male and female plants. Only females make berries, and they need a male nearby for pollination.","GHPS 3.4: sexual reproductive structures and their functions")
+ ]},
+ {name:"Propagation", std:"AFNR-GHPS-5 and 6", bank:[
+  Q("Greenhouses start most new poinsettias from:","Stem cuttings",["Seeds","Bulbs","Grafting onto a fir tree"],"Commercial poinsettias are grown from rooted stem cuttings taken from stock plants.","GHPS 6.1: methods of vegetative propagation"),
+  Q("Why do growers use cuttings instead of seed for a poinsettia variety?","Every cutting is a clone, so the color and shape match the parent",["Cuttings are always cheaper than seed","Seeds cannot grow in a greenhouse","Cuttings add new traits each year"],"Asexual propagation makes exact copies. Seed mixes genes from two parents, so the plants would not all match.","GHPS 5.2: sexual vs. asexual propagation"),
+  Q("Leyland cypress is a popular choose-and-cut Christmas tree in Georgia. It is a hybrid, so growers start new trees by:","Rooting cuttings so every tree matches the parent",["Planting seeds from its cones","Dividing the roots of old trees","Planting bulbs in the fall"],"Leyland cypress is a hybrid and is grown from rooted cuttings, which keeps every tree true to type.","GHPS 6.1: methods of vegetative propagation"),
+  Q("Fraser fir growers collect seeds from cones and plant them in nursery beds. This is an example of:","Sexual propagation",["Asexual propagation","Layering","Division"],"Seeds come from pollination and fertilization, which is sexual reproduction.","GHPS 5.2: sexual vs. asexual propagation"),
+  Q("Where does a Fraser fir produce its seeds?","In cones",["In flowers","In berries","In its roots"],"Firs, pines, and other conifers make seeds in cones instead of flowers and fruit.","GHPS 3.4: sexual reproductive structures"),
+  Q("A student twists off a few stem segments from a Christmas cactus and sticks them in moist potting mix. What kind of propagation is this?","Stem cuttings",["Seed propagation","Grafting","Air layering"],"Christmas cactus roots easily from short stem segment cuttings.","GHPS 6.2: demonstrating vegetative propagation"),
+  Q("An amaryllis bulb forms small bulbs on its side that can be separated and potted. These are called:","Offsets",["Runners","Spores","Scions"],"Offsets (small bulbs) grow from the mother bulb and can be separated, a form of division.","GHPS 6.1: methods of vegetative propagation"),
+  Q("Peppermint (for candy canes) spreads through the garden by:","Rhizomes and runners",["Seeds only","Bulbs","Grafting"],"Mint spreads fast with underground rhizomes and above-ground runners (stolons). Gardeners often grow it in pots to keep it contained.","GHPS 6.1: methods of vegetative propagation"),
+  Q("Fraser fir seed is sown in nursery beds. Which set of conditions must be right for the seeds to germinate?","Moisture, oxygen, and the right temperature",["Fertilizer, darkness, and sand","Pruning, wind, and frost","Sunlight on the roots and dry soil"],"Seeds need water, oxygen, and a proper temperature to germinate.","GHPS 5.3: factors involved in planting seeds"),
+  Q("A breeder crosses two poinsettias hoping to create a brand new bract color. Why use sexual reproduction for this step?","It combines genes from two parents, which can create new traits",["It makes an exact copy of one parent","It is faster than cuttings","It stops the plant from flowering"],"Sexual reproduction mixes genes, which is how new varieties are created. Once a winner is found, it is copied with cuttings.","GHPS 5.1: importance of propagation")
+ ]},
+ {name:"Soil, Nutrients, and Fertilizer", std:"AFNR-GHPS-7, 8, and 9", bank:[
+  Q("Cranberries for holiday sauce grow in bogs with very acidic soil. Which pH fits them best?","4.5",["7.0","8.0","9.5"],"Cranberries like strongly acidic soil, roughly pH 4.0 to 5.5. A pH of 7 is neutral and above 7 is basic.","GHPS 8.3: soil pH and nutrient availability"),
+  Q("A Christmas tree farm's soil test shows pH 7.2, but Fraser fir does best around pH 5.5. What should the grower add?","Elemental sulfur to lower the pH",["Lime to raise the pH","More nitrogen","Sand"],"Sulfur lowers pH (more acidic). Lime raises pH. Fraser firs like acidic soil.","GHPS 8.3: methods of pH modification"),
+  Q("Yellowing between the veins on the lower (older) leaves of a poinsettia points to a shortage of:","Magnesium",["Iron","Oxygen","Sulfur dioxide"],"Magnesium moves inside the plant, so the plant pulls it from old leaves first. Iron shortage shows up on the new leaves instead.","GHPS 8.2: nutrient deficiency symptoms"),
+  Q("A poinsettia fertilizer label reads 20-10-20. The middle number is the percent of:","Phosphate (phosphorus)",["Nitrogen","Potash (potassium)","Calcium"],"The three numbers are always N-P-K: nitrogen, phosphate, and potash.","GHPS 9.1: components of a complete fertilizer"),
+  "MATH_N","MATH_NEED",
+  Q("Which fertilizer is organic?","Composted poultry litter",["Ammonium nitrate","Potassium chloride","20-10-20 water-soluble powder"],"Organic fertilizers come from living things, like manure, compost, or bone meal. Georgia's poultry farms make a lot of litter used this way.","GHPS 9.2: organic vs. inorganic fertilizers"),
+  Q("What is the best potting mix for a Christmas cactus?","A light, well-drained mix with bark or perlite",["Heavy red clay dug from the yard","Pure sand with no organic matter","Water only, no mix"],"Christmas cactus grows on trees in its native forests, so it needs an airy mix that drains fast. Heavy clay holds too much water.","GHPS 7.2: components and functions of good growing media"),
+  Q("Which of these is a micronutrient?","Iron",["Nitrogen","Potassium","Phosphorus"],"N, P, and K are primary macronutrients. Iron is needed in tiny amounts, so it is a micronutrient.","GHPS 8.1: nutrients needed for plant growth"),
+  Q("Greenhouse growers feed poinsettias by mixing water-soluble fertilizer into the irrigation water with an injector. This is called:","Fertigation",["Top-dressing","Side-dressing","Composting"],"Fertigation means fertilizing through the irrigation system, often with an injector like a Dosatron.","GHPS 9.3: applying water-soluble fertilizers"),
+  Q("Which soil particle is the smallest?","Clay",["Sand","Silt","Gravel"],"From largest to smallest: sand, silt, clay. Georgia red clay holds water and drains slowly.","GHPS 7.1: soil materials and structure")
+ ]},
+ {name:"Pests, Pots, Water, and Careers", std:"AFNR-GHPS-10 to 13", bank:[
+  Q("Tiny white insects fly up in a cloud when you bump the poinsettia bench. They are most likely:","Whiteflies",["Bagworms","Aphid eggs","Fungus spores"],"Whiteflies are the top insect pest of greenhouse poinsettias. They suck sap from the undersides of leaves.","GHPS 10.1: common insects, weeds, diseases"),
+  Q("Mistletoe has green leaves, but it pushes into a host tree's branches to take water and minerals. It is best described as:","A parasitic plant",["A fungus","A vine that only climbs","A disease caused by bacteria"],"Mistletoe is a hemiparasite. It makes some of its own food by photosynthesis but steals water and minerals from the host tree.","GHPS 10.4: damage caused by weeds and pest plants"),
+  Q("A poinsettia in a foil gift sleeve is wilting even though the soil is soaking wet. What is the most likely cause?","Water trapped in the foil caused root rot",["It needs more water","The foil is too shiny","It needs more light at night"],"Water collects in the sleeve, roots sit in it, run out of oxygen, and rot. Rotted roots can't take up water, so the plant wilts. Punch holes in the foil or remove it to water.","GHPS 10.5 and 11: plant diseases and containers"),
+  Q("What is one advantage of plastic pots for poinsettia production?","Lightweight, reusable, and they hold moisture evenly",["They break down in the soil","They dry out faster than any other pot","They add nutrients to the mix"],"Plastic pots are light, cheap, easy to clean and reuse. Fiber pots break down but dry out faster.","GHPS 11.2: advantages and disadvantages of containers"),
+  Q("Why do many growers water poinsettias from below with ebb-and-flood benches?","It keeps the leaves and bracts dry and cuts down on disease",["It makes the plants grow taller","It uses more water than hand watering","It colors the bracts faster"],"Bottom watering keeps foliage dry, which reduces disease, and the water can be collected and reused.","GHPS 12.2: advantages and disadvantages of watering systems"),
+  Q("Which watering method sends water right to each tree's root zone on a Christmas tree farm and wastes the least?","Drip irrigation",["Overhead sprinklers","Flood irrigation","Fire hose"],"Drip irrigation puts water at the roots with little lost to wind or evaporation.","GHPS 12.1: types of watering methods"),
+  Q("Bagworms strip the needles off Leyland cypress. They are moth caterpillars. What kind of life cycle do they have?","Complete: egg, larva, pupa, adult",["Incomplete: egg, nymph, adult","No life cycle, they are born adults","Egg and adult only"],"Moths go through complete metamorphosis. The bagworm is the larva stage.","GHPS 10.3: complete and incomplete life cycles"),
+  Q("Picking bagworm bags off trees by hand in winter, before the eggs hatch, is what kind of pest control?","Mechanical control",["Chemical control","Biological control","Cultural control"],"Removing pests by hand or with tools is mechanical (physical) control. Each bag can hold hundreds of eggs.","GHPS 10.6: proper methods of controlling pests"),
+  Q("On a whitefly, like any insect, the six legs attach to the:","Thorax",["Head","Abdomen","Antennae"],"Insects have three body parts: head, thorax, and abdomen. Legs and wings attach to the thorax.","GHPS 10.2: external structure of an insect"),
+  Q("Who designs holiday centerpieces and wreaths for a flower shop?","Floral designer",["Landscape architect","Soil scientist","Greenhouse grower"],"Floral designers arrange cut flowers and greenery. It is one of the busiest jobs in horticulture around the holidays.","GHPS 13.2: careers in the plant science industry"),
+  Q("A greenhouse grower has to get poinsettias colored in time for Thanksgiving sales. Which skill matters most for that job?","Controlling light and temperature on a schedule",["Driving a log truck","Pruning apple trees","Testing milk"],"Growers schedule crops by controlling day length and temperature so plants hit the market on time.","GHPS 13.2: skills needed in plant science careers")
+ ]}
+];
+
+function mathN(){
+  var f = pick([[20,10,20],[15,5,15],[10,10,10],[13,13,13],[16,4,8]]);
+  var w = pick([25,40,50]);
+  var n = Math.round(w*f[0]/100*10)/10;
+  var wrong = [Math.round(w*f[1]/100*10)/10, w*f[0], Math.round(w/f[0]*10)/10, Math.round((n+w*0.05)*10)/10, Math.round(n*2*10)/10];
+  var d=[]; wrong.forEach(function(x){ if(x!==n && d.indexOf(x)<0 && d.length<3) d.push(x); });
+  return Q("A "+w+"-lb bag of "+f.join("-")+" fertilizer is used on the poinsettia crop. How many pounds of actual nitrogen are in the bag?", n+" lb", d.map(function(x){return x+" lb";}),
+    "Multiply bag weight by the nitrogen percent: "+w+" x "+f[0]+"% = "+n+" lb of nitrogen.","GHPS 9.4: calculate fertilizer ratios");
+}
+function mathNeed(){
+  var f = pick([10,20,25]);
+  var need = pick([2,3,4,5]);
+  var ans = Math.round(need/(f/100)*10)/10;
+  var wrong = [need*f, Math.round(need*f/100*10)/10, Math.round(ans/2*10)/10, ans*2];
+  var d=[]; wrong.forEach(function(x){ if(x!==ans && d.indexOf(x)<0 && d.length<3) d.push(x); });
+  return Q("The Christmas tree field needs "+need+" lb of actual nitrogen. How many pounds of a "+f+"-"+(f===25?"5-10":f+"-"+f)+" fertilizer should be spread?", ans+" lb", d.map(function(x){return x+" lb";}),
+    "Divide the nitrogen needed by the nitrogen percent: "+need+" / "+(f/100)+" = "+ans+" lb of fertilizer.","GHPS 9.4: calculate fertilizer ratios");
+}
+
+/* ===== Helpers ===== */
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function show(id){["scrStart","scrTeacher","scrGame","scrBreak","scrEnd"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+var ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"");}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function makeCode(name,per,pct,date,mins){
+  var h=fnv(SALT+"|"+norm(name)+"|"+norm(per)+"|"+String(parseInt(pct,10))+"|"+String(date).trim()+"|"+String(parseInt(mins,10)));
+  var out="";for(var i=0;i<6;i++){out+=ALPHA[h%ALPHA.length];h=Math.floor(h/ALPHA.length);if(i===2)out+="-";}
+  return out;
+}
+var LCOL=["#6B3226","#3C6255","#C47A2C","#2f6fb0"];
+
+/* lights image swap */
+(function(){var im=new Image();im.onload=function(){var b=$("lightsBar");b.className="lights img";b.appendChild(im);};im.src="photos/holiday/lights.png";})();
+/* optional sleigh image */
+var sleighImg=null;(function(){var im=new Image();im.onload=function(){sleighImg=im;};im.src="photos/holiday/sleigh.png";})();
+
+/* ===== State ===== */
+var G=null;
+function bestLine(){var b=lsGet("npffa_sleigh_best");$("bestLine").textContent=b?("Best on this device: "+b+"%"):"";}
+bestLine();
+
+$("btnStart").onclick=function(){
+  var fn=$("fn").value.trim(), ln=$("ln").value.trim(), per=$("per").value;
+  if(!fn||!ln||!per){$("startErr").textContent="Enter your first name, last name, and class period.";$("startErr").classList.remove("hidden");return;}
+  $("startErr").classList.add("hidden");
+  var qs=[];
+  ROUNDS.forEach(function(r,ri){
+    var b=shuffle(r.bank).slice(0,PER_ROUND);
+    b.forEach(function(item){
+      var it = item==="MATH_N"?mathN():item==="MATH_NEED"?mathNeed():item;
+      var opts=shuffle([it.a].concat(it.d));
+      qs.push({round:ri,q:it.q,opts:opts,correct:opts.indexOf(it.a),why:it.why,std:it.std});
+    });
+  });
+  G={name:fn+" "+ln,per:per,qs:qs,i:0,right:0,cheer:0,streak:0,roundRight:[0,0,0,0],start:Date.now(),lit:[false,false,false,false],locked:false};
+  window.G=G;
+  show("scrGame");sizeCanvas();loadQ();
+};
+
+/* ===== Canvas ===== */
+var cv=$("cv"),ctx=cv.getContext("2d"),W=0,H=0,DPR=1;
+var sleigh={x:60,tx:60,vx:0},gift=null,keys={},snow=[],houseFlash=[-1,0],autoDrop=false,stars=[];
+for(var s=0;s<60;s++)snow.push({x:Math.random(),y:Math.random(),r:Math.random()*2+0.8,v:Math.random()*0.0015+0.0008});
+for(var s2=0;s2<40;s2++)stars.push({x:Math.random(),y:Math.random()*0.45,r:Math.random()*1.2+0.3});
+function sizeCanvas(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener("resize",function(){if(!$("scrGame").classList.contains("hidden"))sizeCanvas();});
+function laneW(){return W/4;}
+function houseX(i){return laneW()*i+laneW()/2;}
+function groundY(){return H-30;}
+
+function drawHouse(i){
+  var lw=laneW(),cx=houseX(i),bw=Math.min(lw*0.62,110),bh=Math.min(H*0.24,62),gy=groundY(),x=cx-bw/2,y=gy-bh;
+  var lit=G&&G.lit[i];
+  ctx.fillStyle=LCOL[i];ctx.fillRect(x,y,bw,bh);
+  // roof
+  ctx.fillStyle="#2B2118";ctx.beginPath();ctx.moveTo(x-8,y);ctx.lineTo(cx,y-bh*0.6);ctx.lineTo(x+bw+8,y);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(x-8,y);ctx.lineTo(cx,y-bh*0.6);ctx.lineTo(x+bw+8,y);ctx.lineTo(x+bw+2,y-4);ctx.lineTo(cx,y-bh*0.6+6);ctx.lineTo(x-2,y-4);ctx.closePath();ctx.fill();
+  // chimney
+  var chx=cx+bw*0.18;ctx.fillStyle="#8a4a3a";ctx.fillRect(chx,y-bh*0.62,14,bh*0.4);ctx.fillStyle="#fff";ctx.fillRect(chx-2,y-bh*0.62,18,4);
+  // window
+  ctx.fillStyle=lit?"#ffd966":"#3a3a3a";ctx.fillRect(cx-bw*0.32,y+bh*0.22,bw*0.22,bh*0.3);
+  // letter
+  ctx.fillStyle="#fff";ctx.font="bold "+Math.round(bh*0.5)+"px Cambria,Georgia,serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("ABCD"[i],cx+bw*0.18,y+bh*0.55);
+  if(lit){var cols=["#e74c3c","#2ecc71","#f1c40f","#3498db"];for(var k=0;k<7;k++){ctx.fillStyle=cols[k%4];ctx.beginPath();ctx.arc(x-6+k*(bw+12)/6,y+2,3,0,7);ctx.fill();}}
+  if(houseFlash[0]===i&&houseFlash[1]>0){ctx.strokeStyle=houseFlash[2]?"#7CFC00":"#ff4d4d";ctx.lineWidth=4;ctx.strokeRect(x-6,y-bh*0.65,bw+12,bh*1.65+4);}
+}
+function drawSleigh(x,y){
+  if(sleighImg){var w=110,h=w*sleighImg.height/sleighImg.width;ctx.drawImage(sleighImg,x-w/2,y-h/2,w,h);return;}
+  // reindeer
+  ctx.fillStyle="#8B5A2B";ctx.fillRect(x+34,y-2,24,10);ctx.fillRect(x+54,y-10,8,10);ctx.fillRect(x+36,y+8,3,8);ctx.fillRect(x+52,y+8,3,8);
+  ctx.strokeStyle="#5a3a1a";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+58,y-10);ctx.lineTo(x+54,y-18);ctx.moveTo(x+58,y-10);ctx.lineTo(x+64,y-18);ctx.stroke();
+  ctx.fillStyle="#e74c3c";ctx.beginPath();ctx.arc(x+63,y-6,2.5,0,7);ctx.fill();
+  ctx.strokeStyle="#C47A2C";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+18,y+2);ctx.lineTo(x+36,y+2);ctx.stroke();
+  // sleigh body
+  ctx.fillStyle="#b3261e";ctx.beginPath();ctx.moveTo(x-30,y-8);ctx.lineTo(x+18,y-8);ctx.quadraticCurveTo(x+24,y+10,x+10,y+12);ctx.lineTo(x-26,y+12);ctx.quadraticCurveTo(x-36,y+4,x-30,y-8);ctx.fill();
+  ctx.strokeStyle="#C47A2C";ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-30,y+18);ctx.lineTo(x+16,y+18);ctx.quadraticCurveTo(x+26,y+18,x+24,y+10);ctx.stroke();
+  // sack
+  ctx.fillStyle="#3C6255";ctx.beginPath();ctx.arc(x-18,y-12,10,0,7);ctx.fill();
+  // driver
+  ctx.fillStyle="#b3261e";ctx.beginPath();ctx.arc(x+4,y-14,8,0,7);ctx.fill();
+  ctx.fillStyle="#f2d0b5";ctx.beginPath();ctx.arc(x+4,y-26,5,0,7);ctx.fill();
+  ctx.fillStyle="#b3261e";ctx.beginPath();ctx.moveTo(x-2,y-29);ctx.lineTo(x+10,y-29);ctx.lineTo(x+1,y-40);ctx.fill();
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x+1,y-40,2.5,0,7);ctx.fill();ctx.fillRect(x-3,y-31,14,3);
+}
+function drawGift(g){ctx.fillStyle="#C47A2C";ctx.fillRect(g.x-8,g.y-8,16,16);ctx.fillStyle="#b3261e";ctx.fillRect(g.x-2,g.y-8,4,16);ctx.fillRect(g.x-8,g.y-2,16,4);}
+
+function frame(){
+  if(W&&!$("scrGame").classList.contains("hidden")){
+    var grd=ctx.createLinearGradient(0,0,0,H);grd.addColorStop(0,"#13202a");grd.addColorStop(1,"#2d4750");ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#fff";stars.forEach(function(s){ctx.globalAlpha=0.6;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,7);ctx.fill();});ctx.globalAlpha=1;
+    ctx.fillStyle="#f4f1ea";ctx.beginPath();ctx.arc(W-40,34,16,0,7);ctx.fill();
+    ctx.fillStyle="#eef3f5";ctx.fillRect(0,groundY(),W,H-groundY());
+    for(var i=0;i<4;i++)drawHouse(i);
+    if(houseFlash[1]>0)houseFlash[1]--;
+    // movement
+    var sp=Math.max(3,W/160);
+    if(!G.locked||autoDrop){
+      if(keys.L)sleigh.tx=Math.max(30,sleigh.x-sp*6);
+      if(keys.R)sleigh.tx=Math.min(W-40,sleigh.x+sp*6);
+    }
+    var dx=sleigh.tx-sleigh.x;sleigh.x+=Math.abs(dx)<sp?dx:Math.sign(dx)*sp;
+    var sy=44+Math.sin(Date.now()/300)*3;
+    if(autoDrop&&Math.abs(sleigh.tx-sleigh.x)<1){autoDrop=false;releaseGift();}
+    drawSleigh(sleigh.x,sy);
+    if(gift){gift.vy+=0.25;gift.y+=gift.vy;drawGift(gift);
+      if(gift.y>=groundY()-Math.min(H*0.24,62)-10){var lane=Math.max(0,Math.min(3,Math.floor(gift.x/laneW())));gift=null;resolve(lane);}}
+    ctx.fillStyle="#fff";snow.forEach(function(f){f.y+=f.v;if(f.y>1){f.y=0;f.x=Math.random();}ctx.beginPath();ctx.arc(f.x*W,f.y*H,f.r,0,7);ctx.fill();});
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function releaseGift(){if(gift||!G||G.answered)return;G.locked=true;gift={x:sleigh.x-18,y:56,vy:0};}
+function dropNow(){if(!G||G.answered||gift||autoDrop)return;releaseGift();}
+function flyTo(lane){if(!G||G.answered||gift||autoDrop)return;G.locked=true;sleigh.tx=houseX(lane)+18;autoDrop=true;}
+window.pickLane=flyTo;
+
+$("bDrop").onclick=dropNow;
+function hold(btn,k){var on=function(e){e.preventDefault();keys[k]=true;},off=function(){keys[k]=false;};
+  btn.addEventListener("pointerdown",on);btn.addEventListener("pointerup",off);btn.addEventListener("pointerleave",off);btn.addEventListener("pointercancel",off);}
+hold($("bLeft"),"L");hold($("bRight"),"R");
+document.addEventListener("keydown",function(e){
+  if($("scrGame").classList.contains("hidden"))return;
+  if(e.key==="ArrowLeft"){keys.L=true;e.preventDefault();}
+  else if(e.key==="ArrowRight"){keys.R=true;e.preventDefault();}
+  else if(e.key===" "){e.preventDefault();if(G.answered)nextQ();else dropNow();}
+});
+document.addEventListener("keyup",function(e){if(e.key==="ArrowLeft")keys.L=false;if(e.key==="ArrowRight")keys.R=false;});
+cv.addEventListener("click",function(e){var r=cv.getBoundingClientRect();var lane=Math.floor((e.clientX-r.left)/(r.width/4));flyTo(Math.max(0,Math.min(3,lane)));});
+
+/* ===== Questions ===== */
+function loadQ(){
+  var q=G.qs[G.i];G.answered=false;G.locked=false;autoDrop=false;gift=null;
+  if(G.i%PER_ROUND===0)G.lit=[false,false,false,false];
+  $("hRound").textContent=q.round+1;$("hTopic").textContent=ROUNDS[q.round].name;$("hQ").textContent=G.i+1;
+  $("hScore").textContent=G.cheer;$("hStreak").textContent=G.streak;
+  var hat=$("hatImg");if(hat)hat.classList.toggle("hidden",G.streak<3);
+  $("qStd").textContent=ROUNDS[q.round].std;$("qText").textContent=q.q;
+  var h="";q.opts.forEach(function(o,k){h+='<button class="ans" data-k="'+k+'"><span class="L" style="background:'+LCOL[k]+'">'+"ABCD"[k]+'</span><span>'+o+'</span></button>';});
+  $("ansList").innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll(".ans"),function(b){b.onclick=function(){flyTo(+b.getAttribute("data-k"));};});
+  $("fbBox").classList.add("hidden");
+}
+function resolve(lane){
+  var q=G.qs[G.i];G.answered=true;var ok=lane===q.correct;
+  q.chosen=lane;q.ok=ok;
+  houseFlash=[lane,90,ok];
+  if(ok){G.right++;G.roundRight[q.round]++;G.streak++;G.cheer+=100+(G.streak>=3?50:0);G.lit[lane]=true;}
+  else G.streak=0;
+  $("hScore").textContent=G.cheer;$("hStreak").textContent=G.streak;
+  var hat=$("hatImg");if(hat)hat.classList.toggle("hidden",G.streak<3);
+  var btns=document.querySelectorAll(".ans");btns[q.correct].classList.add("good");if(!ok)btns[lane].classList.add("bad");
+  $("fbBox").classList.toggle("no",!ok);
+  $("fbTitle").textContent=ok?(G.streak>=3?"Delivered! Santa hat streak +50":"Delivered!"):"Wrong chimney. The answer is "+"ABCD"[q.correct]+".";
+  $("fbWhy").textContent=q.why;$("fbStd").textContent="Standard: "+q.std;
+  $("fbBox").classList.remove("hidden");$("btnNext").focus({preventScroll:true});
+  $("fbBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function nextQ(){
+  if(!G.answered)return;
+  G.i++;
+  if(G.i>=G.qs.length){finish();return;}
+  if(G.i%PER_ROUND===0){
+    var r=G.qs[G.i-1].round;
+    $("brTitle").textContent="Round "+(r+1)+" complete!";
+    $("brText").textContent="You delivered "+G.roundRight[r]+" of "+PER_ROUND+" gifts in "+ROUNDS[r].name+". Next up: "+ROUNDS[r+1].name+".";
+    drawTree($("treeSvgBreak"),G.right,false);show("scrBreak");return;
+  }
+  loadQ();
+}
+$("btnNext").onclick=nextQ;
+$("btnBreakGo").onclick=function(){show("scrGame");sizeCanvas();loadQ();};
+
+function drawTree(svg,n,star){
+  var s='<polygon points="60,10 105,125 15,125" fill="#3C6255"/><rect x="52" y="125" width="16" height="18" fill="#6B3226"/>';
+  var spots=[[60,35],[52,50],[68,52],[45,65],[60,68],[76,66],[38,82],[54,84],[70,85],[84,80],[32,100],[46,102],[60,104],[74,101],[88,99],[28,117],[44,118],[60,119],[76,117],[92,116]];
+  var cols=["#e74c3c","#f1c40f","#3498db","#ecf0f1","#C47A2C"];
+  for(var i=0;i<Math.min(n,20);i++)s+='<circle cx="'+spots[i][0]+'" cy="'+spots[i][1]+'" r="4.5" fill="'+cols[i%5]+'" stroke="#2B2118" stroke-width=".6"/>';
+  if(star)s+='<polygon points="60,0 64,9 74,9 66,15 69,25 60,19 51,25 54,15 46,9 56,9" fill="#f1c40f" stroke="#2B2118" stroke-width=".6"/>';
+  svg.innerHTML=s;
+}
+
+function finish(){
+  var mins=Math.max(1,Math.round((Date.now()-G.start)/60000));
+  var pct=Math.round(G.right/G.qs.length*100);
+  var d=new Date();var ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  var code=makeCode(G.name,G.per,pct,ds,mins);
+  $("cName").textContent=G.name;$("cPer").textContent=G.per;$("cPct").textContent=pct+"%";
+  $("cRight").textContent=G.right+" of "+G.qs.length;$("cCheer").textContent=G.cheer+" points";
+  $("cMin").textContent=mins;$("cWhen").textContent=ds+" "+d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+  $("cCode").textContent=code;
+  var t="<tr><th>Round</th><th>Topic</th><th>Delivered</th></tr>",rev=[];
+  ROUNDS.forEach(function(r,i){t+="<tr><td>"+(i+1)+"</td><td>"+r.name+" ("+r.std+")</td><td>"+G.roundRight[i]+" / "+PER_ROUND+"</td></tr>";if(G.roundRight[i]<4)rev.push(r.name);});
+  $("bdTable").innerHTML=t;
+  $("cReview").textContent=rev.length?("Topics to review: "+rev.join(", ")+"."):"Great work. No topics flagged for review.";
+  var best=parseInt(lsGet("npffa_sleigh_best")||"0",10);if(pct>best)lsSet("npffa_sleigh_best",String(pct));
+  G.done={pct:pct,date:ds,mins:mins,code:code};
+  show("scrEnd");
+}
+$("btnPrint").onclick=function(){window.print();};
+$("btnAgain").onclick=function(){bestLine();show("scrStart");};
+
+/* ===== Teacher check ===== */
+$("lnkTeacher").onclick=function(e){e.preventDefault();show("scrTeacher");};
+$("btnTBack").onclick=function(){show("scrStart");};
+$("btnVerify").onclick=function(){
+  var r=$("tResult");
+  if($("tpin").value!==TEACHER_PIN){r.style.color="#a01e1e";r.textContent="Wrong PIN.";return;}
+  var c=makeCode($("tname").value,$("tper").value,$("tpct").value,$("tdate").value,$("tmin").value);
+  var typed=$("tcode").value.toUpperCase().replace(/\s/g,"");
+  if(typed.replace("-","")===c.replace("-","")){r.style.color="#2e7d32";r.textContent="Match. This certificate is genuine.";}
+  else{r.style.color="#a01e1e";r.textContent="No match. Check the typed values, or the certificate was changed.";}
+};
+</script>
+</body>
+</html>
