@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right Plant Nursery | Module 3 Review</title>
+<style>
+:root{--red:#6B3226;--green:#3C6255;--tan:#D9C4A3;--cream:#F3ECE1;--ink:#2B2118;--muted:#6E6255;--gold:#C47A2C;--ok:#2F7A4A;--bad:#A33A2A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.4}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--red);margin:.2em 0 .4em}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:14px}
+.kicker{font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--green);text-transform:uppercase}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:2px solid var(--tan);border-radius:8px;background:#fff}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;background:var(--green);color:#fff}
+button.alt{background:var(--red)}
+button.ghost{background:transparent;color:var(--green);text-decoration:underline;padding:4px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{background:var(--green);color:#fff;border-radius:20px;padding:6px 12px;font-size:14px;font-weight:700}
+.pill.gold{background:var(--gold)}.pill.red{background:var(--red)}
+.opt{display:block;width:100%;text-align:left;background:var(--cream);color:var(--ink);border:2px solid var(--tan);margin:8px 0;font-weight:400}
+.opt.sel{border-color:var(--green);background:#E3ECE7}
+.opt.right{border-color:var(--ok);background:#E1F0E6}
+.opt.wrong{border-color:var(--bad);background:#F6E1DC}
+.fb{border-radius:8px;padding:12px;margin-top:10px}
+.fb.ok{background:#E1F0E6;border-left:0}.fb.no{background:#F6E1DC}
+.fb .pg{color:var(--muted);font-style:italic}
+.err{color:var(--bad);font-weight:700;min-height:1.2em}
+.day{display:flex;gap:6px;margin-bottom:10px}
+.day span{flex:1;height:8px;border-radius:4px;background:var(--tan)}
+.day span.done{background:var(--green)}.day span.now{background:var(--gold)}
+.hidden{display:none!important}
+.qpic{width:180px;height:180px;margin:4px auto 8px;background:#fff;border:2px solid var(--tan);border-radius:12px}.qpic svg{width:100%;height:100%;display:block}
+.qpic.photo{width:100%;max-width:420px;height:auto;padding:6px}.qpic img{width:100%;max-height:320px;object-fit:cover;border-radius:8px;display:block}.cred{font-size:11px;color:var(--muted);margin-top:4px;text-align:left}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:1px solid var(--tan);padding:6px;text-align:left}
+th{background:var(--green);color:#fff}
+.cert{border:6px double var(--green);text-align:center}
+.cert .big{font-size:42px;font-family:Cambria,Georgia,serif;color:var(--red);font-weight:700}
+.code{font-family:"Courier New",monospace;font-size:28px;letter-spacing:.1em;background:var(--cream);display:inline-block;padding:6px 14px;border-radius:8px}
+.small{font-size:14px;color:var(--muted)}
+.story{background:var(--green);color:#fff}
+.story h2{color:#fff}
+@media print{body{background:#fff}.noprint{display:none!important}.cert{box-shadow:none;border-color:#000}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- START -->
+<section id="start">
+  <div class="card story">
+    <div class="kicker" style="color:var(--tan)">Module 3 Review Game</div>
+    <h1 style="color:#fff">Right Plant Nursery</h1>
+    <p>You manage a landscape nursery for one week: identify new stock from the CDE list, read silhouettes, check in shipments, plant the color border, and plan a water-wise yard. Every right call earns sales. Every wrong call costs you.</p>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div><label for="first">First name</label><input id="first" autocomplete="given-name"></div>
+      <div><label for="last">Last name</label><input id="last" autocomplete="family-name"></div>
+    </div>
+    <label for="period">Class period</label>
+    <select id="period"><option value="">Choose...</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+    <p class="err" id="startErr"></p>
+    <button id="go">Open the nursery</button>
+    <p class="small" id="best"></p>
+    <p class="small">Chapters 8, 9, and 31, <i>Landscaping Principles and Practices</i>. Plant photos from Wikimedia Commons; photographer and license shown with each photo. Keep your textbook and guided notes handy.</p>
+    <button class="ghost noprint" id="teacherLink">Teacher check</button>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="hidden">
+  <div class="hud">
+    <span class="pill" id="hudDay">Monday</span>
+    <span class="pill gold" id="hudMoney">$0</span>
+    <span class="pill red" id="hudInc">Returns: 0</span>
+    <span class="pill" id="hudQ">1 of 26</span>
+  </div>
+  <div class="day" id="dayBar"></div>
+  <div class="card" id="intro"></div>
+  <div class="card" id="qcard">
+    <div class="kicker" id="qtopic"></div>
+    <h3 id="qtext"></h3>
+    <div id="qpic" class="qpic hidden"></div>
+    <div id="opts"></div>
+    <div id="numwrap" class="hidden"><input id="numIn" inputmode="decimal" placeholder="Type a number"></div>
+    <button id="submit" disabled>Lock it in</button>
+    <div id="fb" class="fb hidden"></div>
+    <button id="next" class="hidden alt">Next</button>
+  </div>
+</section>
+
+<!-- CERT -->
+<section id="done" class="hidden">
+  <div class="card cert" id="certCard">
+    <div class="kicker">Module 3: Plant ID and Selection</div>
+    <h2>Nursery Manager Certificate</h2>
+    <p id="cName" style="font-size:24px;font-weight:700;margin:6px 0"></p>
+    <p id="cPeriod"></p>
+    <div class="big" id="cPct"></div>
+    <p id="cRight"></p>
+    <p id="cRank" style="font-weight:700;color:var(--green);font-size:20px"></p>
+    <p id="cMoney"></p>
+    <p id="cTime"></p>
+    <p>Completion code</p>
+    <div class="code" id="cCode"></div>
+    <h3 style="margin-top:18px">Day by day</h3>
+    <table id="cTable"></table>
+    <p id="cReview" class="small"></p>
+    <p class="small" style="font-weight:700;color:var(--red)">Take a screenshot of this whole certificate and upload it to the Canvas assignment.</p>
+  </div>
+  <div class="row noprint">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button class="alt" id="again">Play again</button>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section id="teacher" class="hidden noprint">
+  <div class="card">
+    <h2>Teacher Check</h2>
+    <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric">
+    <button id="pinGo">Unlock</button>
+    <p class="err" id="pinErr"></p>
+    <div id="checker" class="hidden">
+      <p class="small">Type the values exactly as they appear on the student's certificate.</p>
+      <div class="row"><div><label>First name</label><input id="tFirst"></div><div><label>Last name</label><input id="tLast"></div></div>
+      <div class="row"><div><label>Period</label><input id="tPeriod"></div><div><label>Percent (number only)</label><input id="tPct" inputmode="numeric"></div></div>
+      <div class="row"><div><label>Date (YYYY-MM-DD)</label><input id="tDate"></div><div><label>Minutes played</label><input id="tMin" inputmode="numeric"></div></div>
+      <label>Completion code</label><input id="tCode">
+      <button id="tCheck">Check code</button>
+      <p id="tResult" style="font-weight:700"></p>
+    </div>
+    <button class="ghost" id="tBack">Back to start</button>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var TEACHER_PIN = "0545";
+var SALT = "NPFFA-M3-nursery-2027";
+var STORE = "npffa_m3_nursery_best";
+var PER_DAY = 5;
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+// Each item: q (string or array of wordings), a (answer), w (wrong options), why, pg. Optional multi:true with a as array. Optional gen() for math.
+
+var PLANTS=[{"name":"Abelia, Glossy","bot":"Abelia x grandiflora cv.","type":"Semi-evergreen shrub","light":"S","photo":"abelia","credit":["peganum","CC BY-SA 2.0",47473966]},{"name":"Ajuga (Carpet Bugle)","bot":"Ajuga reptans cv.","type":"Ground cover","light":"A","photo":"bugleweed","credit":["Tournasol7","CC BY 4.0",171911995]},{"name":"Arborvitae","bot":"Thuja occidentalis cv.","type":"Narrowleaf evergreen","light":"S","photo":"eastern-arborvitae","credit":["CosmicCodex","CC BY-SA 4.0",195522347]},{"name":"Azalea","bot":"Rhododendron hybrid","type":"Broadleaf evergreen shrub","light":"P","photo":"azalea","credit":["Missvain","CC BY 4.0",132057404]},{"name":"Barberry, Japanese","bot":"Berberis thunbergii","type":"Deciduous shrub","light":"S","photo":"red-leaf-japanese-barberry","credit":["Abraham","CC BY 4.0",166126021]},{"name":"Boxwood","bot":"Buxus species","type":"Broadleaf evergreen shrub","light":"SP","photo":"boxwood","credit":["Fred Boehringer","CC BY-SA 3.0 AT",26204399]},{"name":"Butterfly Bush","bot":"Buddleia davidii cv.","type":"Deciduous shrub","light":"S","photo":"butterfly-bush","credit":["Ryan Hodnett","CC BY-SA 4.0",158392230]},{"name":"Camellia, Sasanqua","bot":"Camellia sasanqua cv.","type":"Broadleaf evergreen shrub","light":"SP","photo":"sasanqua-camellia","credit":["harum.koh","CC BY-SA 2.0",47465227]},{"name":"Camellia","bot":"Camellia japonica cv.","type":"Broadleaf evergreen shrub","light":"PS","photo":"japanese-camellia","credit":["Flocci Nivis","CC BY 4.0",186825069]},{"name":"Clematis","bot":"Clematis species and cv.","type":"Deciduous vine","light":"S","photo":"clematis","credit":["Missvain","CC BY 4.0",131415256]},{"name":"Columbine","bot":"Aquilegia x hybrida cv.","type":"Herbaceous perennial","light":"SP","photo":"columbine","credit":["Danny S.","CC BY-SA 4.0",49070546]},{"name":"Crabapple, Flowering","bot":"Malus species and cv.","type":"Small deciduous tree","light":"S","photo":"japanese-flowering-crabapple","credit":["Krzysztof Ziarnek, Kenraiz","CC BY-SA 4.0",69305177]},{"name":"Cryptomeria","bot":"Cryptomeria japonica","type":"Narrowleaf evergreen","light":"S","photo":"cryptomeria","credit":["Agunduz5","CC BY-SA 4.0",142970025]},{"name":"Cypress, Bald","bot":"Taxodium distichum","type":"Deciduous conifer","light":"S","photo":"bald-cypress","credit":["Agnieszka Kwiecień, Nova","CC BY-SA 4.0",118789731]},{"name":"Daylily","bot":"Hemerocallis species and cv.","type":"Herbaceous perennial","light":"SP","photo":"daylily","credit":["James St. John","CC BY 2.0",153286305]},{"name":"Dogwood, Flowering","bot":"Cornus florida cv.","type":"Small deciduous tree","light":"SP","photo":"flowering-dogwood","credit":["Agnieszka Kwiecień, Nova","CC BY-SA 4.0",135708616]},{"name":"Forsythia, Border","bot":"Forsythia x intermedia cv.","type":"Deciduous shrub","light":"S","photo":"border-forsythia","credit":["Krzysztof Ziarnek, Kenraiz","CC BY-SA 4.0",86670910]},{"name":"Fountain Grass","bot":"Pennisetum setaceum","type":"Ornamental grass","light":"S","photo":"dwarf-fountain-grass","credit":["David J. Stang","CC BY-SA 4.0",61092761]},{"name":"Hosta","bot":"Hosta x hybrida cv.","type":"Herbaceous perennial","light":"Sh","photo":"plantain-lily-hosta","credit":["Abraham","CC BY-SA 4.0",135126337]},{"name":"Hydrangea, Oakleaf","bot":"Hydrangea quercifolia","type":"Deciduous shrub","light":"SP","photo":"oakleaf-hydrangea","credit":["Eric in SF","CC BY-SA 3.0",8305895]},{"name":"Lantana","bot":"Lantana camara","type":"Tender perennial","light":"S","photo":"lantana","credit":["Alvesgaspar","CC BY-SA 3.0",6068254]},{"name":"Magnolia, Saucer","bot":"Magnolia x soulangiana cv.","type":"Small deciduous tree","light":"S","photo":"saucer-magnolia","credit":["Nino Barbieri","CC BY 2.5",1710859]},{"name":"Magnolia, Southern","bot":"Magnolia grandiflora cv.","type":"Broadleaf evergreen tree","light":"S","photo":"southern-magnolia","credit":["DavetheMage","CC BY 3.0",9406594]},{"name":"Maple, Japanese","bot":"Acer palmatum cv.","type":"Small deciduous tree","light":"SP","photo":"japanese-maple","credit":["Aney","CC BY-SA 3.0",360735]},{"name":"Maple, Red","bot":"Acer rubrum cv.","type":"Deciduous tree","light":"S","photo":"red-sunset-maple","credit":["David J. Stang","CC BY-SA 4.0",63169423]},{"name":"Nandina","bot":"Nandina domestica","type":"Broadleaf evergreen shrub","light":"A","photo":"nandina","credit":["Krzysztof Ziarnek, Kenraiz","CC BY-SA 4.0",123997306]},{"name":"Oak, Pin","bot":"Quercus palustris","type":"Large deciduous tree","light":"S","photo":"pin-oak","credit":["Agnieszka Kwiecień, Nova","CC BY-SA 4.0",137741885]},{"name":"Oak, White","bot":"Quercus alba","type":"Large deciduous tree","light":"S","photo":"white-oak","credit":["Chris Light","CC BY-SA 4.0",110295794]},{"name":"Pachysandra","bot":"Pachysandra terminalis","type":"Evergreen ground cover","light":"Sh","photo":"japanese-spurge-pachysandra","credit":["David J. Stang","CC BY-SA 4.0",60781274]},{"name":"Pieris","bot":"Pieris japonica","type":"Broadleaf evergreen shrub","light":"P","photo":"andromeda-pieris","credit":["James St. John","CC BY 2.0",83884219]},{"name":"Pine, Eastern White","bot":"Pinus strobus","type":"Narrowleaf evergreen","light":"S","photo":"white-pine","credit":["Chris Light","CC BY-SA 4.0",67647335]},{"name":"Poplar, Yellow (Tuliptree)","bot":"Liriodendron tulipifera","type":"Large deciduous tree","light":"S","photo":"tulip-tree","credit":["Bruce Marlin","CC BY-SA 3.0",3371959]},{"name":"Redbud","bot":"Cercis canadensis","type":"Small deciduous tree","light":"SP","photo":"redbud","credit":["Agnieszka Kwiecień, Nova","CC BY-SA 4.0",106210458]},{"name":"Rhododendron","bot":"Rhododendron x catawbiense","type":"Broadleaf evergreen shrub","light":"PS","photo":"rhododendron","credit":["Tiia Monto","CC BY 4.0",151714912]},{"name":"Sedum","bot":"Sedum spp.","type":"Succulent perennial","light":"S","photo":"showy-sedum","credit":["Zefram","CC BY 2.0 de",3795025]},{"name":"Spirea","bot":"Spiraea x bumalda","type":"Deciduous shrub","light":"S","photo":"anthony-waterer-spirea","credit":["David J. Stang","CC BY-SA 4.0",61240772]},{"name":"Vinca (Periwinkle)","bot":"Vinca minor","type":"Evergreen ground cover","light":"PS","photo":"periwinkle","credit":["Krzysztof Golik","CC BY-SA 4.0",68388336]}];
+var SIL={"wideOval":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"94\" y=\"120\" width=\"12\" height=\"66\" rx=\"3\" fill=\"#6E6255\"/><ellipse cx=\"100\" cy=\"95\" rx=\"88\" ry=\"48\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","round":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"94\" y=\"140\" width=\"12\" height=\"46\" rx=\"3\" fill=\"#6E6255\"/><circle cx=\"100\" cy=\"85\" r=\"66\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","vase":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"92\" y=\"110\" width=\"16\" height=\"76\" rx=\"3\" fill=\"#6E6255\"/><path d=\"M100 120 L60 70 M100 120 L140 70\" stroke=\"#6E6255\" stroke-width=\"10\"/><path d=\"M14 70 Q20 18 100 14 Q180 18 186 70 Q140 92 100 78 Q60 92 14 70 Z\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","columnarTree":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"94\" y=\"160\" width=\"12\" height=\"26\" rx=\"3\" fill=\"#6E6255\"/><rect x=\"72\" y=\"14\" width=\"56\" height=\"152\" rx=\"28\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","pyramidalTree":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"94\" y=\"160\" width=\"12\" height=\"26\" rx=\"3\" fill=\"#6E6255\"/><path d=\"M100 8 L160 166 L40 166 Z\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","weeping":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"93\" y=\"90\" width=\"14\" height=\"96\" rx=\"3\" fill=\"#6E6255\"/><path d=\"M20 186 Q14 60 100 30 Q186 60 180 186 Q166 150 150 186 Q136 140 120 186 L80 186 Q64 140 50 186 Q34 150 20 186 Z\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","globular":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><circle cx=\"100\" cy=\"128\" r=\"56\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","lowCreeping":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M12 186 Q30 158 70 160 Q100 146 130 158 Q170 154 188 186 Z\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","spreading":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><ellipse cx=\"100\" cy=\"150\" rx=\"86\" ry=\"40\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","arching":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M14 186 Q40 104 100 100 Q160 104 186 186 Q170 176 150 186 Q130 170 100 172 Q70 170 50 186 Q30 176 14 186 Z\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","pyramidalShrub":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M100 30 L150 186 L50 186 Z\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","uprightLoose":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M100 30 Q118 48 112 62 Q138 74 126 94 Q152 110 136 128 Q160 146 142 162 Q150 182 120 186 L80 186 Q50 182 58 162 Q40 146 64 128 Q48 110 74 94 Q62 74 88 62 Q82 48 100 30 Z\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>","columnarShrub":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"62\" y=\"60\" width=\"76\" height=\"126\" rx=\"14\" fill=\"#3C6255\"/><rect x=\"10\" y=\"186\" width=\"180\" height=\"6\" rx=\"3\" fill=\"#9DB58E\"/></svg>"};
+var FORMS=[["wideOval","Wide-oval","Focal point; frames and screens","tree"],["round","Round","Lawn trees; mass for a grove effect","tree"],["vase","Vase-shaped","Excellent street trees; activity underneath","tree"],["columnarTree","Columnar","Formal settings; accent plant","tree"],["pyramidalTree","Pyramidal","Accent plant; large high-branching trees allow activity beneath","tree"],["weeping","Weeping","Focal point; grass cannot grow beneath","tree"],
+ ["globular","Globular","Accent plant; does not mass well","shrub"],["lowCreeping","Low and creeping","Edge walks; controls erosion on banks","shrub"],["spreading","Spreading","Use at outcurves; screening, privacy, traffic control","shrub"],["arching","Arching","Background for flowers; needs yearly thinning","shrub"],["pyramidalShrub","Pyramidal","Mark entries and incurves; focal point","shrub"],["uprightLoose","Upright and loose","Needs pruning to prevent leggy growth","shrub"],["columnarShrub","Columnar","Closely spaced for hedges; foundation plantings","shrub"]];
+function plantItem(){var p=pick(PLANTS);var others=shuffle(PLANTS.filter(function(x){return x!==p;}));var sci=Math.random()<0.35;
+ var key=sci?"bot":"name";var w=[];for(var i=0;i<others.length&&w.length<3;i++){if(w.indexOf(others[i][key])<0&&others[i][key]!==p[key])w.push(others[i][key]);}
+ return {q:sci?"What is the scientific name of this plant?":pick(["Name this plant.","A client points at this plant. What is it?","Which plant on the CDE list is this?"]),photo:p.photo,credit:p.credit,a:p[key],w:w,why:p.name+" ("+p.bot+"): "+p.type+".",pg:"N/L CDE plant list"};}
+function formItem(){var f=pick(FORMS);var same=FORMS.filter(function(x){return x[3]===f[3]&&x[1]!==f[1];});
+ if(Math.random()<0.5)return {q:"What "+f[3]+" form is this silhouette?",sil:f[0],a:f[1],w:shuffle(same).slice(0,3).map(function(x){return x[1];}),why:f[1]+": "+f[2]+".",pg:f[3]==="tree"?"Fig. 8-12, p. 110":"Fig. 8-13, p. 111"};
+ var w=shuffle(same).slice(0,3).map(function(x){return x[2];});return {q:"What is the best landscape use for this "+f[3]+" form?",sil:f[0],a:f[2],w:w,why:f[1]+": "+f[2]+".",pg:f[3]==="tree"?"Fig. 8-12, p. 110":"Fig. 8-13, p. 111"};}
+function bedItem(){var sq=pick([150,200,250,300,400]);var g=pick([["Vinca minor",92],["Liriope, variegated",40],["Mondo grass",144],["Pachysandra",92],["Hosta",40]]);var a=Math.round(sq/100*g[1]);
+ return {q:"The groundcover table lists "+g[1]+" "+g[0]+" plants per 100 sq ft. How many plants for a "+sq+" sq ft bed?",a:a,num:true,why:sq+" / 100 x "+g[1]+" = "+a+" plants.",pg:"pp. 126 to 127"};}
+var DAYS=[
+ {name:"Monday",title:"Plant ID",topic:"Nursery/Landscape CDE plant ID",intro:"A truck of new stock just arrived. Identify each plant before it goes on the sales yard.",gen:function(){return [plantItem(),plantItem(),plantItem(),plantItem(),plantItem(),plantItem()];}},
+ {name:"Tuesday",title:"Silhouette Day",topic:"Tree and shrub forms (Figs. 8-12, 8-13)",intro:"A designer sent silhouettes instead of names. Match each form to its use.",gen:function(){return [formItem(),formItem(),formItem(),formItem(),formItem()];}},
+ {name:"Wednesday",title:"Receiving Dock",topic:"How plants are sold, nomenclature, hardiness (Ch. 8)",intro:"Check in the shipment and the paperwork.",gen:function(){return shuffle(BANK.dock).slice(0,4).concat([bedItem()]);}},
+ {name:"Thursday",title:"Color Crew",topic:"Annuals, perennials, bulbs, beds and borders (Ch. 9)",intro:"The color crew is planting the spring border.",gen:function(){return shuffle(BANK.flower).slice(0,5);}},
+ {name:"Friday",title:"Water Watch",topic:"Xeriscaping and hydrozones (Ch. 31)",intro:"A drought is coming. Help a client plan a water-wise yard.",gen:function(){return shuffle(BANK.xeri).slice(0,5);}}];
+var BANK={
+ dock:[
+  {q:["Which form of plant is usually the least expensive and lightweight?"],a:"Bare-rooted",w:["Balled and burlapped","Containerized"],why:"Bare-rooted plants are lightweight and the least expensive.",pg:"p. 101"},
+  {q:["A large evergreen is coming in. Which form is nearly essential for transplanting it?"],a:"Balled and burlapped",w:["Bare-rooted","Bedding plant"],why:"B&B soil balls are nearly essential for evergreens and large deciduous woody plants.",pg:"p. 101"},
+  {q:["Which form can be installed at almost any time of year because the whole root system is intact?"],a:"Containerized",w:["Bare-rooted","Balled and burlapped"],why:"Containerized plants keep their entire root system.",pg:"p. 101"},
+  {q:["A plant left in its pot too long may become:"],a:"Root-bound",w:["Bare-rooted","Dormant"],why:"Containerized plants become root-bound if left in the container too long.",pg:"p. 102"},
+  {q:["In Cornus racemosa, what is Cornus?"],a:"The genus",w:["The epithet","The cultivar"],why:"The first part of the binomial is the genus; the second is the epithet.",pg:"p. 103"},
+  {q:["Why do landscapers specify plants by botanical name?"],a:"Common names vary by place; botanical names are the same worldwide",w:["Botanical names are shorter","Nurseries do not use common names"],why:"Common names are localized; botanical names are recognized internationally.",pg:"p. 104"},
+  {q:["What does the x in Epimedium x youngianum tell you?"],a:"It is a hybrid",w:["It is a cultivar","It is a variety"],why:"A hybrid's status is represented by an x.",pg:"p. 103"},
+  {q:["A plant rated for Zone 5 should survive in:"],a:"Zones 5 through 11",w:["Zones 1 through 5","Zone 5 only"],why:"A rating means the plant may survive in that zone or higher-numbered zones.",pg:"p. 105"},
+  {q:["The USDA Hardiness Zone Map is based on average annual:"],a:"Minimum temperatures",w:["Rainfall","Maximum temperatures"],why:"It shows average annual minimum temperatures.",pg:"p. 105"},
+  {q:["What publication sets national grading standards for nursery stock?"],a:"American Standards for Nursery Stock",w:["The USDA Hardiness Zone Map","The Safety Data Sheet"],why:"American Standards for Nursery Stock is cited by specification writers.",pg:"p. 130"},
+  {q:["Which root system is best for controlling erosion?"],a:"Fibrous",w:["Tap root","Bare root"],why:"Fibrous roots trap and hold soil particles.",pg:"p. 109"}],
+ flower:[
+  {q:["Which flower completes its life cycle in one growing season?"],a:"Annual",w:["Biennial","Perennial"],why:"An annual goes from seed to blossom in a single season and dies.",pg:"p. 133"},
+  {q:["Foxglove produces only leaves the first year and flowers the second. It is a:"],a:"Biennial",w:["Annual","Perennial"],why:"Biennials complete their life cycles in two years.",pg:"p. 135"},
+  {q:["Which of these is a perennial?"],a:"Daffodil",w:["Petunia","Marigold"],why:"Hyacinth, iris, daffodil, tulip, and phlox are perennials; petunias and marigolds are annuals.",pg:"pp. 133 to 134"},
+  {q:["Gladiolus must be dug up each fall. It is a:"],a:"Tender bulb",w:["Hardy bulb","Biennial"],why:"Tender bulbs cannot survive harsh winters and are dug each fall.",pg:"p. 135"},
+  {q:["Tulip bulbs planted 6 inches deep should be spaced about:"],a:"6 inches apart",w:["2 inches apart","12 inches apart"],why:"Space bulbs the same distance apart as their planting depth.",pg:"Fig. 9-5, p. 135"},
+  {q:["A flower planting viewed from all sides with no woody backdrop is a:"],a:"Flower bed",w:["Flower border","Hedge"],why:"A flower bed is freestanding and viewed from all sides.",pg:"p. 135"},
+  {q:["Which flower form has the strongest eye appeal?"],a:"Spike",w:["Round","Intermediate"],why:"Rigid spike forms have the strongest eye appeal.",pg:"p. 137"},
+  {q:["Where do round flower forms belong in a border?"],a:"At the ends and outcurves, in greater numbers",w:["At the center, in small numbers","Only behind the shrubs"],why:"Round blossoms go at the outcurves and ends.",pg:"pp. 137 to 138"},
+  {q:["Which colors can be used in the greatest quantities?"],a:"Pale, pastel colors",w:["Dark, vibrant colors","Only white"],why:"Pastels attract the eye less and can be used in the greatest quantities.",pg:"p. 137"},
+  {q:["What is the least expensive way to place flowers in the landscape?"],a:"Direct seeding",w:["Bedding plants","Hanging baskets"],why:"Direct seeding is the least expensive way.",pg:"p. 134"}],
+ xeri:[
+  {q:["Xeriscaping is landscaping that:"],a:"Conserves water",w:["Uses only cacti","Removes all lawn"],why:"Xeriscaping describes techniques that conserve water; it is not just cacti and rocks.",pg:"p. 387, Fig. 31-3"},
+  {q:["Grouping plants by their water needs is called:"],a:"Hydrozoning",w:["Naturalizing","Mulching"],why:"Plants are hydrozoned, grouped on the basis of their water needs.",pg:"p. 394"},
+  {q:["Where are high water-use zones usually placed?"],a:"Small, highly visible areas such as entries",w:["The largest areas of the yard","Dry corners of the property"],why:"High water-use zones are the smallest and placed in visible locations.",pg:"p. 394"},
+  {q:["How thick should mulch be applied in a Xeriscape?"],a:"4 inches",w:["1 inch","12 inches"],why:"Mulch should be applied to a thickness of 4 inches.",pg:"p. 395"},
+  {q:["When is the best time to water?"],a:"Early morning",w:["Midday","Late afternoon in full sun"],why:"Less water is lost to evaporation in the early morning.",pg:"p. 395"},
+  {q:["Which irrigation delivers low volumes of water at low pressure to precise areas?"],a:"Drip systems",w:["Lawn sprinklers","Fire hoses"],why:"Drip and micro-irrigation conserve water.",pg:"p. 395"},
+  {q:["Table 31-2 rates live oak's hydrozone as:"],a:"M (medium)",w:["H (high)","None listed"],why:"Live oak, Quercus virginiana, is rated M.",pg:"Table 31-2, p. 396"},
+  {q:["Which is one of the seven principles of Xeriscaping?"],a:"Practical turf areas",w:["Shearing all shrubs","Planting only annuals"],why:"The fourth principle is practical turf areas.",pg:"p. 395"},
+  {q:["Why prune shrubs selectively rather than shearing them?"],a:"Fewer water-demanding new shoots",w:["It makes shrubs grow faster","It removes all leaves"],why:"Selective pruning reduces young, water-demanding shoots.",pg:"p. 398"},
+  {q:["Why can inorganic mulches like stone chips be a problem?"],a:"They retain solar heat and bake the soil",w:["They decompose too fast","They attract bees"],why:"Inorganic mulches can retain solar heat.",pg:"p. 398"}]};
+
+// state
+var S = null;
+function bestText(){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");return b?("Best score on this device: "+b.pct+"% ("+b.name+")"):"";}catch(e){return "";}}
+function saveBest(pct,name){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");if(!b||pct>b.pct)localStorage.setItem(STORE,JSON.stringify({pct:pct,name:name}));}catch(e){}}
+$("best").textContent=bestText();
+
+function show(id){["start","play","done","teacher"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+
+function build(){
+  var qs=[];
+  DAYS.forEach(function(d,di){d.gen().forEach(function(it){var item;
+    if(it.num)item={q:it.q,a:it.a,num:true,why:it.why,pg:it.pg};
+    else item={q:Array.isArray(it.q)?pick(it.q):it.q,a:it.a,opts:it.w.length<3?shuffle([it.a].concat(it.w)):shuffle([it.a].concat(it.w)),why:it.why,pg:it.pg,photo:it.photo,credit:it.credit,sil:it.sil};
+    item.day=di;qs.push(item);});});
+  return qs;
+}
+
+$("go").onclick=function(){
+  var f=$("first").value.trim(),l=$("last").value.trim(),p=$("period").value;
+  if(!f||!l){$("startErr").textContent="Type your first and last name.";return;}
+  if(!p){$("startErr").textContent="Choose your class period.";return;}
+  $("startErr").textContent="";
+  S={first:f,last:l,period:p,qs:build(),i:0,right:0,money:0,inc:0,byDay:[0,0,0,0,0],start:Date.now(),sel:[]};
+  show("play");render();
+};
+
+function render(){
+  var it=S.qs[S.i],d=DAYS[it.day];
+  $("hudDay").textContent=d.name+": "+d.title;
+  $("hudMoney").textContent="$"+S.money.toLocaleString();
+  $("hudInc").textContent="Returns: "+S.inc;
+  $("hudQ").textContent=(S.i+1)+" of "+S.qs.length;
+  $("dayBar").innerHTML=DAYS.map(function(_,k){return '<span class="'+(k<it.day?"done":k===it.day?"now":"")+'"></span>';}).join("");
+  var first=(S.i===0||S.qs[S.i-1].day!==it.day);
+  $("intro").classList.toggle("hidden",!first);
+  if(first)$("intro").innerHTML='<div class="kicker">'+esc(d.name)+'</div><h2>'+esc(d.title)+'</h2><p>'+esc(d.intro)+'</p>';
+  $("qtopic").textContent=d.topic;
+  $("qtext").textContent=it.q+(it.multi?" (Choose all that apply.)":"");
+  S.sel=[];
+  $("fb").classList.add("hidden");$("next").classList.add("hidden");$("submit").classList.remove("hidden");$("submit").disabled=true;
+  if(it.num){$("qpic").classList.add("hidden");$("opts").innerHTML="";$("numwrap").classList.remove("hidden");$("numIn").value="";$("numIn").disabled=false;$("numIn").focus();}
+  else{
+    $("numwrap").classList.add("hidden");
+    var pic=it.photo?'<img src="photos/'+it.photo+'.jpg" alt="Plant photo"><div class="cred">Photo: '+esc(it.credit[0])+', '+esc(it.credit[1])+', Wikimedia Commons</div>':(it.sil?SIL[it.sil]:"");
+    $("qpic").innerHTML=pic;$("qpic").classList.toggle("hidden",!pic);$("qpic").classList.toggle("photo",!!it.photo);
+    $("opts").innerHTML=it.opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>';}).join("");
+    Array.prototype.forEach.call($("opts").children,function(b){b.onclick=function(){
+      var k=+b.dataset.k;
+      if(it.multi){var x=S.sel.indexOf(k);if(x>=0)S.sel.splice(x,1);else S.sel.push(k);}
+      else S.sel=[k];
+      Array.prototype.forEach.call($("opts").children,function(c){c.classList.toggle("sel",S.sel.indexOf(+c.dataset.k)>=0);});
+      $("submit").disabled=S.sel.length===0;
+    };});
+  }
+}
+$("numIn").oninput=function(){$("submit").disabled=$("numIn").value.trim()==="";};
+$("numIn").onkeydown=function(e){if(e.key==="Enter"&&!$("submit").disabled)$("submit").click();};
+
+$("submit").onclick=function(){
+  var it=S.qs[S.i],ok;
+  if(it.num){var v=parseFloat($("numIn").value.replace(/[$,\s]/g,""));ok=Math.abs(v-it.a)<0.01;$("numIn").disabled=true;}
+  else if(it.multi){var chosen=S.sel.map(function(k){return it.opts[k];});ok=chosen.length===it.a.length&&it.a.every(function(a){return chosen.indexOf(a)>=0;});}
+  else ok=it.opts[S.sel[0]]===it.a;
+  if(!it.num)Array.prototype.forEach.call($("opts").children,function(c){var o=it.opts[+c.dataset.k];var isA=it.multi?it.a.indexOf(o)>=0:o===it.a;
+    if(isA)c.classList.add("right");else if(S.sel.indexOf(+c.dataset.k)>=0)c.classList.add("wrong");c.disabled=true;});
+  if(ok){S.right++;S.money+=500;S.byDay[it.day]++;}else{S.inc++;S.money=Math.max(0,S.money-200);}
+  var ans=it.num?(it.a+" plants"):it.a;
+  $("fb").className="fb "+(ok?"ok":"no");
+  $("fb").innerHTML=(ok?"<b>Good call! +$500.</b> ":"<b>Incident reported. -$200.</b> Correct answer: <b>"+esc(ans)+"</b>. ")+esc(it.why)+' <span class="pg">('+esc(it.pg)+")</span>";
+  $("submit").classList.add("hidden");$("next").classList.remove("hidden");
+  $("next").textContent=S.i===S.qs.length-1?"See my certificate":"Next";
+  $("hudMoney").textContent="$"+S.money.toLocaleString();$("hudInc").textContent="Returns: "+S.inc;
+  $("next").focus();
+};
+$("next").onclick=function(){S.i++;if(S.i>=S.qs.length)finish();else render();};
+
+// code
+var ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"");}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function makeCode(first,last,period,pct,date,mins){
+  var key=SALT+"|"+norm(first)+norm(last)+"|"+norm(period)+"|"+pct+"|"+date+"|"+mins;
+  var h=fnv(key),h2=fnv(key+"#"),out="";
+  for(var i=0;i<6;i++){var src=i<3?h:h2;out+=ALPHA.charAt((src>>>(i%3*9))%ALPHA.length);}
+  return out.slice(0,3)+"-"+out.slice(3);
+}
+function pad(n){return (n<10?"0":"")+n;}
+function finish(){
+  var n=S.qs.length,pct=Math.round(S.right/n*100),now=new Date();
+  var mins=Math.max(1,Math.round((Date.now()-S.start)/60000));
+  var date=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+  var rank=pct>=90?"Head Plantsman":pct>=80?"Nursery Manager":pct>=70?"Yard Lead":"Nursery Trainee";
+  $("cName").textContent=S.first+" "+S.last;
+  $("cPeriod").textContent="Period "+S.period;
+  $("cPct").textContent=pct+"%";
+  $("cRight").textContent=S.right+" of "+n+" correct";
+  $("cRank").textContent=rank;
+  $("cMoney").textContent="Sales earned: $"+S.money.toLocaleString()+"  •  Returns: "+S.inc;
+  $("cTime").textContent="Minutes played: "+mins+"  •  "+date+" "+pad(now.getHours())+":"+pad(now.getMinutes());
+  $("cCode").textContent=makeCode(S.first,S.last,S.period,pct,date,mins);
+  var per=[0,0,0,0,0];S.qs.forEach(function(q){per[q.day]++;});
+  $("cTable").innerHTML="<tr><th>Day</th><th>Topic</th><th>Score</th></tr>"+DAYS.map(function(d,k){return "<tr><td>"+d.name+"</td><td>"+esc(d.topic)+"</td><td>"+S.byDay[k]+" / "+per[k]+"</td></tr>";}).join("");
+  var weak=DAYS.filter(function(d,k){return S.byDay[k]/per[k]<0.8;}).map(function(d){return d.topic;});
+  $("cReview").textContent=weak.length?("Review before the quiz: "+weak.join("; ")+"."):"Great work. No day scored below 80%.";
+  saveBest(pct,S.first+" "+S.last);
+  show("done");
+}
+$("again").onclick=function(){$("best").textContent=bestText();show("start");};
+
+// teacher
+$("teacherLink").onclick=function(){show("teacher");$("pin").value="";$("checker").classList.add("hidden");};
+$("tBack").onclick=function(){show("start");};
+$("pinGo").onclick=function(){if($("pin").value===TEACHER_PIN){$("pinErr").textContent="";$("checker").classList.remove("hidden");}else $("pinErr").textContent="Wrong PIN.";};
+$("tCheck").onclick=function(){
+  var c=makeCode($("tFirst").value,$("tLast").value,$("tPeriod").value,parseInt($("tPct").value,10),$("tDate").value.trim(),parseInt($("tMin").value,10));
+  var typed=$("tCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+  var ok=typed===c.replace("-","");
+  $("tResult").textContent=ok?"MATCH: this certificate is genuine.":"NO MATCH. Expected "+c+" for those values. Check spelling, period, percent, date, and minutes.";
+  $("tResult").style.color=ok?"var(--ok)":"var(--bad)";
+};
+window.__nursery={DAYS:DAYS,makeCode:makeCode,state:function(){return S;}};
+})();
+</script>
+</body>
+</html>
