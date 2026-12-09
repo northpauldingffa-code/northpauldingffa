@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew Boss: Opening Week | Module 1 Review</title>
+<style>
+:root{--red:#6B3226;--green:#3C6255;--tan:#D9C4A3;--cream:#F3ECE1;--ink:#2B2118;--muted:#6E6255;--gold:#C47A2C;--ok:#2F7A4A;--bad:#A33A2A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.4}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--red);margin:.2em 0 .4em}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:14px}
+.kicker{font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--green);text-transform:uppercase}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:2px solid var(--tan);border-radius:8px;background:#fff}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;background:var(--green);color:#fff}
+button.alt{background:var(--red)}
+button.ghost{background:transparent;color:var(--green);text-decoration:underline;padding:4px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{background:var(--green);color:#fff;border-radius:20px;padding:6px 12px;font-size:14px;font-weight:700}
+.pill.gold{background:var(--gold)}.pill.red{background:var(--red)}
+.opt{display:block;width:100%;text-align:left;background:var(--cream);color:var(--ink);border:2px solid var(--tan);margin:8px 0;font-weight:400}
+.opt.sel{border-color:var(--green);background:#E3ECE7}
+.opt.right{border-color:var(--ok);background:#E1F0E6}
+.opt.wrong{border-color:var(--bad);background:#F6E1DC}
+.fb{border-radius:8px;padding:12px;margin-top:10px}
+.fb.ok{background:#E1F0E6;border-left:0}.fb.no{background:#F6E1DC}
+.fb .pg{color:var(--muted);font-style:italic}
+.err{color:var(--bad);font-weight:700;min-height:1.2em}
+.day{display:flex;gap:6px;margin-bottom:10px}
+.day span{flex:1;height:8px;border-radius:4px;background:var(--tan)}
+.day span.done{background:var(--green)}.day span.now{background:var(--gold)}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:1px solid var(--tan);padding:6px;text-align:left}
+th{background:var(--green);color:#fff}
+.cert{border:6px double var(--green);text-align:center}
+.cert .big{font-size:42px;font-family:Cambria,Georgia,serif;color:var(--red);font-weight:700}
+.code{font-family:"Courier New",monospace;font-size:28px;letter-spacing:.1em;background:var(--cream);display:inline-block;padding:6px 14px;border-radius:8px}
+.small{font-size:14px;color:var(--muted)}
+.story{background:var(--green);color:#fff}
+.story h2{color:#fff}
+@media print{body{background:#fff}.noprint{display:none!important}.cert{box-shadow:none;border-color:#000}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- START -->
+<section id="start">
+  <div class="card story">
+    <div class="kicker" style="color:var(--tan)">Module 1 Review Game</div>
+    <h1 style="color:#fff">Crew Boss: Opening Week</h1>
+    <p>You just took over as crew boss at a landscape company. Get through five work days: hire the right people, run the safety check, manage the chemical shed, pass an inspection, and help your FFA crew members with their SAEs. Every right call earns contract money. Every wrong call costs you.</p>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div><label for="first">First name</label><input id="first" autocomplete="given-name"></div>
+      <div><label for="last">Last name</label><input id="last" autocomplete="family-name"></div>
+    </div>
+    <label for="period">Class period</label>
+    <select id="period"><option value="">Choose...</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+    <p class="err" id="startErr"></p>
+    <button id="go">Start Monday</button>
+    <p class="small" id="best"></p>
+    <p class="small">Chapters 1 and 18, <i>Landscaping Principles and Practices</i>. Keep your textbook and guided notes handy.</p>
+    <button class="ghost noprint" id="teacherLink">Teacher check</button>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="hidden">
+  <div class="hud">
+    <span class="pill" id="hudDay">Monday</span>
+    <span class="pill gold" id="hudMoney">$0</span>
+    <span class="pill red" id="hudInc">Incidents: 0</span>
+    <span class="pill" id="hudQ">1 of 25</span>
+  </div>
+  <div class="day" id="dayBar"></div>
+  <div class="card" id="intro"></div>
+  <div class="card" id="qcard">
+    <div class="kicker" id="qtopic"></div>
+    <h3 id="qtext"></h3>
+    <div id="opts"></div>
+    <div id="numwrap" class="hidden"><input id="numIn" inputmode="decimal" placeholder="Type a number"></div>
+    <button id="submit" disabled>Lock it in</button>
+    <div id="fb" class="fb hidden"></div>
+    <button id="next" class="hidden alt">Next</button>
+  </div>
+</section>
+
+<!-- CERT -->
+<section id="done" class="hidden">
+  <div class="card cert" id="certCard">
+    <div class="kicker">Module 1: The Landscape Industry and Safety</div>
+    <h2>Crew Boss Certificate</h2>
+    <p id="cName" style="font-size:24px;font-weight:700;margin:6px 0"></p>
+    <p id="cPeriod"></p>
+    <div class="big" id="cPct"></div>
+    <p id="cRight"></p>
+    <p id="cRank" style="font-weight:700;color:var(--green);font-size:20px"></p>
+    <p id="cMoney"></p>
+    <p id="cTime"></p>
+    <p>Completion code</p>
+    <div class="code" id="cCode"></div>
+    <h3 style="margin-top:18px">Day by day</h3>
+    <table id="cTable"></table>
+    <p id="cReview" class="small"></p>
+    <p class="small" style="font-weight:700;color:var(--red)">Take a screenshot of this whole certificate and upload it to the Canvas assignment.</p>
+  </div>
+  <div class="row noprint">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button class="alt" id="again">Play again</button>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section id="teacher" class="hidden noprint">
+  <div class="card">
+    <h2>Teacher Check</h2>
+    <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric">
+    <button id="pinGo">Unlock</button>
+    <p class="err" id="pinErr"></p>
+    <div id="checker" class="hidden">
+      <p class="small">Type the values exactly as they appear on the student's certificate.</p>
+      <div class="row"><div><label>First name</label><input id="tFirst"></div><div><label>Last name</label><input id="tLast"></div></div>
+      <div class="row"><div><label>Period</label><input id="tPeriod"></div><div><label>Percent (number only)</label><input id="tPct" inputmode="numeric"></div></div>
+      <div class="row"><div><label>Date (YYYY-MM-DD)</label><input id="tDate"></div><div><label>Minutes played</label><input id="tMin" inputmode="numeric"></div></div>
+      <label>Completion code</label><input id="tCode">
+      <button id="tCheck">Check code</button>
+      <p id="tResult" style="font-weight:700"></p>
+    </div>
+    <button class="ghost" id="tBack">Back to start</button>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var TEACHER_PIN = "0545";
+var SALT = "NPFFA-M1-crewboss-2027";
+var STORE = "npffa_m1_crewboss_best";
+var PER_DAY = 5;
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+// Each item: q (string or array of wordings), a (answer), w (wrong options), why, pg. Optional multi:true with a as array. Optional gen() for math.
+var DAYS = [
+ {name:"Monday", title:"Hiring Day", topic:"Careers and branches of the industry (Ch. 1)", intro:"Five jobs came in today. Send each one to the right kind of professional.", bank:[
+  {q:["Which professional conceptualizes outdoor spaces and is a registered professional in most states?","Who seeks a perfect match between the client's desires, the site, and the environment, and usually must pass a certification exam?"],a:"Landscape architect",w:["Landscape designer","Landscape contractor","Subcontractor"],why:"Landscape architects conceptualize outdoor spaces and are registered professionals in most states.",pg:"p. 5"},
+  {q:["A homeowner wants a simple plan for the beds around her front porch. Who usually takes residential design jobs like this?"],a:"Landscape designer",w:["Landscape architect","Subcontractor","OSHA inspector"],why:"Landscape designers usually work with residential clients.",pg:"p. 5"},
+  {q:["Who accepts responsibility for turning the designer's plans into reality?","The plans are approved. Who builds the landscape?"],a:"Landscape contractor",w:["Landscape designer","Landscape architect","Landscape management company"],why:"The landscape contractor transforms the architect's or designer's plans into reality.",pg:"p. 6"},
+  {q:["A contractor hires a pool company to build the water feature on a big job. The pool company is a:","A specialty firm that completes work that is part of a larger project is called a:"],a:"Subcontractor",w:["Landscape architect","Landscape manager","Proficiency"],why:"A subcontractor completes work that is part of a larger project, usually a specialty firm that works better, faster, and cheaper.",pg:"p. 6"},
+  {q:["Which branch is the fastest-growing area of landscaping today?"],a:"Landscape management",w:["Landscape architecture","Landscape contracting","Snow removal only"],why:"Landscape management is the fastest-growing area of landscaping today.",pg:"p. 6"},
+  {q:["Landscape management begins when:"],a:"The contractor's guarantees expire",w:["The architect draws the first plan","The client signs the design contract","The subcontractor finishes the pool"],why:"Management begins with the expiration of the guarantees given by the landscape contractor.",pg:"p. 6"},
+  {q:["Why do many companies offer both construction and management services?"],a:"Management contracts give ongoing income, not just a one-time profit",w:["OSHA requires it","Management needs no special skills","Construction jobs never pay a profit"],why:"Construction income may be a one-time profit, but a management contract represents ongoing income.",pg:"p. 7"},
+  {q:["What is the greatest apparent difference between a landscape architect and a landscape designer?"],a:"The scope of their projects",w:["The color of their plans","Whether they own a mower","Which state they were born in"],why:"The greatest apparent distinction is the scope of their projects.",pg:"p. 5"},
+  {q:["Which organization accredits university landscape architecture programs?","Most states require registered landscape architects to train in programs accredited by the:"],a:"ASLA",w:["NALP","PGMS","OSHA"],why:"The American Society of Landscape Architects (ASLA) accredits these programs.",pg:"p. 5"},
+  {q:["Landscaping is best described as a ____ industry.","Because it creates environments for people to live, work, and play, landscaping is a:"],a:"Service",w:["Mining","Manufacturing","Retail-only"],why:"Landscaping is a service industry.",pg:"p. 4"},
+  {q:["What are the three branches of the landscape industry?"],a:"Architecture, contracting, and management",w:["Mowing, edging, and blowing","Nursery, florist, and greenhouse","Design, sales, and shipping"],why:"The three branches are landscape architecture, landscape contracting, and landscape management.",pg:"p. 5"}
+ ]},
+ {name:"Tuesday", title:"Morning Safety Check", topic:"Hazards and protective gear (Table 18-1, pp. 253 to 254)", intro:"The trucks are loaded. Check each crew before they roll out.", bank:[
+  {q:["Your crew is string trimming along a gravel lot. Which danger does Table 18-1 list for power hand tools?"],a:"Propelled rocks, eye injuries, and hearing damage",w:["Roll-overs","Falling","Fume inhalation only"],why:"Power hand tools: deep cuts, amputation, propelled rocks, cutting unseen wires, eye injuries, hearing damage.",pg:"Table 18-1, p. 247"},
+  {q:["A crew is digging in a yard they have never worked in. What danger does Table 18-1 warn about?"],a:"Cutting into utility lines",w:["Snow blindness","Poison ivy only","Roll-overs"],why:"Digging in unfamiliar areas can cut utility lines, causing property damage and possible injury.",pg:"Table 18-1, p. 247"},
+  {q:["Heavy lifting can lead to:"],a:"Muscle and bone injuries",w:["Chemical burns","Hearing damage","Propelled rocks"],why:"Table 18-1 lists muscle and bone injuries for heavy lifting.",pg:"Table 18-1, p. 247"},
+  {q:["Working with cement, stone dust, or mulch can cause:"],a:"Inhaling hazardous dust and eye damage",w:["Roll-overs","Amputation","Falling"],why:"Dusty materials cause inhalation of hazardous dust and eye damage.",pg:"Table 18-1, p. 247"},
+  {q:["What footwear belongs on a landscape job site?"],a:"Heavy-soled, thick leather shoes",w:["Canvas sneakers","Sandals","Any comfortable leisure shoe"],why:"Shoes should be heavy soled and made of thick leather; never canvas shoes or sandals.",pg:"p. 253"},
+  {q:["A crew member shows up in shorts to run a string trimmer. What is the rule?"],a:"No shorts or short sleeves around mowers, trimmers, or sprays",w:["Shorts are fine if it is hot","Shorts are fine with sunscreen","Only the supervisor must cover up"],why:"Workers should not wear shorts or short sleeves when legs or arms could be hit by projectiles or chemicals.",pg:"p. 254"},
+  {q:["Your crew is working under trees where limbs could fall. What gear is needed?"],a:"Hard hats",w:["Rubber boots","Ear plugs only","Sunglasses"],why:"Employees working where things can fall from above should wear hard hats.",pg:"p. 254"},
+  {q:["Particles are flying while the crew mixes concrete. What protection is needed?"],a:"Safety glasses",w:["A hard hat only","Rubber pants","Nothing extra"],why:"Safety glasses are needed whenever there is particulate matter in the air, as when string trimming or mixing concrete.",pg:"p. 254"},
+  {q:["Which protection does the book require with power saws, mowers, and string trimmers because of the noise?"],a:"Ear plugs",w:["Gloves","A raincoat","Booties"],why:"Noisy tools necessitate ear plugs.",pg:"p. 254"},
+  {q:["It is too hot for long sleeves. What should the worker do?"],a:"Apply sunscreen and insect repellent at regular intervals",w:["Work shirtless","Skip the job","Wear sandals to stay cool"],why:"If long sleeves are uncomfortable, apply sunscreen and insect repellent at regular intervals.",pg:"p. 254"},
+  {q:["A new hire with three years of experience wants to start mowing right away. What does the book say?"],a:"Not until he is observed, evaluated, and found knowledgeable of safety practices",w:["Experienced workers can start right away","Only if he signs a waiver","Only on Fridays"],why:"No newly hired employee, even if experienced, should start until observed, evaluated, and found knowledgeable.",pg:"p. 253"},
+  {multi:true,q:["Select ALL the gear shown for sawing trees (Figure 18-5)."],a:["Hard hat","Ear protection","Safety glasses or face shield","Protective clothing"],w:["Sandals","Shorts"],why:"Figure 18-5: hard hat, ear protection, safety glasses or shield, and protective clothing.",pg:"Fig. 18-5, p. 254"}
+ ]},
+ {name:"Wednesday", title:"The Chemical Shed", topic:"Labels, signal words, SDS, chemical PPE (pp. 249 to 255)", intro:"A delivery of chemicals just arrived. Train your crew before anyone opens a jug.", bank:[
+  {q:["Which signal word means the highest toxicity?","A label with a skull and crossbones carries which signal word?"],a:"Danger (Poison)",w:["Warning","Caution","Notice"],why:"Danger (Poison) is high toxicity and carries the skull and crossbones.",pg:"Table 18-2, p. 250"},
+  {q:["A label says WARNING. What level of toxicity is that?"],a:"Moderate",w:["High","Low","None"],why:"Warning means moderate toxicity.",pg:"Table 18-2, p. 250"},
+  {q:["A label says CAUTION. What level of toxicity is that?"],a:"Low",w:["High","Moderate","Extreme"],why:"Caution means low toxicity.",pg:"Table 18-2, p. 250"},
+  {q:["DANGER identifies which toxicity class?"],a:"Class I",w:["Class II","Class III or IV","Class V"],why:"Danger identifies a highly toxic Class I chemical.",pg:"p. 254"},
+  {q:["WARNING identifies which toxicity class?"],a:"Class II",w:["Class I","Class III or IV","Class V"],why:"Warning indicates a moderately toxic Class II chemical.",pg:"p. 254"},
+  {q:["CAUTION identifies which toxicity class?"],a:"Class III or IV",w:["Class I","Class II","Class V"],why:"Caution identifies a slightly toxic Class III or IV chemical.",pg:"p. 254"},
+  {q:["What special equipment does Table 18-2 list for a WARNING product?"],a:"Same as for high toxicity",w:["None at all","Gloves only","A dust mask only"],why:"Table 18-2 lists the same equipment for Warning as for high toxicity.",pg:"Table 18-2, p. 250"},
+  {q:["Why shouldn't workers wear leather shoes while applying chemicals?"],a:"Leather can absorb and retain the chemical",w:["Leather is too slippery","Leather is too expensive","Leather melts"],why:"Leather may absorb and retain the chemical; use rubberized footwear with disposable covers.",pg:"p. 254"},
+  {q:["What is the best eye protection for a chemical applicator?"],a:"Goggles that fit snug against the face",w:["The safety glasses used for mowing","Sunglasses","No eye protection outdoors"],why:"Mowing and trimming glasses are inadequate; snug goggles are best.",pg:"pp. 254 to 255"},
+  {q:["The Safety Data Sheet (SDS) used to be called the:"],a:"Material Safety Data Sheet (MSDS)",w:["Chemical Use Permit","OSHA Form 1","Pesticide Receipt"],why:"The SDS was formerly known as the Material Safety Data Sheet.",pg:"p. 250"},
+  {q:["Where should SDS sheets be kept?"],a:"Where they can be easily referenced by everyone working with the chemicals",w:["Locked in the owner's home","In the trash after delivery","Only at the manufacturer"],why:"Keep SDS sheets where they can be easily referenced; post copies where everyone can read them.",pg:"p. 250"},
+  {q:["Which agency must approve chemical products that can enter the environment before they are sold?"],a:"EPA",w:["OSHA","ASLA","NALP"],why:"The U.S. Environmental Protection Agency must approve them.",pg:"p. 249"},
+  {q:["To choose the right respirator, the applicator checks the label for the:"],a:"Approval number assigned by NIOSH",w:["Store's price tag","Bar code","Batch color"],why:"Each respirator type has an approval number assigned by NIOSH; check the label for it.",pg:"p. 255"},
+  {q:["Some communities require flags or signs posted up to how many hours before a chemical application?"],a:"72",w:["2","12","168"],why:"Companies may be required to post flags or signs up to 72 hours before application.",pg:"p. 255"},
+  {q:["A CAUTION product will be used indoors. What extra gear does Table 18-2 recommend?"],a:"Respiratory equipment",w:["A hard hat","Steel-toe boots","Nothing extra"],why:"Caution: rubber boots and gloves; respiratory equipment recommended if used indoors.",pg:"Table 18-2, p. 250"}
+ ]},
+ {name:"Thursday", title:"Inspection Day", topic:"OSHA, Workers' Comp, vehicle and chemical rules (pp. 248 to 252)", intro:"An inspector could show up any time. Make sure you know the rules.", bank:[
+  {q:["Congress created OSHA in what year?"],a:"1970",w:["1917","1945","1999"],why:"OSHA was created by the U.S. Congress in 1970.",pg:"p. 252"},
+  {q:["Which of these is an exception to OSHA's authority?"],a:"A self-employed individual",w:["A landscape company with 20 employees","A nursery with hired workers","A golf course maintenance crew"],why:"Exceptions include self-employed individuals and farms where only immediate family members are employed.",pg:"p. 252"},
+  {q:["OSHA safety standards fall into which two categories?"],a:"Hazard communication and work environment",w:["Mowing and pruning","Sales and marketing","Hiring and firing"],why:"The two categories are hazard communication standards and work environment issues.",pg:"p. 252"},
+  {q:["OSHA inspections often result from:"],a:"Complaints from employees or outside observers",w:["A company's request for an award","Weather reports","FFA contests"],why:"Inspections may be unannounced and often result from complaints.",pg:"p. 252"},
+  {q:["Workers' Compensation is what type of insurance?"],a:"No-fault",w:["Car insurance","Life insurance only","Crop insurance"],why:"It is a no-fault type of insurance available in every state.",pg:"p. 250"},
+  {q:["What are the two benefits of Workers' Compensation?"],a:"Medical expenses and wage replacement",w:["Free vacations and bonuses","New tools and trucks","College tuition and housing"],why:"It pays medical expenses and replaces some lost wages.",pg:"p. 250"},
+  {q:["Who pays for Workers' Compensation insurance?"],a:"The employer",w:["The injured worker","The client","OSHA"],why:"The cost of Workers' Compensation insurance is paid by the employer.",pg:"p. 251"},
+  {q:["What makes a company's Workers' Compensation rate go up?"],a:"More injury claims filed by its employees",w:["Hiring more FFA members","Buying a new mower","Using the CAUTION signal word"],why:"The rate is based on how many claims employees have filed.",pg:"p. 251"},
+  {q:["What must slow-moving vehicles like tractors display on public roads?"],a:"A fluorescent triangle sign",w:["A green flag","A blue light","Nothing"],why:"Slow-moving vehicles bear a triangle with fluorescent colors (Figure 18-1).",pg:"p. 249"},
+  {q:["Large vehicles must have what when put in reverse?"],a:"An audible beeper",w:["A flashing green light","A second driver","A spotter flag"],why:"Large vehicles must have audible beeper systems activated in reverse.",pg:"p. 249"},
+  {q:["Driving large trucks or other heavy equipment may require a:"],a:"Commercial driver's license",w:["Pesticide license","Hunting license","Learner's permit only"],why:"Most states require special licenses such as a commercial driver's license.",pg:"p. 248"},
+  {q:["What can happen to someone who buys or applies a restricted pesticide without certification?"],a:"Fines and/or imprisonment",w:["Nothing","A free training course","A warning sticker"],why:"It is a violation of law and can bring fines and/or imprisonment.",pg:"p. 250"},
+  {q:["Beginning in the early 1970s, the EPA required states to:"],a:"Certify people who apply restricted pesticides",w:["Ban all pesticides","License every homeowner","Close landscape companies"],why:"States must certify restricted-pesticide applicators on a regular, recurring basis.",pg:"p. 250"},
+  {q:["Who usually regulates how a company disposes of empty chemical containers?"],a:"Local officials",w:["The client","OSHA","The FFA"],why:"Local officials usually regulate disposal of empty chemical containers.",pg:"p. 250"},
+  {q:["Most insurance companies will not insure a landscape company that lets this employee drive:"],a:"One convicted of an alcohol-related charge",w:["One who is an FFA member","One under 6 feet tall","One who prefers mowing"],why:"Insurers will not cover companies that let employees with alcohol-related convictions drive.",pg:"p. 248"}
+ ]},
+ {name:"Friday", title:"FFA Field Day", topic:"SAE, FFA, and experiential learning (pp. 8 to 9, 256)", intro:"Two crew members are FFA students. Help them with their SAE records and FFA goals.", bank:[
+  {q:["Experiential learning means:"],a:"Learning through experiencing something",w:["Learning only from tests","Learning only from videos","Memorizing a textbook"],why:"Experiential learning is the process of learning through experiencing something.",pg:"p. 8"},
+  {q:["What are the three parts of a complete agricultural education program?"],a:"Classroom instruction, SAE, and FFA",w:["Math, science, and English","Mowing, pruning, and planting","CDEs, LDEs, and dues"],why:"SAEs are required along with classroom instruction and involvement in the National FFA Organization.",pg:"p. 8"},
+  {q:["What is the highest degree an FFA member can earn?"],a:"American FFA Degree",w:["Greenhand Degree","Chapter Degree","State Degree"],why:"The American FFA Degree is the highest and is awarded to a small percentage of members.",pg:"p. 9"},
+  {q:["What is the first FFA degree in the ladder?"],a:"Greenhand Degree",w:["Chapter Degree","State Degree","American FFA Degree"],why:"Greenhand, Chapter, State, then American.",pg:"p. 9"},
+  {q:["Proficiency contests evaluate the SAE based on:"],a:"Records kept and reflective growth essays",w:["A plant ID test only","A speech only","Who has the newest truck"],why:"Proficiencies judge the records you kept and your reflective growth essays.",pg:"p. 8"},
+  {q:["Which of these is a national proficiency area tied to landscaping?"],a:"Turf Grass Management",w:["Poultry Production","Veterinary Science","Agricultural Communications"],why:"Landscape Management, Nursery Operations, and Turf Grass Management relate to landscaping.",pg:"pp. 8 to 9"},
+  {q:["CDEs are:"],a:"Team events that test knowledge in career-based activities",w:["Individual essays only","Fundraisers","Online games"],why:"CDEs are team events that test knowledge in career-based activities.",pg:"p. 9"},
+  {q:["Which of these does the Nursery/Landscape CDE assess?"],a:"Dealing with customer concerns and complaints",w:["Parliamentary procedure","Livestock judging","Public speaking only"],why:"It covers plant care, equipment and services, customer concerns and complaints, and design.",pg:"p. 9"},
+  {q:["A crew member wants an SAE safety activity from Chapter 18. What does the book suggest?"],a:"Write a safety plan of action and keep it with the SAE record book",w:["Skip safety for small jobs","Let the client handle safety","Only use safety gear in the rain"],why:"Create a plan of action for safety issues in your SAE and include it with your record book.",pg:"p. 256"},
+  {gen:function(){var h=ri(12,30),r=pick([10,11,12,13,14,15]);var a=h*r;return {q:"Jaylen mowed yards for his SAE. His records show "+h+" hours at $"+r+" per hour. How much money did he earn? (Records track hours worked and money earned.)",a:a,num:true,why:h+" hours x $"+r+" = $"+a+". SAE records summarize hours worked and money earned.",pg:"p. 8"};}},
+  {gen:function(){var g=pick([8,10,12,14]),s=pick([6,7,9,11]),e=pick([4,5,6]);var a=g+s+e;return {q:"Maria bought gloves ($"+g+"), safety glasses ($"+s+"), and ear plugs ($"+e+") for her landscape SAE. The book says to record safety gear as investments. What is her total investment?",a:a,num:true,why:"$"+g+" + $"+s+" + $"+e+" = $"+a+". Record safety equipment purchases as investments.",pg:"p. 256"};}}
+ ]}
+];
+
+// state
+var S = null;
+function bestText(){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");return b?("Best score on this device: "+b.pct+"% ("+b.name+")"):"";}catch(e){return "";}}
+function saveBest(pct,name){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");if(!b||pct>b.pct)localStorage.setItem(STORE,JSON.stringify({pct:pct,name:name}));}catch(e){}}
+$("best").textContent=bestText();
+
+function show(id){["start","play","done","teacher"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+
+function build(){
+  var qs=[];
+  DAYS.forEach(function(d,di){
+    var pool=shuffle(d.bank).slice(0,PER_DAY);
+    pool.forEach(function(it){
+      var item;
+      if(it.gen){var g=it.gen();item={q:g.q,a:g.a,num:true,why:g.why,pg:g.pg};}
+      else if(it.multi){item={q:pick(it.q),multi:true,a:it.a.slice(),opts:shuffle(it.a.concat(it.w)),why:it.why,pg:it.pg};}
+      else{item={q:pick(it.q),a:it.a,opts:shuffle([it.a].concat(it.w)),why:it.why,pg:it.pg};}
+      item.day=di;qs.push(item);
+    });
+  });
+  return qs;
+}
+
+$("go").onclick=function(){
+  var f=$("first").value.trim(),l=$("last").value.trim(),p=$("period").value;
+  if(!f||!l){$("startErr").textContent="Type your first and last name.";return;}
+  if(!p){$("startErr").textContent="Choose your class period.";return;}
+  $("startErr").textContent="";
+  S={first:f,last:l,period:p,qs:build(),i:0,right:0,money:0,inc:0,byDay:[0,0,0,0,0],start:Date.now(),sel:[]};
+  show("play");render();
+};
+
+function render(){
+  var it=S.qs[S.i],d=DAYS[it.day];
+  $("hudDay").textContent=d.name+": "+d.title;
+  $("hudMoney").textContent="$"+S.money.toLocaleString();
+  $("hudInc").textContent="Incidents: "+S.inc;
+  $("hudQ").textContent=(S.i+1)+" of "+S.qs.length;
+  $("dayBar").innerHTML=DAYS.map(function(_,k){return '<span class="'+(k<it.day?"done":k===it.day?"now":"")+'"></span>';}).join("");
+  var first=(S.i===0||S.qs[S.i-1].day!==it.day);
+  $("intro").classList.toggle("hidden",!first);
+  if(first)$("intro").innerHTML='<div class="kicker">'+esc(d.name)+'</div><h2>'+esc(d.title)+'</h2><p>'+esc(d.intro)+'</p>';
+  $("qtopic").textContent=d.topic;
+  $("qtext").textContent=it.q+(it.multi?" (Choose all that apply.)":"");
+  S.sel=[];
+  $("fb").classList.add("hidden");$("next").classList.add("hidden");$("submit").classList.remove("hidden");$("submit").disabled=true;
+  if(it.num){$("opts").innerHTML="";$("numwrap").classList.remove("hidden");$("numIn").value="";$("numIn").disabled=false;$("numIn").focus();}
+  else{
+    $("numwrap").classList.add("hidden");
+    $("opts").innerHTML=it.opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>';}).join("");
+    Array.prototype.forEach.call($("opts").children,function(b){b.onclick=function(){
+      var k=+b.dataset.k;
+      if(it.multi){var x=S.sel.indexOf(k);if(x>=0)S.sel.splice(x,1);else S.sel.push(k);}
+      else S.sel=[k];
+      Array.prototype.forEach.call($("opts").children,function(c){c.classList.toggle("sel",S.sel.indexOf(+c.dataset.k)>=0);});
+      $("submit").disabled=S.sel.length===0;
+    };});
+  }
+}
+$("numIn").oninput=function(){$("submit").disabled=$("numIn").value.trim()==="";};
+$("numIn").onkeydown=function(e){if(e.key==="Enter"&&!$("submit").disabled)$("submit").click();};
+
+$("submit").onclick=function(){
+  var it=S.qs[S.i],ok;
+  if(it.num){var v=parseFloat($("numIn").value.replace(/[$,\s]/g,""));ok=Math.abs(v-it.a)<0.01;$("numIn").disabled=true;}
+  else if(it.multi){var chosen=S.sel.map(function(k){return it.opts[k];});ok=chosen.length===it.a.length&&it.a.every(function(a){return chosen.indexOf(a)>=0;});}
+  else ok=it.opts[S.sel[0]]===it.a;
+  if(!it.num)Array.prototype.forEach.call($("opts").children,function(c){var o=it.opts[+c.dataset.k];var isA=it.multi?it.a.indexOf(o)>=0:o===it.a;
+    if(isA)c.classList.add("right");else if(S.sel.indexOf(+c.dataset.k)>=0)c.classList.add("wrong");c.disabled=true;});
+  if(ok){S.right++;S.money+=500;S.byDay[it.day]++;}else{S.inc++;S.money=Math.max(0,S.money-200);}
+  var ans=it.num?("$"+it.a):(it.multi?it.a.join(", "):it.a);
+  $("fb").className="fb "+(ok?"ok":"no");
+  $("fb").innerHTML=(ok?"<b>Good call! +$500.</b> ":"<b>Incident reported. -$200.</b> Correct answer: <b>"+esc(ans)+"</b>. ")+esc(it.why)+' <span class="pg">('+esc(it.pg)+")</span>";
+  $("submit").classList.add("hidden");$("next").classList.remove("hidden");
+  $("next").textContent=S.i===S.qs.length-1?"See my certificate":"Next";
+  $("hudMoney").textContent="$"+S.money.toLocaleString();$("hudInc").textContent="Incidents: "+S.inc;
+  $("next").focus();
+};
+$("next").onclick=function(){S.i++;if(S.i>=S.qs.length)finish();else render();};
+
+// code
+var ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"");}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function makeCode(first,last,period,pct,date,mins){
+  var key=SALT+"|"+norm(first)+norm(last)+"|"+norm(period)+"|"+pct+"|"+date+"|"+mins;
+  var h=fnv(key),h2=fnv(key+"#"),out="";
+  for(var i=0;i<6;i++){var src=i<3?h:h2;out+=ALPHA.charAt((src>>>(i%3*9))%ALPHA.length);}
+  return out.slice(0,3)+"-"+out.slice(3);
+}
+function pad(n){return (n<10?"0":"")+n;}
+function finish(){
+  var n=S.qs.length,pct=Math.round(S.right/n*100),now=new Date();
+  var mins=Math.max(1,Math.round((Date.now()-S.start)/60000));
+  var date=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+  var rank=pct>=90?"Gold Crew Boss":pct>=80?"Silver Crew Boss":pct>=70?"Bronze Crew Boss":"Crew Boss in Training";
+  $("cName").textContent=S.first+" "+S.last;
+  $("cPeriod").textContent="Period "+S.period;
+  $("cPct").textContent=pct+"%";
+  $("cRight").textContent=S.right+" of "+n+" correct";
+  $("cRank").textContent=rank;
+  $("cMoney").textContent="Contract money earned: $"+S.money.toLocaleString()+"  •  Incidents: "+S.inc;
+  $("cTime").textContent="Minutes played: "+mins+"  •  "+date+" "+pad(now.getHours())+":"+pad(now.getMinutes());
+  $("cCode").textContent=makeCode(S.first,S.last,S.period,pct,date,mins);
+  var per=[0,0,0,0,0];S.qs.forEach(function(q){per[q.day]++;});
+  $("cTable").innerHTML="<tr><th>Day</th><th>Topic</th><th>Score</th></tr>"+DAYS.map(function(d,k){return "<tr><td>"+d.name+"</td><td>"+esc(d.topic)+"</td><td>"+S.byDay[k]+" / "+per[k]+"</td></tr>";}).join("");
+  var weak=DAYS.filter(function(d,k){return S.byDay[k]/per[k]<0.8;}).map(function(d){return d.topic;});
+  $("cReview").textContent=weak.length?("Review before the quiz: "+weak.join("; ")+"."):"Great work. No day scored below 80%.";
+  saveBest(pct,S.first+" "+S.last);
+  show("done");
+}
+$("again").onclick=function(){$("best").textContent=bestText();show("start");};
+
+// teacher
+$("teacherLink").onclick=function(){show("teacher");$("pin").value="";$("checker").classList.add("hidden");};
+$("tBack").onclick=function(){show("start");};
+$("pinGo").onclick=function(){if($("pin").value===TEACHER_PIN){$("pinErr").textContent="";$("checker").classList.remove("hidden");}else $("pinErr").textContent="Wrong PIN.";};
+$("tCheck").onclick=function(){
+  var c=makeCode($("tFirst").value,$("tLast").value,$("tPeriod").value,parseInt($("tPct").value,10),$("tDate").value.trim(),parseInt($("tMin").value,10));
+  var typed=$("tCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+  var ok=typed===c.replace("-","");
+  $("tResult").textContent=ok?"MATCH: this certificate is genuine.":"NO MATCH. Expected "+c+" for those values. Check spelling, period, percent, date, and minutes.";
+  $("tResult").style.color=ok?"var(--ok)":"var(--bad)";
+};
+window.__crewboss={DAYS:DAYS,makeCode:makeCode,state:function(){return S;}};
+})();
+</script>
+</body>
+</html>
