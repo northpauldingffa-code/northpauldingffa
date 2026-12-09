@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Studio | Module 4 Review</title>
+<style>
+:root{--red:#6B3226;--green:#3C6255;--tan:#D9C4A3;--cream:#F3ECE1;--ink:#2B2118;--muted:#6E6255;--gold:#C47A2C;--ok:#2F7A4A;--bad:#A33A2A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.4}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--red);margin:.2em 0 .4em}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:14px}
+.kicker{font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--green);text-transform:uppercase}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:2px solid var(--tan);border-radius:8px;background:#fff}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;background:var(--green);color:#fff}
+button.alt{background:var(--red)}
+button.ghost{background:transparent;color:var(--green);text-decoration:underline;padding:4px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{background:var(--green);color:#fff;border-radius:20px;padding:6px 12px;font-size:14px;font-weight:700}
+.pill.gold{background:var(--gold)}.pill.red{background:var(--red)}
+.opt{display:block;width:100%;text-align:left;background:var(--cream);color:var(--ink);border:2px solid var(--tan);margin:8px 0;font-weight:400}
+.opt.sel{border-color:var(--green);background:#E3ECE7}
+.opt.right{border-color:var(--ok);background:#E1F0E6}
+.opt.wrong{border-color:var(--bad);background:#F6E1DC}
+.fb{border-radius:8px;padding:12px;margin-top:10px}
+.fb.ok{background:#E1F0E6;border-left:0}.fb.no{background:#F6E1DC}
+.fb .pg{color:var(--muted);font-style:italic}
+.err{color:var(--bad);font-weight:700;min-height:1.2em}
+.day{display:flex;gap:6px;margin-bottom:10px}
+.day span{flex:1;height:8px;border-radius:4px;background:var(--tan)}
+.day span.done{background:var(--green)}.day span.now{background:var(--gold)}
+.hidden{display:none!important}
+.qpic{width:100%;max-width:380px;margin:4px auto 8px;background:#fff;border:2px solid var(--tan);border-radius:12px;padding:6px}.qpic svg{width:100%;height:auto;display:block;max-height:240px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:1px solid var(--tan);padding:6px;text-align:left}
+th{background:var(--green);color:#fff}
+.cert{border:6px double var(--green);text-align:center}
+.cert .big{font-size:42px;font-family:Cambria,Georgia,serif;color:var(--red);font-weight:700}
+.code{font-family:"Courier New",monospace;font-size:28px;letter-spacing:.1em;background:var(--cream);display:inline-block;padding:6px 14px;border-radius:8px}
+.small{font-size:14px;color:var(--muted)}
+.story{background:var(--green);color:#fff}
+.story h2{color:#fff}
+@media print{body{background:#fff}.noprint{display:none!important}.cert{box-shadow:none;border-color:#000}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- START -->
+<section id="start">
+  <div class="card story">
+    <div class="kicker" style="color:var(--tan)">Module 4 Review Game</div>
+    <h1 style="color:#fff">Design Studio</h1>
+    <p>You are the new design assistant at a landscape firm. Get through five days: name the principles, work the drafting table, check a plan, meet the client, and read the site. Every right call earns design fees. Every wrong call sends the plan back for redlines.</p>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div><label for="first">First name</label><input id="first" autocomplete="given-name"></div>
+      <div><label for="last">Last name</label><input id="last" autocomplete="family-name"></div>
+    </div>
+    <label for="period">Class period</label>
+    <select id="period"><option value="">Choose...</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+    <p class="err" id="startErr"></p>
+    <button id="go">Open the studio</button>
+    <p class="small" id="best"></p>
+    <p class="small">Chapters 2 to 7, <i>Landscaping Principles and Practices</i>. All drawings in this game are original. Keep your textbook and guided notes handy.</p>
+    <button class="ghost noprint" id="teacherLink">Teacher check</button>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="hidden">
+  <div class="hud">
+    <span class="pill" id="hudDay">Monday</span>
+    <span class="pill gold" id="hudMoney">$0</span>
+    <span class="pill red" id="hudInc">Redlines: 0</span>
+    <span class="pill" id="hudQ">1 of 28</span>
+  </div>
+  <div class="day" id="dayBar"></div>
+  <div class="card" id="intro"></div>
+  <div class="card" id="qcard">
+    <div class="kicker" id="qtopic"></div>
+    <h3 id="qtext"></h3>
+    <div id="qpic" class="qpic hidden"></div>
+    <div id="opts"></div>
+    <div id="numwrap" class="hidden"><input id="numIn" inputmode="decimal" placeholder="Type a number"></div>
+    <button id="submit" disabled>Lock it in</button>
+    <div id="fb" class="fb hidden"></div>
+    <button id="next" class="hidden alt">Next</button>
+  </div>
+</section>
+
+<!-- CERT -->
+<section id="done" class="hidden">
+  <div class="card cert" id="certCard">
+    <div class="kicker">Module 4: Design Principles and Drawing</div>
+    <h2>Design Studio Certificate</h2>
+    <p id="cName" style="font-size:24px;font-weight:700;margin:6px 0"></p>
+    <p id="cPeriod"></p>
+    <div class="big" id="cPct"></div>
+    <p id="cRight"></p>
+    <p id="cRank" style="font-weight:700;color:var(--green);font-size:20px"></p>
+    <p id="cMoney"></p>
+    <p id="cTime"></p>
+    <p>Completion code</p>
+    <div class="code" id="cCode"></div>
+    <h3 style="margin-top:18px">Day by day</h3>
+    <table id="cTable"></table>
+    <p id="cReview" class="small"></p>
+    <p class="small" style="font-weight:700;color:var(--red)">Take a screenshot of this whole certificate and upload it to the Canvas assignment.</p>
+  </div>
+  <div class="row noprint">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button class="alt" id="again">Play again</button>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section id="teacher" class="hidden noprint">
+  <div class="card">
+    <h2>Teacher Check</h2>
+    <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric">
+    <button id="pinGo">Unlock</button>
+    <p class="err" id="pinErr"></p>
+    <div id="checker" class="hidden">
+      <p class="small">Type the values exactly as they appear on the student's certificate.</p>
+      <div class="row"><div><label>First name</label><input id="tFirst"></div><div><label>Last name</label><input id="tLast"></div></div>
+      <div class="row"><div><label>Period</label><input id="tPeriod"></div><div><label>Percent (number only)</label><input id="tPct" inputmode="numeric"></div></div>
+      <div class="row"><div><label>Date (YYYY-MM-DD)</label><input id="tDate"></div><div><label>Minutes played</label><input id="tMin" inputmode="numeric"></div></div>
+      <label>Completion code</label><input id="tCode">
+      <button id="tCheck">Check code</button>
+      <p id="tResult" style="font-weight:700"></p>
+    </div>
+    <button class="ghost" id="tBack">Back to start</button>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var TEACHER_PIN = "0545";
+var SALT = "NPFFA-M4-design-2027";
+var STORE = "npffa_m4_design_best";
+var PER_DAY = 5;
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+// Each item: q (string or array of wordings), a (answer), w (wrong options), why, pg. Optional multi:true with a as array. Optional gen() for math.
+
+var SYM={"needled":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><polygon points=\"186.0,100.0 163.8,105.6 184.7,114.9 161.8,116.6 180.8,129.4 158.0,127.0 174.5,143.0 152.4,136.7 165.9,155.3 145.3,145.3 155.3,165.9 136.7,152.4 143.0,174.5 127.0,158.0 129.4,180.8 116.6,161.8 114.9,184.7 105.6,163.8 100.0,186.0 94.4,163.8 85.1,184.7 83.4,161.8 70.6,180.8 73.0,158.0 57.0,174.5 63.3,152.4 44.7,165.9 54.7,145.3 34.1,155.3 47.6,136.7 25.5,143.0 42.0,127.0 19.2,129.4 38.2,116.6 15.3,114.9 36.2,105.6 14.0,100.0 36.2,94.4 15.3,85.1 38.2,83.4 19.2,70.6 42.0,73.0 25.5,57.0 47.6,63.3 34.1,44.7 54.7,54.7 44.7,34.1 63.3,47.6 57.0,25.5 73.0,42.0 70.6,19.2 83.4,38.2 85.1,15.3 94.4,36.2 100.0,14.0 105.6,36.2 114.9,15.3 116.6,38.2 129.4,19.2 127.0,42.0 143.0,25.5 136.7,47.6 155.3,34.1 145.3,54.7 165.9,44.7 152.4,63.3 174.5,57.0 158.0,73.0 180.8,70.6 161.8,83.4 184.7,85.1 163.8,94.4\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"4\" stroke-linejoin=\"round\"/><line x1=\"100\" y1=\"100\" x2=\"140\" y2=\"100\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"137.58770483143633\" y2=\"113.68080573302674\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"130.64177772475912\" y2=\"125.71150438746157\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"120\" y2=\"134.64101615137753\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"106.94592710667722\" y2=\"139.39231012048833\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"93.05407289332278\" y2=\"139.39231012048833\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"80\" y2=\"134.64101615137756\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"69.35822227524088\" y2=\"125.71150438746159\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"62.412295168563666\" y2=\"113.68080573302676\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"60\" y2=\"100\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"62.41229516856366\" y2=\"86.31919426697326\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"69.35822227524088\" y2=\"74.28849561253843\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"79.99999999999999\" y2=\"65.35898384862246\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"93.05407289332278\" y2=\"60.60768987951168\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"106.9459271066772\" y2=\"60.607689879511675\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"120\" y2=\"65.35898384862246\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"130.64177772475912\" y2=\"74.28849561253841\" stroke=\"#3C6255\" stroke-width=\"2\"/><line x1=\"100\" y1=\"100\" x2=\"137.58770483143633\" y2=\"86.31919426697323\" stroke=\"#3C6255\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"#2B2118\"/></svg>","broadleaf":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M170.0 100.0 Q189.7 120.5 163.1 130.4 Q171.9 157.4 143.6 154.7 Q139.9 182.9 115.6 168.2 Q100.0 192.0 84.4 168.2 Q60.1 182.9 56.4 154.7 Q28.1 157.4 36.9 130.4 Q10.3 120.5 30.0 100.0 Q10.3 79.5 36.9 69.6 Q28.1 42.6 56.4 45.3 Q60.1 17.1 84.4 31.8 Q100.0 8.0 115.6 31.8 Q139.9 17.1 143.6 45.3 Q171.9 42.6 163.1 69.6 Q189.7 79.5 170.0 100.0Z\" fill=\"#E3EDE6\" stroke=\"#3C6255\" stroke-width=\"5\"/><ellipse cx=\"138\" cy=\"100\" rx=\"14\" ry=\"8\" transform=\"rotate(0 138 100)\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><ellipse cx=\"123.69261247063187\" cy=\"129.70959633378513\" rx=\"14\" ry=\"8\" transform=\"rotate(51.43235972877004 123.69261247063187 129.70959633378513)\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><ellipse cx=\"91.54420450966006\" cy=\"137.0472606629093\" rx=\"14\" ry=\"8\" transform=\"rotate(102.86471945754006 91.54420450966006 137.0472606629093)\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><ellipse cx=\"65.76318301970808\" cy=\"116.48758208646721\" rx=\"14\" ry=\"8\" transform=\"rotate(154.29707918631013 65.76318301970808 116.48758208646721)\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><ellipse cx=\"65.76318301970807\" cy=\"83.5124179135328\" rx=\"14\" ry=\"8\" transform=\"rotate(-154.29707918631016 65.76318301970807 83.5124179135328)\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><ellipse cx=\"91.54420450966005\" cy=\"62.952739337090705\" rx=\"14\" ry=\"8\" transform=\"rotate(-102.86471945754009 91.54420450966005 62.952739337090705)\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><ellipse cx=\"123.69261247063187\" cy=\"70.29040366621487\" rx=\"14\" ry=\"8\" transform=\"rotate(-51.43235972877004 123.69261247063187 70.29040366621487)\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"#2B2118\"/></svg>","decShrub":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M169.0 100.0 L178.0 112.4 L177.0 125.0 L166.8 134.0 L163.1 145.8 L156.6 156.6 L143.5 159.9 L135.0 168.6 L124.4 175.1 L111.4 172.1 L100.0 183.0 L87.8 177.0 L77.8 168.5 L62.8 173.1 L54.7 162.3 L49.8 150.2 L34.5 147.6 L26.0 137.7 L33.4 121.6 L21.0 112.5 L18.0 100.0 L31.8 89.2 L24.9 75.6 L27.8 63.2 L39.3 55.9 L44.8 44.8 L53.0 35.3 L66.4 34.1 L76.2 26.8 L87.6 22.0 L100.0 27.0 L113.0 18.0 L124.1 25.8 L132.7 35.8 L148.2 33.7 L154.4 45.6 L157.4 58.3 L172.2 63.2 L178.9 74.4 L169.1 89.0 L180.0 100.0Z\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"144\" cy=\"100\" r=\"5\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"2.5\"/><circle cx=\"133.70595549723504\" cy=\"128.28265482620773\" r=\"5\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"2.5\"/><circle cx=\"107.64051981734494\" cy=\"143.33154113253715\" r=\"5\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"2.5\"/><circle cx=\"78.00000000000001\" cy=\"138.10511776651532\" r=\"5\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"2.5\"/><circle cx=\"58.65352468542003\" cy=\"115.04888630632944\" r=\"5\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"2.5\"/><circle cx=\"58.65352468542003\" cy=\"84.95111369367058\" r=\"5\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"2.5\"/><circle cx=\"77.99999999999997\" cy=\"61.89488223348471\" r=\"5\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"2.5\"/><circle cx=\"107.64051981734492\" cy=\"56.668458867462846\" r=\"5\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"2.5\"/><circle cx=\"133.70595549723504\" cy=\"71.71734517379225\" r=\"5\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"#2B2118\"/></svg>","decTree":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><circle cx=\"100\" cy=\"100\" r=\"88\" fill=\"none\" stroke=\"#2B2118\" stroke-width=\"7\"/><path d=\"M100 100 L180 100 M145 100 L165.75608989931652 124.0028465218816\" stroke=\"#2B2118\" stroke-width=\"4\" fill=\"none\"/><path d=\"M100 100 L156.5685424949238 156.5685424949238 M131.81980515339464 131.81980515339464 L129.52400152871655 163.46915261552138\" stroke=\"#2B2118\" stroke-width=\"4\" fill=\"none\"/><path d=\"M100 100 L100 180 M100 145 L75.9971534781184 165.75608989931652\" stroke=\"#2B2118\" stroke-width=\"4\" fill=\"none\"/><path d=\"M100 100 L43.4314575050762 156.5685424949238 M68.18019484660536 131.81980515339464 L36.530847384478626 129.52400152871655\" stroke=\"#2B2118\" stroke-width=\"4\" fill=\"none\"/><path d=\"M100 100 L20 100.00000000000001 M55 100 L34.24391010068348 75.9971534781184\" stroke=\"#2B2118\" stroke-width=\"4\" fill=\"none\"/><path d=\"M100 100 L43.43145750507618 43.4314575050762 M68.18019484660536 68.18019484660536 L70.47599847128342 36.53084738447865\" stroke=\"#2B2118\" stroke-width=\"4\" fill=\"none\"/><path d=\"M100 100 L99.99999999999999 20 M99.99999999999999 55 L124.00284652188157 34.243910100683465\" stroke=\"#2B2118\" stroke-width=\"4\" fill=\"none\"/><path d=\"M100 100 L156.5685424949238 43.43145750507618 M131.81980515339464 68.18019484660536 L163.46915261552135 70.47599847128342\" stroke=\"#2B2118\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"#2B2118\"/></svg>","vine":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"10\" y=\"60\" width=\"180\" height=\"16\" fill=\"#6B3226\"/><path d=\"M14 98 q12 -14 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"5\"/><circle cx=\"30\" cy=\"100\" r=\"6\" fill=\"#3C6255\"/><circle cx=\"70\" cy=\"100\" r=\"6\" fill=\"#3C6255\"/><circle cx=\"110\" cy=\"100\" r=\"6\" fill=\"#3C6255\"/><circle cx=\"150\" cy=\"100\" r=\"6\" fill=\"#3C6255\"/></svg>","groundcover":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"14\" y=\"14\" width=\"172\" height=\"172\" fill=\"none\" stroke=\"#2B2118\" stroke-width=\"3\"/><path d=\"M22 28 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M54 28 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M86 28 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M118 28 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M150 28 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M34 44 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M66 44 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M98 44 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M130 44 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M162 44 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M22 60 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M54 60 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M86 60 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M118 60 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M150 60 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M34 76 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M66 76 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M98 76 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M130 76 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M162 76 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M22 92 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M54 92 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M86 92 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M118 92 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M150 92 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M34 108 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M66 108 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M98 108 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M130 108 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M162 108 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M22 124 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M54 124 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M86 124 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M118 124 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M150 124 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M34 140 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M66 140 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M98 140 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M130 140 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M162 140 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M22 156 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M54 156 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M86 156 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M118 156 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M150 156 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M34 172 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M66 172 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M98 172 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M130 172 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/><path d=\"M162 172 q6 -6 12 0 t12 0\" fill=\"none\" stroke=\"#3C6255\" stroke-width=\"3\"/></svg>","brick":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"10\" y=\"30\" width=\"180\" height=\"140\" fill=\"#E9D2C2\" stroke=\"#2B2118\" stroke-width=\"3\"/><line x1=\"10\" y1=\"30\" x2=\"190\" y2=\"30\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"10\" y1=\"30\" x2=\"10\" y2=\"50\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"50\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"90\" y1=\"30\" x2=\"90\" y2=\"50\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"130\" y1=\"30\" x2=\"130\" y2=\"50\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"170\" y1=\"30\" x2=\"170\" y2=\"50\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"10\" y1=\"50\" x2=\"190\" y2=\"50\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"30\" y1=\"50\" x2=\"30\" y2=\"70\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"70\" y1=\"50\" x2=\"70\" y2=\"70\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"110\" y1=\"50\" x2=\"110\" y2=\"70\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"150\" y1=\"50\" x2=\"150\" y2=\"70\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"190\" y1=\"50\" x2=\"190\" y2=\"70\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"10\" y1=\"70\" x2=\"190\" y2=\"70\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"10\" y1=\"70\" x2=\"10\" y2=\"90\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"50\" y1=\"70\" x2=\"50\" y2=\"90\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"90\" y1=\"70\" x2=\"90\" y2=\"90\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"130\" y1=\"70\" x2=\"130\" y2=\"90\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"170\" y1=\"70\" x2=\"170\" y2=\"90\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"10\" y1=\"90\" x2=\"190\" y2=\"90\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"30\" y1=\"90\" x2=\"30\" y2=\"110\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"70\" y1=\"90\" x2=\"70\" y2=\"110\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"110\" y1=\"90\" x2=\"110\" y2=\"110\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"150\" y1=\"90\" x2=\"150\" y2=\"110\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"190\" y1=\"90\" x2=\"190\" y2=\"110\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"10\" y1=\"110\" x2=\"190\" y2=\"110\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"10\" y1=\"110\" x2=\"10\" y2=\"130\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"50\" y1=\"110\" x2=\"50\" y2=\"130\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"90\" y1=\"110\" x2=\"90\" y2=\"130\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"130\" y1=\"110\" x2=\"130\" y2=\"130\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"170\" y1=\"110\" x2=\"170\" y2=\"130\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"10\" y1=\"130\" x2=\"190\" y2=\"130\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"30\" y1=\"130\" x2=\"30\" y2=\"150\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"70\" y1=\"130\" x2=\"70\" y2=\"150\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"110\" y1=\"130\" x2=\"110\" y2=\"150\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"150\" y1=\"130\" x2=\"150\" y2=\"150\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"190\" y1=\"130\" x2=\"190\" y2=\"150\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"10\" y1=\"150\" x2=\"190\" y2=\"150\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"10\" y1=\"150\" x2=\"10\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"50\" y1=\"150\" x2=\"50\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"90\" y1=\"150\" x2=\"90\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"130\" y1=\"150\" x2=\"130\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"170\" y1=\"150\" x2=\"170\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/></svg>","decking":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"10\" y=\"30\" width=\"180\" height=\"140\" fill=\"#F1E3C8\" stroke=\"#2B2118\" stroke-width=\"3\"/><line x1=\"32\" y1=\"30\" x2=\"32\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"54\" y1=\"30\" x2=\"54\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"76\" y1=\"30\" x2=\"76\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"98\" y1=\"30\" x2=\"98\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"120\" y1=\"30\" x2=\"120\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"142\" y1=\"30\" x2=\"142\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"164\" y1=\"30\" x2=\"164\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/><line x1=\"186\" y1=\"30\" x2=\"186\" y2=\"170\" stroke=\"#2B2118\" stroke-width=\"2\"/></svg>","fence":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M20 150 L20 40 L80 40 M120 40 L180 40 L180 150 L20 150\" fill=\"none\" stroke=\"#2B2118\" stroke-width=\"6\"/><line x1=\"80\" y1=\"40\" x2=\"112\" y2=\"12\" stroke=\"#2B2118\" stroke-width=\"5\"/><circle cx=\"20\" cy=\"40\" r=\"8\" fill=\"#2B2118\"/><circle cx=\"80\" cy=\"40\" r=\"8\" fill=\"#2B2118\"/><circle cx=\"120\" cy=\"40\" r=\"8\" fill=\"#2B2118\"/><circle cx=\"180\" cy=\"40\" r=\"8\" fill=\"#2B2118\"/><circle cx=\"180\" cy=\"95\" r=\"8\" fill=\"#2B2118\"/><circle cx=\"180\" cy=\"150\" r=\"8\" fill=\"#2B2118\"/><circle cx=\"100\" cy=\"150\" r=\"8\" fill=\"#2B2118\"/><circle cx=\"20\" cy=\"150\" r=\"8\" fill=\"#2B2118\"/><circle cx=\"20\" cy=\"95\" r=\"8\" fill=\"#2B2118\"/></svg>","aggregate":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"10\" y=\"30\" width=\"180\" height=\"140\" fill=\"#E7E4DE\" stroke=\"#2B2118\" stroke-width=\"3\"/><circle cx=\"18\" cy=\"38\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"71\" cy=\"67\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"124\" cy=\"96\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"177\" cy=\"125\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"64\" cy=\"154\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"117\" cy=\"57\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"170\" cy=\"86\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"57\" cy=\"115\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"110\" cy=\"144\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"163\" cy=\"47\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"50\" cy=\"76\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"103\" cy=\"105\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"156\" cy=\"134\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"43\" cy=\"163\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"96\" cy=\"66\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"149\" cy=\"95\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"36\" cy=\"124\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"89\" cy=\"153\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"142\" cy=\"56\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"29\" cy=\"85\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"82\" cy=\"114\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"135\" cy=\"143\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"22\" cy=\"46\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"75\" cy=\"75\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"128\" cy=\"104\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"181\" cy=\"133\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"68\" cy=\"162\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"121\" cy=\"65\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"174\" cy=\"94\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"61\" cy=\"123\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"114\" cy=\"152\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"167\" cy=\"55\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"54\" cy=\"84\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"107\" cy=\"113\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"160\" cy=\"142\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"47\" cy=\"45\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"100\" cy=\"74\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"153\" cy=\"103\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"40\" cy=\"132\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"93\" cy=\"161\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"146\" cy=\"64\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"33\" cy=\"93\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"86\" cy=\"122\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"139\" cy=\"151\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"26\" cy=\"54\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"79\" cy=\"83\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"132\" cy=\"112\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"19\" cy=\"141\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"72\" cy=\"44\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"125\" cy=\"73\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"178\" cy=\"102\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"65\" cy=\"131\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"118\" cy=\"160\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"171\" cy=\"63\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"58\" cy=\"92\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"111\" cy=\"121\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"164\" cy=\"150\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"51\" cy=\"53\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"104\" cy=\"82\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"157\" cy=\"111\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"44\" cy=\"140\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"97\" cy=\"43\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"150\" cy=\"72\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"37\" cy=\"101\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"90\" cy=\"130\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"143\" cy=\"159\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"30\" cy=\"62\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"83\" cy=\"91\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"136\" cy=\"120\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"23\" cy=\"149\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"76\" cy=\"52\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"129\" cy=\"81\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"182\" cy=\"110\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"69\" cy=\"139\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"122\" cy=\"42\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"175\" cy=\"71\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"62\" cy=\"100\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"115\" cy=\"129\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"168\" cy=\"158\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"55\" cy=\"61\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"108\" cy=\"90\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"161\" cy=\"119\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"48\" cy=\"148\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"101\" cy=\"51\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"154\" cy=\"80\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"41\" cy=\"109\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"94\" cy=\"138\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"147\" cy=\"41\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"34\" cy=\"70\" r=\"2\" fill=\"#2B2118\"/><circle cx=\"87\" cy=\"99\" r=\"2\" fill=\"#2B2118\"/></svg>","steps":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"30\" y=\"20\" width=\"140\" height=\"80\" fill=\"#E7E4DE\" stroke=\"#2B2118\" stroke-width=\"3\"/><rect x=\"50\" y=\"100\" width=\"100\" height=\"20\" fill=\"#E7E4DE\" stroke=\"#2B2118\" stroke-width=\"3\"/><rect x=\"50\" y=\"120\" width=\"100\" height=\"20\" fill=\"#E7E4DE\" stroke=\"#2B2118\" stroke-width=\"3\"/><rect x=\"50\" y=\"140\" width=\"100\" height=\"20\" fill=\"#E7E4DE\" stroke=\"#2B2118\" stroke-width=\"3\"/><rect x=\"50\" y=\"160\" width=\"100\" height=\"20\" fill=\"#E7E4DE\" stroke=\"#2B2118\" stroke-width=\"3\"/></svg>","stone":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><rect x=\"10\" y=\"30\" width=\"180\" height=\"140\" fill=\"#D8DCE3\" stroke=\"#2B2118\" stroke-width=\"3\"/><rect x=\"18\" y=\"38\" width=\"52\" height=\"40\" rx=\"14\" fill=\"#C2C8D2\" stroke=\"#2B2118\" stroke-width=\"2\"/><rect x=\"76\" y=\"36\" width=\"40\" height=\"46\" rx=\"14\" fill=\"#C2C8D2\" stroke=\"#2B2118\" stroke-width=\"2\"/><rect x=\"122\" y=\"40\" width=\"60\" height=\"34\" rx=\"14\" fill=\"#C2C8D2\" stroke=\"#2B2118\" stroke-width=\"2\"/><rect x=\"20\" y=\"86\" width=\"36\" height=\"44\" rx=\"14\" fill=\"#C2C8D2\" stroke=\"#2B2118\" stroke-width=\"2\"/><rect x=\"62\" y=\"88\" width=\"56\" height=\"40\" rx=\"14\" fill=\"#C2C8D2\" stroke=\"#2B2118\" stroke-width=\"2\"/><rect x=\"124\" y=\"80\" width=\"58\" height=\"46\" rx=\"14\" fill=\"#C2C8D2\" stroke=\"#2B2118\" stroke-width=\"2\"/><rect x=\"22\" y=\"136\" width=\"58\" height=\"28\" rx=\"14\" fill=\"#C2C8D2\" stroke=\"#2B2118\" stroke-width=\"2\"/><rect x=\"86\" y=\"134\" width=\"44\" height=\"30\" rx=\"14\" fill=\"#C2C8D2\" stroke=\"#2B2118\" stroke-width=\"2\"/><rect x=\"136\" y=\"132\" width=\"46\" height=\"32\" rx=\"14\" fill=\"#C2C8D2\" stroke=\"#2B2118\" stroke-width=\"2\"/></svg>"};
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function distinct(a,ws){var o=[];ws.forEach(function(w){if(w!==a&&o.indexOf(w)<0)o.push(w);});return o.slice(0,3);}
+// --- drawings (original) ---
+function protractorSvg(deg){var cx=150,cy=150,r=120,s='<svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg"><path d="M30 150 A120 120 0 0 1 270 150 Z" fill="#F3ECE1" stroke="#6E6255" stroke-width="2"/>';
+ for(var d=0;d<=180;d+=5){var a=Math.PI*d/180,x1=cx+r*Math.cos(Math.PI-a),y1=cy-r*Math.sin(a),k=d%30===0?14:(d%10===0?8:4),x2=cx+(r-k)*Math.cos(Math.PI-a),y2=cy-(r-k)*Math.sin(a);s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#6E6255" stroke-width="1.5"/>';
+  if(d%30===0){var tx=cx+(r-26)*Math.cos(Math.PI-a),ty=cy-(r-26)*Math.sin(a);s+='<text x="'+tx.toFixed(1)+'" y="'+(ty+4).toFixed(1)+'" font-size="10" text-anchor="middle" fill="#6E6255">'+d+'</text>';var t2x=cx+(r-40)*Math.cos(Math.PI-a),t2y=cy-(r-40)*Math.sin(a);s+='<text x="'+t2x.toFixed(1)+'" y="'+(t2y+4).toFixed(1)+'" font-size="9" text-anchor="middle" fill="#A99">'+(180-d)+'</text>';}}
+ var a=Math.PI*deg/180;s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx-140)+'" y2="'+cy+'" stroke="#6B3226" stroke-width="4"/><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+140*Math.cos(Math.PI-a)).toFixed(1)+'" y2="'+(cy-140*Math.sin(a)).toFixed(1)+'" stroke="#6B3226" stroke-width="4"/><circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#2B2118"/></svg>';return s;}
+function contourSvg(kind){var s='<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#fff"/>',L=function(d,lab,x,y){return '<path d="'+d+'" fill="none" stroke="#3C6255" stroke-width="2.5" stroke-dasharray="9 5"/>'+(lab?'<text x="'+x+'" y="'+y+'" font-size="12" fill="#6B3226" font-weight="bold">'+lab+'</text>':'');};
+ if(kind==="summit"||kind==="depression"){for(var i=0;i<4;i++){var rx=120-i*28,ry=80-i*19;var v=kind==="summit"?20+i*2:26-i*2;s+=L('M'+(150-rx)+' 100 a'+rx+' '+ry+' 0 1 0 '+(2*rx)+' 0 a'+rx+' '+ry+' 0 1 0 '+(-2*rx)+' 0',v,150-rx+4,96);}}
+ else if(kind==="valley"||kind==="ridge"){for(var i=0;i<5;i++){var y=22+i*28;var v=kind==="valley"?28-i*2:20+i*2;s+=L('M20 '+(y+60)+' L150 '+y+' L280 '+(y+60),v,24,y+52);}}
+ else {var gap=kind==="steep"?12:40;for(var i=0;i<(kind==="steep"?12:5);i++){var x=30+i*gap;s+=L('M'+x+' 10 Q'+(x+15)+' 100 '+x+' 190',(kind==="steep"?(i%3===0?20+i*2:''):20+i*2),x+3,24);}}
+ return s+'</svg>';}
+// --- banks ---
+var PRIN=[["Matching shrubs stand on each side of the front door, mirror images of each other.","Symmetric balance","p. 12"],["A big tree on one side of the house is balanced by a group of shrubs and a bench on the other side.","Asymmetric balance","p. 12"],
+ ["Palm trees in the foreground balance distant tall buildings.","Proximal/distal balance","p. 12, Fig. 2-5"],["Plants step down to pull the eye toward the front door.","Focalization of interest","p. 13, Fig. 2-6"],
+ ["A bed is cut back from 14 species and 6 colors to 4 species and 2 colors.","Simplicity","pp. 13, 19"],["The patio and pergola repeat the 45-degree angles of the house.","Rhythm and line","p. 20, Fig. 2-20"],
+ ["Small, low plants are used in a children's play area scaled to their height.","Proportion","p. 23"],["The garden wall uses the same brick as the house.","Unity","p. 23"],
+ ["Street trees bring a city canyon of tall buildings back to human scale.","Proportion","p. 23"],["Plant species are repeated at prominent points between use areas.","Unity","p. 23"],["Turf, pavement, and flower beds form repeating parallel arcs.","Rhythm and line","p. 14, Fig. 2-8"]];
+var PNAMES=["Symmetric balance","Asymmetric balance","Proximal/distal balance","Focalization of interest","Simplicity","Rhythm and line","Proportion","Unity"];
+function prinItem(){var r=rnd(PRIN);return {q:"Which principle of design does this show? "+r[0],a:r[1],w:shuffle(PNAMES.filter(function(x){return x!==r[1];})).slice(0,3),why:r[0]+" This is "+r[1].toLowerCase()+".",pg:r[2]};}
+function angleItem(){var d=rnd([20,25,30,35,40,50,55,60,65,70,75,105,110,115,120,125,130,135,140,145,150,155,160]);
+ return {q:"The second line crosses the protractor at the mark shown. Reading up from 0 on the lower line, what is the angle?",svg:protractorSvg(d),a:d+"°",w:distinct(d+"°",[(180-d)+"°",(d+10)+"°",(d-10)+"°",(d+15)+"°"]),why:"Start at 0 on the lower line and read up the same scale to "+d+"°. Reading the other scale gives "+(180-d)+"°, the double-scale mistake.",pg:"pp. 34 to 35, Fig. 3-15"};}
+function scaleItem(){var t=Math.random();if(t<0.45){var sc=rnd([10,20,30,40,50]),k=rnd([2,3,4,5,6,7,8,9]),ft=sc*k/2;return {q:"Using the engineer's scale at 1\" = "+sc+"', how many inches long is a "+ft+"-foot line on the plan?",a:k/2,num:true,unit:"inches",why:ft+" ÷ "+sc+" = "+(k/2)+" inches.",pg:"pp. 35 to 36, Table 3-1"};}
+ if(t<0.75){var f=rnd([["1/4",4,0.25],["1/8",8,0.125]]),n=rnd([2,3,4,5,6]),ft=f[1]*n;return {q:"Using the architect's scale at "+f[0]+"\" = 1', how many inches long is a "+ft+"-foot line?",a:n,num:true,unit:"inches",why:ft+" ft × "+f[0]+" in per ft = "+n+" inches.",pg:"pp. 35 to 36, Table 3-1"};}
+ var sc=rnd([5,10,20]),k=rnd([1,2,3,4]),w=sc*k;return {q:"A plant is "+w+" feet wide. At 1\" = "+sc+"', how far apart (in inches) do you set the compass legs?",a:k/2,num:true,unit:"inches",why:"On paper the circle is "+k+" inches across; the compass is set to the radius, half of that: "+(k/2)+" inches.",pg:"p. 34, Fig. 3-13"};}
+var SYMQ=[["needled","Needled evergreen","Spiny leaves and a rigid edge, like pine or spruce.","Fig. 5-2"],["broadleaf","Broadleaved evergreen","Larger leaves and a semirigid habit, like holly or camellia.","Fig. 5-3"],
+ ["decShrub","Deciduous shrub","A loose, irregular edge for a less rigid habit.","Fig. 5-4"],["decTree","Deciduous tree","Wider with thicker, darker lines for its height.","Fig. 5-5"],["vine","Vine","Vines grow in a line, so the symbol rambles along a wall or fence.","Fig. 5-6"],
+ ["groundcover","Trailing groundcover","Groundcover symbols are textural, applied to the whole bed.","Fig. 5-7"],["brick","Brick paving","Rectangular units with staggered joints.","Fig. 5-8"],["decking","Decking","Parallel boards.","Fig. 5-8"],["fence","Fencing with gate","Dots are posts; the swinging line is the gate.","Fig. 5-8"],
+ ["aggregate","Loose aggregate or mulch","Stippled dots stand for crushed stone, marble chips, or wood chips.","Fig. 5-8"],["steps","Steps and landing","Each line is a step below the landing.","Fig. 5-8"],["stone","Stonework","Irregular stones fitted together.","Fig. 5-8"]];
+function symItem(){var r=rnd(SYMQ);return {q:"What does this plan view symbol represent?",svg:'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'+SYM[r[0]].replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")+'</svg>',a:r[1],w:shuffle(SYMQ.filter(function(x){return x[1]!==r[1];}).map(function(x){return x[1];})).slice(0,3),why:r[2],pg:r[3]};}
+var LANDS=[["summit","Summit (hilltop)","Closed rings with elevations rising toward the center."],["depression","Depression","Closed rings with elevations dropping toward the center."],["valley","Valley","The V points uphill, toward the higher numbers."],
+ ["ridge","Ridge","The V points downhill, toward the lower numbers."],["steep","Steep slope","Contour lines are closely spaced."],["gradual","Gradual slope","Contour lines are widely spaced."]];
+function landItem(){var r=rnd(LANDS);return {q:"Read the contour lines. Which land form is this?",svg:contourSvg(r[0]),a:r[1],w:shuffle(LANDS.filter(function(x){return x!==r;}).map(function(x){return x[1];})).slice(0,3),why:r[2],pg:"pp. 88 to 89, Fig. 7-4"};}
+function slopeItem(){var run=rnd([20,40,50,100,200]),pct=rnd([2,3,4,5,6,8,10,12,15,20,25,30,40,50]),rise=pct*run/100;if(rise!==Math.round(rise*10)/10){run=100;rise=pct;}
+ return {q:"The ground drops "+rise+" feet over a horizontal distance of "+run+" feet. What is the percent of slope?",a:pct,num:true,unit:"%",why:rise+" ÷ "+run+" × 100 = "+pct+"%.",pg:"p. 90, Fig. 7-6"};}
+var COMP=[["a patio",3,"1/2% to 3%"],["a lawn",5,"1% to 5%"],["a walk",8,"1/2% to 8%"],["a driveway",11,"up to 11%"],["a bank planted with grass",33,"up to 33%"],["a bank of groundcovers and shrubs",50,"up to 50%"],["steps",65,"up to 65%"]];
+function compItem(){var c=rnd(COMP),ok=Math.random()<0.5,p=ok?Math.max(1,c[1]-rnd([0,1,2])):c[1]+rnd([2,4,7,10]);
+ return {q:"A client wants "+c[0]+" on a "+p+"% slope. According to Figure 7-7, is that within the allowable slope?",a:ok?"Yes, it is allowable":"No, it is too steep",w:[ok?"No, it is too steep":"Yes, it is allowable","Only if it is drawn on Mylar","Slope does not matter for this use"],why:"Allowable slope for "+c[0]+" is "+c[2]+".",pg:"p. 91, Fig. 7-7"};}
+
+var BANK={
+ tools:[
+  {q:["Which tool must stay flush with the edge of the drawing board?"],a:"T-square",w:["Protractor","Kneaded eraser","French curve"],why:"Keep the T-square flush with the board edge to draw parallel lines.",pg:"p. 31"},
+  {q:["Which lead is the softest?"],a:"6B",w:["9H","2H","HB"],why:"The higher the B number, the softer the lead.",pg:"p. 32"},
+  {q:["Which lead do most designers use for basic drawing?"],a:"2H or 3H",w:["6B","9H","4B"],why:"Most designers use 2H or 3H.",pg:"p. 32"},
+  {q:["Which scale divides the inch into multiples of 10?"],a:"Engineer's scale",w:["Architect's scale","Protractor","Ames guide"],why:"The engineer's scale reads tenths, such as 1.5 feet.",pg:"p. 35"},
+  {q:["Which eraser lightens a line when you press it onto the paper?"],a:"Kneaded eraser",w:["Liquid eraser","Electric eraser","Erasure shield"],why:"A kneaded eraser lifts graphite by pressing.",pg:"p. 37"},
+  {q:["Which tape should hold your drawing to the table?"],a:"Drafting tape",w:["Masking tape","Duct tape","Transparent mending tape"],why:"Masking tape grips too hard and can tear the paper.",pg:"p. 37"},
+  {q:["Guidelines for work that will be photocopied should be drawn in:"],a:"Light blue",w:["Black marker","Red ink","6B pencil"],why:"Photocopiers do not reproduce light blue well.",pg:"p. 46"},
+  {q:["Which lettering method is called \"sticky back\"?"],a:"Transfer film",w:["Lettering templates","Hand lettering","Press-on letters"],why:"Transfer film has an adhesive back and runs through a copier.",pg:"p. 44"},
+  {q:["A disadvantage of waxed press-on letters is that:"],a:"Vowels run out before consonants",w:["They cannot be removed","They are hand drawn","They are free"],why:"Table 4-1 lists them as expensive, cracking with age, and wasteful.",pg:"p. 43, Table 4-1"},
+  {q:["How many guidelines does basic block lettering use?"],a:"Three",w:["One","Five","Seven"],why:"Basic block letters use three guidelines.",pg:"p. 44"},
+  {q:["Which instrument CANNOT make line-width variation?"],a:"Technical pen",w:["Chisel-tipped pencil","Broad-nib marker","Flat sketch pencil"],why:"Technical pen tips cannot be modified.",pg:"p. 47"}],
+ plan:[
+  {q:["Plant symbols are drawn at the plant's:"],a:"Mature size",w:["Size at planting","Container size","Height"],why:"Plants are drawn at full or near-mature size.",pg:"p. 52"},
+  {q:["What marks where a plant goes into the ground?"],a:"A dot in the center of the symbol",w:["An X on the edge","A leader line","A number code"],why:"A prominent center dot marks the planting spot.",pg:"p. 53"},
+  {q:["A shrub partly hidden under a tree is drawn with:"],a:"A thinner, lighter, or broken line",w:["A thicker line","A bright color","No line at all"],why:"That is line-weight variation.",pg:"p. 55"},
+  {q:["Plants are labeled for clients using:"],a:"Common names",w:["Botanical names only","Code numbers only","Nursery prices"],why:"Common names are easier for clients to understand.",pg:"p. 58"},
+  {q:["Which goes in the largest lettering on the plan?"],a:"The client's name",w:["The designer's name","The plant list","The scale"],why:"The client's name is the most prominent.",pg:"p. 58"},
+  {q:["The plant list is arranged alphabetically by:"],a:"Botanical name",w:["Common name","Size","Price"],why:"Botanical names alphabetically, common names in the next column.",pg:"p. 58"},
+  {q:["A drawing seen from above, like from an airplane, is a(n):"],a:"Plan view",w:["Elevation view","Perspective view","Section view"],why:"The plan view is the most common landscape drawing.",pg:"p. 51"},
+  {q:["What is the preferred shape of a layout sheet?"],a:"Two-thirds as wide as it is long",w:["Perfectly square","Long and thin","Round"],why:"Example: 24 by 36 inches.",pg:"p. 67"},
+  {q:["Which paper is best for marker renderings because it does not bleed?"],a:"Marker paper",w:["Newsprint","Quadrille paper","Sketch paper"],why:"Marker paper has little to no absorbency.",pg:"p. 66, Table 5-1"},
+  {q:["Why use color markers in a well-ventilated area?"],a:"Xylene vapor can be harmful",w:["They dry too slowly","They smell like ammonia","They catch fire easily"],why:"CAUTION box: xylene vapor is potentially harmful if inhaled.",pg:"p. 63"}],
+ client:[
+  {q:["Landscaping is called a cyclic process because:"],a:"Satisfaction leads to new desires and upgrades",w:["Plants die every year","Designers move every year","Contracts last one cycle"],why:"Completion at one level sows the seeds for a higher level.",pg:"pp. 74 to 75"},
+  {q:["The two tracks of the design process are:"],a:"Site analysis and program analysis",w:["Bidding and billing","Planting and pruning","Drawing and lettering"],why:"Figure 6-2 shows the two-track process.",pg:"p. 76"},
+  {q:["Why keep site and program analysis separate at first?"],a:"So the client's wishes do not make the designer overlook uses of the site",w:["To save paper","Because they are done by different companies","The law requires it"],why:"Seeing the site through the client's eyes can hide possibilities.",pg:"p. 77"},
+  {q:["The first client interview is for:"],a:"Data collection",w:["Opinion formulation","Final billing","Plant installation"],why:"Collect data, not opinions.",pg:"p. 77"},
+  {q:["Meshing the client's program with the site's potential is called:"],a:"Synthesis",w:["Grading","Rendering","Massing"],why:"Synthesis, Figure 6-2.",pg:"p. 80"},
+  {q:["When should the budget be discussed?"],a:"Early, and each time changes are made",w:["Only at final billing","Never","After construction"],why:"Money is almost always an object to clients.",pg:"p. 80"},
+  {q:["Which drawing uses loose bubbles to show relationships between use areas?"],a:"Functional diagram",w:["Final plan","Base map","Elevation"],why:"Functional diagrams are also called bubble diagrams.",pg:"p. 80"},
+  {q:["Which drawing is usually the first draft shown to the client?"],a:"Preliminary design",w:["Functional diagram","Final plan","Plant list"],why:"Few preliminary designs pass the client test without changes.",pg:"p. 82"},
+  {q:["Which drawing has the most sophisticated graphics?"],a:"Final plan",w:["Functional diagram","Preliminary design","Bubble sketch"],why:"Final plans are completely specific.",pg:"p. 82"},
+  {q:["The most deeply hidden client motivation is often the desire to:"],a:"Impress friends and neighbors",w:["Save water","Sell the house next week","Avoid mowing"],why:"The third layer of motivation.",pg:"pp. 79 to 80"}],
+ site:[
+  {q:["The minimum distance a structure can be from a property line is the:"],a:"Setback",w:["Easement","Right-of-way","Zero lot line"],why:"Setbacks apply to walls, fences, pools, and outbuildings.",pg:"p. 85"},
+  {q:["Private land legally usable for public purposes, such as utility access, is a(n):"],a:"Easement",w:["Setback","Deed restriction","Zoning district"],why:"Owners are restricted in what they can place there.",pg:"pp. 85 to 86"},
+  {q:["Where are legal property boundaries filed?"],a:"The county clerk's office",w:["The USGS","The nursery","The FFA office"],why:"Fences and hedgerows may not be the legal line.",pg:"p. 87"},
+  {q:["Existing contours are drawn as:"],a:"Broken lines",w:["Solid lines","Red lines","Dotted circles"],why:"Proposed contours are solid lines.",pg:"p. 88"},
+  {q:["Runoff water flows:"],a:"Downhill, perpendicular to the contours",w:["Along the contour lines","Uphill","Toward the summit"],why:"Water crosses contours at right angles.",pg:"p. 89"},
+  {q:["What slope is perceived as flat?"],a:"5% or less",w:["15% or less","25% or less","Only 0%"],why:"Land 5% or less is perceived as flat.",pg:"p. 90"},
+  {q:["Turf needs at least what slope to drain surface water?"],a:"1%",w:["0%","10%","25%"],why:"Knowledge Builder, p. 90.",pg:"p. 90"},
+  {q:["Removing earth from a slope is called:"],a:"Cutting",w:["Filling","Benching","Massing"],why:"Adding earth is filling.",pg:"p. 91"},
+  {q:["Before grading, the topsoil should be:"],a:"Stripped and stockpiled",w:["Buried under the fill","Hauled away for good","Left in place"],why:"Spread it back over the finished grade.",pg:"p. 92"},
+  {q:["A plan view of the existing buildings, hardscape, and plants drawn to scale is the:"],a:"Base map",w:["Final plan","Plant list","Functional diagram"],why:"The base map comes before the analysis.",pg:"p. 95"}]};
+var DAYS=[
+ {name:"Monday",title:"Principles Review",topic:"The six principles of design (Ch. 2)",intro:"The senior designer hands you photos of finished jobs. Name the principle in each.",gen:function(){return [prinItem(),prinItem(),prinItem(),prinItem(),prinItem()];}},
+ {name:"Tuesday",title:"Drafting Table",topic:"Instruments, scales, and lettering (Ch. 3 and 4)",intro:"Set up your table. Measure angles, scale lines, and pick the right tools.",gen:function(){return [angleItem(),angleItem(),scaleItem(),scaleItem()].concat(shuffle(BANK.tools).slice(0,2));}},
+ {name:"Wednesday",title:"Plan Check",topic:"Symbols, labels, and media (Ch. 5)",intro:"Check a new hire's plan before it goes to the client.",gen:function(){return [symItem(),symItem(),symItem()].concat(shuffle(BANK.plan).slice(0,2));}},
+ {name:"Thursday",title:"Client Day",topic:"The landscape process and client interview (Ch. 6)",intro:"Meet the client and move the design from bubbles to a final plan.",gen:function(){return shuffle(BANK.client).slice(0,5);}},
+ {name:"Friday",title:"Site Day",topic:"Contours, slope, and grading (Ch. 7)",intro:"Walk the site, read the contours, and check the slopes.",gen:function(){return [landItem(),landItem(),slopeItem(),compItem()].concat(shuffle(BANK.site).slice(0,2));}}];
+
+// state
+var S = null;
+function bestText(){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");return b?("Best score on this device: "+b.pct+"% ("+b.name+")"):"";}catch(e){return "";}}
+function saveBest(pct,name){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");if(!b||pct>b.pct)localStorage.setItem(STORE,JSON.stringify({pct:pct,name:name}));}catch(e){}}
+$("best").textContent=bestText();
+
+function show(id){["start","play","done","teacher"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+
+function build(){
+  var qs=[];
+  DAYS.forEach(function(d,di){d.gen().forEach(function(it){var item;
+    if(it.num)item={q:it.q,a:it.a,num:true,unit:it.unit,why:it.why,pg:it.pg};
+    else item={q:Array.isArray(it.q)?pick(it.q):it.q,a:it.a,opts:shuffle([it.a].concat(it.w)),why:it.why,pg:it.pg,svg:it.svg};
+    item.day=di;qs.push(item);});});
+  return qs;
+}
+
+$("go").onclick=function(){
+  var f=$("first").value.trim(),l=$("last").value.trim(),p=$("period").value;
+  if(!f||!l){$("startErr").textContent="Type your first and last name.";return;}
+  if(!p){$("startErr").textContent="Choose your class period.";return;}
+  $("startErr").textContent="";
+  S={first:f,last:l,period:p,qs:build(),i:0,right:0,money:0,inc:0,byDay:[0,0,0,0,0],start:Date.now(),sel:[]};
+  show("play");render();
+};
+
+function render(){
+  var it=S.qs[S.i],d=DAYS[it.day];
+  $("hudDay").textContent=d.name+": "+d.title;
+  $("hudMoney").textContent="$"+S.money.toLocaleString();
+  $("hudInc").textContent="Redlines: "+S.inc;
+  $("hudQ").textContent=(S.i+1)+" of "+S.qs.length;
+  $("dayBar").innerHTML=DAYS.map(function(_,k){return '<span class="'+(k<it.day?"done":k===it.day?"now":"")+'"></span>';}).join("");
+  var first=(S.i===0||S.qs[S.i-1].day!==it.day);
+  $("intro").classList.toggle("hidden",!first);
+  if(first)$("intro").innerHTML='<div class="kicker">'+esc(d.name)+'</div><h2>'+esc(d.title)+'</h2><p>'+esc(d.intro)+'</p>';
+  $("qtopic").textContent=d.topic;
+  $("qtext").textContent=it.q+(it.multi?" (Choose all that apply.)":"");
+  S.sel=[];
+  $("fb").classList.add("hidden");$("next").classList.add("hidden");$("submit").classList.remove("hidden");$("submit").disabled=true;
+  if(it.num){$("qpic").classList.add("hidden");$("opts").innerHTML="";$("numwrap").classList.remove("hidden");$("numIn").value="";$("numIn").disabled=false;$("numIn").focus();}
+  else{
+    $("numwrap").classList.add("hidden");
+    $("qpic").innerHTML=it.svg||"";$("qpic").classList.toggle("hidden",!it.svg);
+    $("opts").innerHTML=it.opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>';}).join("");
+    Array.prototype.forEach.call($("opts").children,function(b){b.onclick=function(){
+      var k=+b.dataset.k;
+      if(it.multi){var x=S.sel.indexOf(k);if(x>=0)S.sel.splice(x,1);else S.sel.push(k);}
+      else S.sel=[k];
+      Array.prototype.forEach.call($("opts").children,function(c){c.classList.toggle("sel",S.sel.indexOf(+c.dataset.k)>=0);});
+      $("submit").disabled=S.sel.length===0;
+    };});
+  }
+}
+$("numIn").oninput=function(){$("submit").disabled=$("numIn").value.trim()==="";};
+$("numIn").onkeydown=function(e){if(e.key==="Enter"&&!$("submit").disabled)$("submit").click();};
+
+$("submit").onclick=function(){
+  var it=S.qs[S.i],ok;
+  if(it.num){var v=parseFloat($("numIn").value.replace(/[$,\s]/g,""));ok=Math.abs(v-it.a)<0.01;$("numIn").disabled=true;}
+  else if(it.multi){var chosen=S.sel.map(function(k){return it.opts[k];});ok=chosen.length===it.a.length&&it.a.every(function(a){return chosen.indexOf(a)>=0;});}
+  else ok=it.opts[S.sel[0]]===it.a;
+  if(!it.num)Array.prototype.forEach.call($("opts").children,function(c){var o=it.opts[+c.dataset.k];var isA=it.multi?it.a.indexOf(o)>=0:o===it.a;
+    if(isA)c.classList.add("right");else if(S.sel.indexOf(+c.dataset.k)>=0)c.classList.add("wrong");c.disabled=true;});
+  if(ok){S.right++;S.money+=500;S.byDay[it.day]++;}else{S.inc++;S.money=Math.max(0,S.money-200);}
+  var ans=it.num?(it.a+(it.unit==="%"?"%":" "+it.unit)):it.a;
+  $("fb").className="fb "+(ok?"ok":"no");
+  $("fb").innerHTML=(ok?"<b>Good call! +$500.</b> ":"<b>Redlined. -$200.</b> Correct answer: <b>"+esc(ans)+"</b>. ")+esc(it.why)+' <span class="pg">('+esc(it.pg)+")</span>";
+  $("submit").classList.add("hidden");$("next").classList.remove("hidden");
+  $("next").textContent=S.i===S.qs.length-1?"See my certificate":"Next";
+  $("hudMoney").textContent="$"+S.money.toLocaleString();$("hudInc").textContent="Redlines: "+S.inc;
+  $("next").focus();
+};
+$("next").onclick=function(){S.i++;if(S.i>=S.qs.length)finish();else render();};
+
+// code
+var ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"");}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function makeCode(first,last,period,pct,date,mins){
+  var key=SALT+"|"+norm(first)+norm(last)+"|"+norm(period)+"|"+pct+"|"+date+"|"+mins;
+  var h=fnv(key),h2=fnv(key+"#"),out="";
+  for(var i=0;i<6;i++){var src=i<3?h:h2;out+=ALPHA.charAt((src>>>(i%3*9))%ALPHA.length);}
+  return out.slice(0,3)+"-"+out.slice(3);
+}
+function pad(n){return (n<10?"0":"")+n;}
+function finish(){
+  var n=S.qs.length,pct=Math.round(S.right/n*100),now=new Date();
+  var mins=Math.max(1,Math.round((Date.now()-S.start)/60000));
+  var date=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+  var rank=pct>=90?"Lead Designer":pct>=80?"Project Designer":pct>=70?"Design Assistant":"Drafting Trainee";
+  $("cName").textContent=S.first+" "+S.last;
+  $("cPeriod").textContent="Period "+S.period;
+  $("cPct").textContent=pct+"%";
+  $("cRight").textContent=S.right+" of "+n+" correct";
+  $("cRank").textContent=rank;
+  $("cMoney").textContent="Design fees earned: $"+S.money.toLocaleString()+"  •  Redlines: "+S.inc;
+  $("cTime").textContent="Minutes played: "+mins+"  •  "+date+" "+pad(now.getHours())+":"+pad(now.getMinutes());
+  $("cCode").textContent=makeCode(S.first,S.last,S.period,pct,date,mins);
+  var per=[0,0,0,0,0];S.qs.forEach(function(q){per[q.day]++;});
+  $("cTable").innerHTML="<tr><th>Day</th><th>Topic</th><th>Score</th></tr>"+DAYS.map(function(d,k){return "<tr><td>"+d.name+"</td><td>"+esc(d.topic)+"</td><td>"+S.byDay[k]+" / "+per[k]+"</td></tr>";}).join("");
+  var weak=DAYS.filter(function(d,k){return S.byDay[k]/per[k]<0.8;}).map(function(d){return d.topic;});
+  $("cReview").textContent=weak.length?("Review before the quiz: "+weak.join("; ")+"."):"Great work. No day scored below 80%.";
+  saveBest(pct,S.first+" "+S.last);
+  show("done");
+}
+$("again").onclick=function(){$("best").textContent=bestText();show("start");};
+
+// teacher
+$("teacherLink").onclick=function(){show("teacher");$("pin").value="";$("checker").classList.add("hidden");};
+$("tBack").onclick=function(){show("start");};
+$("pinGo").onclick=function(){if($("pin").value===TEACHER_PIN){$("pinErr").textContent="";$("checker").classList.remove("hidden");}else $("pinErr").textContent="Wrong PIN.";};
+$("tCheck").onclick=function(){
+  var c=makeCode($("tFirst").value,$("tLast").value,$("tPeriod").value,parseInt($("tPct").value,10),$("tDate").value.trim(),parseInt($("tMin").value,10));
+  var typed=$("tCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+  var ok=typed===c.replace("-","");
+  $("tResult").textContent=ok?"MATCH: this certificate is genuine.":"NO MATCH. Expected "+c+" for those values. Check spelling, period, percent, date, and minutes.";
+  $("tResult").style.color=ok?"var(--ok)":"var(--bad)";
+};
+window.__design={DAYS:DAYS,makeCode:makeCode,state:function(){return S;}};
+})();
+</script>
+</body>
+</html>

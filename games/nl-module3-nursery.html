@@ -281,7 +281,7 @@ $("submit").onclick=function(){
   if(ok){S.right++;S.money+=500;S.byDay[it.day]++;}else{S.inc++;S.money=Math.max(0,S.money-200);}
   var ans=it.num?(it.a+" plants"):it.a;
   $("fb").className="fb "+(ok?"ok":"no");
-  $("fb").innerHTML=(ok?"<b>Good call! +$500.</b> ":"<b>Incident reported. -$200.</b> Correct answer: <b>"+esc(ans)+"</b>. ")+esc(it.why)+' <span class="pg">('+esc(it.pg)+")</span>";
+  $("fb").innerHTML=(ok?"<b>Good call! +$500.</b> ":"<b>Customer return. -$200.</b> Correct answer: <b>"+esc(ans)+"</b>. ")+esc(it.why)+' <span class="pg">('+esc(it.pg)+")</span>";
   $("submit").classList.add("hidden");$("next").classList.remove("hidden");
   $("next").textContent=S.i===S.qs.length-1?"See my certificate":"Next";
   $("hudMoney").textContent="$"+S.money.toLocaleString();$("hudInc").textContent="Returns: "+S.inc;
