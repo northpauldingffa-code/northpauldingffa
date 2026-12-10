@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Research Station | Basic Ag Module 1 Review</title>
+<style>
+:root{--red:#6B3226;--green:#3C6255;--tan:#D9C4A3;--cream:#F3ECE1;--ink:#2B2118;--muted:#6E6255;--gold:#C47A2C;--ok:#2F7A4A;--bad:#A33A2A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.4}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--red);margin:.2em 0 .4em}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:14px}
+.kicker{font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--green);text-transform:uppercase}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:2px solid var(--tan);border-radius:8px;background:#fff}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;background:var(--green);color:#fff}
+button.alt{background:var(--red)}
+button.ghost{background:transparent;color:var(--green);text-decoration:underline;padding:4px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{background:var(--green);color:#fff;border-radius:20px;padding:6px 12px;font-size:14px;font-weight:700}
+.pill.gold{background:var(--gold)}.pill.red{background:var(--red)}
+.opt{display:block;width:100%;text-align:left;background:var(--cream);color:var(--ink);border:2px solid var(--tan);margin:8px 0;font-weight:400}
+.opt.sel{border-color:var(--green);background:#E3ECE7}
+.opt.right{border-color:var(--ok);background:#E1F0E6}
+.opt.wrong{border-color:var(--bad);background:#F6E1DC}
+.fb{border-radius:8px;padding:12px;margin-top:10px}
+.fb.ok{background:#E1F0E6;border-left:0}.fb.no{background:#F6E1DC}
+.fb .pg{color:var(--muted);font-style:italic}
+.err{color:var(--bad);font-weight:700;min-height:1.2em}
+.day{display:flex;gap:6px;margin-bottom:10px}
+.day span{flex:1;height:8px;border-radius:4px;background:var(--tan)}
+.day span.done{background:var(--green)}.day span.now{background:var(--gold)}
+.hidden{display:none!important}
+.fbox{background:#F3ECE1;border-left:6px solid #C47A2C;border-radius:8px;padding:10px 12px;margin:6px 0 10px;font-size:1.02rem;line-height:1.4}.qpic{width:100%;max-width:380px;margin:4px auto 8px;background:#fff;border:2px solid var(--tan);border-radius:12px;padding:6px}.qpic svg{width:100%;height:auto;display:block;max-height:240px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:1px solid var(--tan);padding:6px;text-align:left}
+th{background:var(--green);color:#fff}
+.cert{border:6px double var(--green);text-align:center}
+.cert .big{font-size:42px;font-family:Cambria,Georgia,serif;color:var(--red);font-weight:700}
+.code{font-family:"Courier New",monospace;font-size:28px;letter-spacing:.1em;background:var(--cream);display:inline-block;padding:6px 14px;border-radius:8px}
+.small{font-size:14px;color:var(--muted)}
+.story{background:var(--green);color:#fff}
+.story h2{color:#fff}
+@media print{body{background:#fff}.noprint{display:none!important}.cert{box-shadow:none;border-color:#000}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- START -->
+<section id="start">
+  <div class="card story">
+    <div class="kicker" style="color:var(--tan)">Basic Ag Module 1 Review Game</div>
+    <h1 style="color:#fff">Field Research Station</h1>
+    <p>You are the new intern at an agricultural research station. Get through five days: learn the language, rotate through the labs, run an experiment, survey the field, and dig through the records. Every right answer earns grant money for the station. Every wrong one gets a grant denied. Math problems show their formula, so all you need is a calculator and scratch paper.</p>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div><label for="first">First name</label><input id="first" autocomplete="given-name"></div>
+      <div><label for="last">Last name</label><input id="last" autocomplete="family-name"></div>
+    </div>
+    <label for="period">Class period</label>
+    <select id="period"><option value="">Choose...</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+    <p class="err" id="startErr"></p>
+    <button id="go">Enter the station</button>
+    <p class="small" id="best"></p>
+    <p class="small">Units 1 and 2, <i>Agriscience Fundamentals and Applications</i>. All drawings in this game are original. Keep your textbook and guided notes handy.</p>
+    <button class="ghost noprint" id="teacherLink">Teacher check</button>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="hidden">
+  <div class="hud">
+    <span class="pill" id="hudDay">Monday</span>
+    <span class="pill gold" id="hudMoney">$0</span>
+    <span class="pill red" id="hudInc">Denied grants: 0</span>
+    <span class="pill" id="hudQ">1 of 28</span>
+  </div>
+  <div class="day" id="dayBar"></div>
+  <div class="card" id="intro"></div>
+  <div class="card" id="qcard">
+    <div class="kicker" id="qtopic"></div>
+    <h3 id="qtext"></h3>
+    <div id="qpic" class="qpic hidden"></div>
+    <div id="fbox" class="fbox hidden"></div>
+    <div id="opts"></div>
+    <div id="numwrap" class="hidden"><input id="numIn" inputmode="decimal" placeholder="Type your answer (numbers only)"></div>
+    <button id="submit" disabled>Lock it in</button>
+    <div id="fb" class="fb hidden"></div>
+    <button id="next" class="hidden alt">Next</button>
+  </div>
+</section>
+
+<!-- CERT -->
+<section id="done" class="hidden">
+  <div class="card cert" id="certCard">
+    <div class="kicker">Basic Agriculture Science, Module 1: Agriscience Today</div>
+    <h2>Field Research Station Certificate</h2>
+    <p id="cName" style="font-size:24px;font-weight:700;margin:6px 0"></p>
+    <p id="cPeriod"></p>
+    <div class="big" id="cPct"></div>
+    <p id="cRight"></p>
+    <p id="cRank" style="font-weight:700;color:var(--green);font-size:20px"></p>
+    <p id="cMoney"></p>
+    <p id="cTime"></p>
+    <p>Completion code</p>
+    <div class="code" id="cCode"></div>
+    <h3 style="margin-top:18px">Day by day</h3>
+    <table id="cTable"></table>
+    <p id="cReview" class="small"></p>
+    <p class="small" style="font-weight:700;color:var(--red)">Take a screenshot of this whole certificate and upload it to the Canvas assignment.</p>
+  </div>
+  <div class="row noprint">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button class="alt" id="again">Play again</button>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section id="teacher" class="hidden noprint">
+  <div class="card">
+    <h2>Teacher Check</h2>
+    <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric">
+    <button id="pinGo">Unlock</button>
+    <p class="err" id="pinErr"></p>
+    <div id="checker" class="hidden">
+      <p class="small">Type the values exactly as they appear on the student's certificate.</p>
+      <div class="row"><div><label>First name</label><input id="tFirst"></div><div><label>Last name</label><input id="tLast"></div></div>
+      <div class="row"><div><label>Period</label><input id="tPeriod"></div><div><label>Percent (number only)</label><input id="tPct" inputmode="numeric"></div></div>
+      <div class="row"><div><label>Date (YYYY-MM-DD)</label><input id="tDate"></div><div><label>Minutes played</label><input id="tMin" inputmode="numeric"></div></div>
+      <label>Completion code</label><input id="tCode">
+      <button id="tCheck">Check code</button>
+      <p id="tResult" style="font-weight:700"></p>
+    </div>
+    <button class="ghost" id="tBack">Back to start</button>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var TEACHER_PIN = "0545";
+var SALT = "NPFFA-BAS1-research-2027";
+var STORE = "npffa_bas1_research_best";
+var PER_DAY = 5;
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+// Each item: q (string or array of wordings), a (answer), w (wrong options), why, pg. Optional multi:true with a as array. Optional gen() for math.
+
+
+
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(a,b,s){s=s||1;var n=Math.floor((b-a)/s)+1;return a+s*Math.floor(Math.random()*n);}
+function r2(x){return Math.round((x+1e-9)*100)/100;}
+function fmt(x){return x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function n2(x){return x.toLocaleString("en-US",{maximumFractionDigits:2});}
+// ---- original drawings ----
+var TXT='font-family="Calibri,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="bold" fill="#2B2118"';
+function bars(labels,vals,unit){var mx=Math.max.apply(null,vals),s='<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="160" x2="310" y2="160" stroke="#6E6255" stroke-width="2"/>';
+ var w=Math.floor(260/vals.length);vals.forEach(function(v,i){var bh=Math.max(3,Math.round(v/mx*120)),x=40+i*w;s+='<rect x="'+x+'" y="'+(160-bh)+'" width="'+(w-14)+'" height="'+bh+'" fill="#3C6255"/>'+'<text x="'+(x+(w-14)/2)+'" y="'+(154-bh)+'" '+TXT+' text-anchor="middle">'+v+'</text>'+'<text x="'+(x+(w-14)/2)+'" y="178" '+TXT+' text-anchor="middle">'+labels[i]+'</text>';});
+ return s+'<text x="12" y="20" '+TXT+'>'+unit+'</text></svg>';}
+function plate(){return '<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg"><circle cx="150" cy="80" r="66" fill="#F3ECE1" stroke="#6E6255" stroke-width="3"/><path d="M150 80 L150 14 A66 66 0 0 1 185 24 Z" fill="#C47A2C"/><text x="215" y="40" '+TXT+'>food share</text></svg>';}
+function mk(q,a,f,why,pg,o){o=o||{};return {q:q,a:a,num:true,unit:o.unit||"",f:f,why:why,pg:pg,svg:o.svg,tol:o.tol||Math.max(0.02,Math.abs(a)*0.005)};}
+// ---- numeric generators (basic math, formula always on screen) ----
+function jobsItem(){var n=ri(100,900,100),v=r2(n*0.12);return mk("Farming and ranching are about 12 percent of agricultural jobs. In a county with "+n+" ag jobs, about how many are farming and ranching?",v,"Farm jobs = total ag jobs × 0.12  (12% = 0.12)",n+" × 0.12 = "+n2(v)+" jobs.","p. 7",{unit:"jobs"});}
+function foodItem(){var pay=ri(200,900,50),v=r2(pay*0.094);return mk("Americans spend about 9.4 percent of their income on food. How much of a $"+pay+" paycheck is that? Round to the cent.",v,"Food money = paycheck × 0.094  (9.4% = 0.094)","$"+pay+" × 0.094 = $"+fmt(v)+".","p. 5, Fig. 1-4",{unit:"$",tol:0.02,svg:plate()});}
+function feedItem(){var n=ri(2,12,1),v=n*167;return mk("Each U.S. farmer produces enough food for about 167 people. How many people can "+n+" farmers feed?",v,"People fed = number of farmers × 167",n+" × 167 = "+v.toLocaleString()+" people.","pp. 11 and 44",{unit:"people"});}
+var LAB=[["wheat (100 bu.)",[["1800",373],["1935-39",67],["1955-59",17],["1990",7]]],["corn (100 bu.)",[["1800",344],["1935-39",108],["1955-59",20],["1990",2.88]]],["cotton (1 bale)",[["1800",601],["1935-39",209],["1955-59",74],["1990",5]]]];
+function laborItem(){var c=rnd(LAB),i=ri(0,2,1),j=ri(i+1,3,1),a=c[1][i][1],b=c[1][j][1],v=r2(a-b);return mk("Figure 2-21: growing "+c[0]+" took "+a+" hours in "+c[1][i][0]+" and "+b+" hours in "+c[1][j][0]+". How many fewer hours did it take?",v,"Hours saved = older hours - newer hours",a+" - "+b+" = "+n2(v)+" hours.","p. 34, Fig. 2-21",{unit:"hours",svg:bars(c[1].map(function(x){return x[0];}),c[1].map(function(x){return x[1];}),"hours")});}
+var YLD=[["wheat","bu.",[["1800",15],["1940",15],["1960",20],["1985-86",34],["1990",39.5]]],["corn","bu.",[["1800",25],["1940",29],["1960",55],["1985-86",118],["1990",118.5]]],["cotton","lb.",[["1800",154],["1940",253],["1960",446],["1985-86",630],["1990",640]]]];
+function yieldItem(){var c=rnd(YLD),i=ri(0,2,1),j=ri(3,4,1),a=c[2][i],b=c[2][j],v=r2(b[1]-a[1]);return mk("Figure 2-21: "+c[0]+" yielded "+a[1]+" "+c[1]+" per acre in "+a[0]+" and "+b[1]+" "+c[1]+" per acre in "+b[0]+". How much did the yield per acre go up?",v,"Increase = newer yield - older yield",b[1]+" - "+a[1]+" = "+n2(v)+" "+c[1]+" per acre.","p. 34, Fig. 2-21",{unit:c[1]});}
+function popItem(){var y=ri(2,10,1),v=69*y;return mk("The UN estimates the world adds about 69 million people per year. At that rate, about how many million people are added in "+y+" years?",v,"People added (millions) = 69 × number of years","69 × "+y+" = "+v+" million people.","UN World Population Prospects 2024 (Then and Now table)",{unit:"million"});}
+function riceItem(){var a=240,b=650;return mk("World rice production went from about 240 million metric tons in the 1960s to more than 650 million in 2007. How many million metric tons more is that?",b-a,"Increase = newer amount - older amount","650 - 240 = 410 million metric tons.","p. 44",{unit:"million tons"});}
+// ---- scientific method steps ----
+var STEPS=["Identify the problem","Review the literature","Form a hypothesis","Prepare a project proposal","Design the experiment","Collect the data","Draw conclusions","Prepare a written report"];
+function stepAfter(){var i=ri(0,6,1),w=shuffle(STEPS.filter(function(s,k){return k!==i+1&&k!==i;})).slice(0,3);return {q:["In the agriscience project, which step comes right after \""+STEPS[i]+"\"?"],a:STEPS[i+1],w:w,why:"The eight steps run: "+STEPS.join(", ")+".",pg:"pp. 14 to 15"};}
+function stepNum(){var i=ri(0,7,1),w=shuffle([1,2,3,4,5,6,7,8].filter(function(n){return n!==i+1;})).slice(0,3).map(function(n){return "Step "+n;});return {q:["\""+STEPS[i]+"\" is which step of the agriscience project?"],a:"Step "+(i+1),w:w,why:"Step "+(i+1)+" of 8.",pg:"pp. 14 to 15"};}
+
+var BANK={
+ defs:[
+  {q:["Agriscience is:","Which best defines agriscience?"],a:"Using scientific principles and new technologies in agriculture",w:["Farming without machines","Only the study of soil","Selling farm products overseas"],why:"Agriscience applies science and new technology to agriculture.",pg:"p. 6"},
+  {q:["Agribusiness means:"],a:"Commercial firms that support agriculture",w:["Only family farms","Government farm programs","Wild plants and animals"],why:"Agribusinesses developed in support of agriculture (Fig. 1-9).",pg:"p. 7"},
+  {q:["Which is a renewable natural resource?"],a:"Trees",w:["Crude oil","Coal","Iron ore"],why:"Wildlife, trees, and fish can replace themselves.",pg:"p. 8"},
+  {q:["Technology is:"],a:"Using science to solve a problem",w:["Any machine with a motor","A computer program","Growing plants in water"],why:"Science applied to industry is industrial technology.",pg:"p. 8"},
+  {q:["Electronics and state-of-the-art equipment that control machines and processes are called:"],a:"High technology",w:["Low technology","Industrial technology","Agribusiness"],why:"Agriscience was coined for high technology applied to agriculture.",pg:"p. 8"},
+  {q:["Humans' ability to learn and to know is called:"],a:"Intelligence",w:["Instinct","Intuition","Achievement"],why:"It lets us compete with millions of other creatures.",pg:"p. 5"},
+  {q:["Which job is in renewable natural resources?"],a:"Forester",w:["Bank teller","Electrician","Pilot"],why:"Game trapper, forester, and fisher are examples.",pg:"p. 8"},
+  {q:["Agricultural jobs are available at which levels of education?"],a:"Technical, bachelor, and graduate degrees",w:["Only graduate degrees","Only high school","Only bachelor degrees"],why:"Figure 1-20.",pg:"p. 16"},
+  {q:["What did a USDA study group forecast?"],a:"A shortage of 4,000 ag and life science graduates per year",w:["Too many ag graduates","The end of farming jobs","Lower salaries in agriscience"],why:"The shortage became real in the early 1990s and continues.",pg:"pp. 15 to 16"}],
+ fields:[
+  {q:["Growing and managing fish or oysters is:"],a:"Aquaculture",w:["Agronomy","Entomology","Horticulture"],why:"Aquaculture = living things raised in water.",pg:"p. 9"},
+  {q:["Combining two or more methods to control pests is:"],a:"Integrated pest management",w:["Biotechnology","Organic farming","Soil science"],why:"IPM controls insects, diseases, rodents, and other pests.",pg:"p. 10"},
+  {q:["Food grown without chemical pesticides is called:"],a:"Organic food",w:["Hybrid food","Processed food","Feedstuff"],why:"Defined with the agriscience fields.",pg:"p. 10"},
+  {q:["Using cells or parts of cells to make products is:"],a:"Biotechnology",w:["Agronomy","Aquaculture","Economics"],why:"It manages genetic traits passed between generations.",pg:"p. 10"},
+  {q:["All the conditions, circumstances, and influences around an organism make up its:"],a:"Environment",w:["Habitat only","Climate only","Ecosystem service"],why:"Figure 1-14.",pg:"p. 10"},
+  {q:["Which is one of the three basic sciences?"],a:"Chemistry",w:["Agronomy","Horticulture","Animal science"],why:"Biology, chemistry, and biochemistry are basic sciences.",pg:"pp. 13 to 14"},
+  {q:["Which is an applied science?"],a:"Animal science",w:["Biology","Chemistry","Biochemistry"],why:"Applied sciences use the basic sciences in practical ways.",pg:"pp. 14 to 15"},
+  {q:["The science of insects is:"],a:"Entomology",w:["Agronomy","Ornamentals","Biochemistry"],why:"Insects pollinate about half of Earth's plants.",pg:"p. 14"},
+  {q:["The science of soil management and field crops is:"],a:"Agronomy",w:["Entomology","Aquaculture","Horticulture"],why:"Its goal is more and better food with a healthy environment.",pg:"p. 14"},
+  {q:["Which science includes the ART of plant design?"],a:"Horticulture",w:["Agronomy","Chemistry","Soil science"],why:"Horticulture is both a science and an art.",pg:"pp. 14 to 15"},
+  {q:["Biology comes from Greek words meaning:"],a:"Life + to study",w:["Earth + to measure","Plant + to grow","Water + to move"],why:"bios = life; logy = to study.",pg:"p. 13"},
+  {q:["Instruction, SAE, FFA, and extension are parts of:"],a:"Agricultural education",w:["Agricultural economics","Agronomy","Biochemistry"],why:"Ag communications and journalism are part of it too.",pg:"p. 15"},
+  {q:["In Texas and Virginia, the number-one agricultural crop is:"],a:"Turf grass",w:["Corn","Cotton","Peanuts"],why:"Land use shifted to roads, housing, and businesses.",pg:"p. 11"},
+  {q:["Fewer than what percent of Americans are farmers?"],a:"2 percent",w:["12 percent","25 percent","50 percent"],why:"Each farmer feeds about 167 people.",pg:"p. 11"}],
+ method:[
+  {q:["Which step does the textbook call the MOST critical?"],a:"Design the experiment",w:["Identify the problem","Collect the data","Prepare a written report"],why:"A poor design wastes time and money and gives invalid conclusions.",pg:"p. 15"},
+  {q:["\"Trout grown in 60 F water will grow faster than trout grown in 75 F water\" is an example of a:"],a:"Hypothesis",w:["Conclusion","Literature review","Proposal"],why:"A hypothesis is a statement to be proven or disproved.",pg:"p. 14"},
+  {q:["Reading what is already known about your topic is called:"],a:"Reviewing the literature",w:["Drawing conclusions","Collecting data","Designing the experiment"],why:"Step 2.",pg:"p. 14"},
+  {q:["When you draw conclusions, you decide whether to:"],a:"Accept or reject the hypothesis, or call it inconclusive",w:["Buy more equipment","Change the problem","Skip the report"],why:"Step 7.",pg:"p. 15"}],
+ env:[
+  {q:["To be safe, a sewage system must:"],a:"Decompose human waste",w:["Be built of concrete block","Empty into a river","Be connected to a city"],why:"By-products must be free of harmful chemicals and disease organisms.",pg:"pp. 22 to 23"},
+  {q:["Safe water is water that is:"],a:"Free of harmful chemicals and disease-causing organisms",w:["Pumped from any well","Collected from a roof","Taken from a fast river"],why:"Defined with village water sources.",pg:"p. 24"},
+  {q:["Individually owned units in one building, usually on one floor, are:"],a:"Condominiums",w:["Townhouses","Single houses","Villas"],why:"A townhouse is a row of houses sharing side walls.",pg:"p. 24"},
+  {q:["Widespread starvation is called:"],a:"Famine",w:["Drought","Erosion","Pollution"],why:"Famines still occur in the modern world.",pg:"p. 24"},
+  {q:["UN scientist John Tanner concluded the world could feed itself:"],a:"In theory, but not in practice",w:["Easily, with no changes","Never, under any plan","Only with more forests"],why:"Nearly a billion people lack enough food.",pg:"p. 25"},
+  {q:["Average yearly temperature and precipitation for a region is its:"],a:"Climate",w:["Topography","Latitude","Environment"],why:"Topography is the physical shape of the Earth.",pg:"p. 26"},
+  {q:["On the latitude globe, the equator is at:"],a:"0 degrees",w:["90 degrees North","30 degrees North","60 degrees South"],why:"Figure 2-9.",pg:"p. 27"},
+  {q:["Adding material that changes the purity or usefulness of a substance is:"],a:"Contaminating",w:["Composting","Fertilizing","Irrigating"],why:"Body wastes are serious contaminants of food and water.",pg:"p. 28"},
+  {q:["Which disease can pass from animals to humans through milk and birth fluids?"],a:"Brucellosis",w:["Mastitis","Coccidiosis","Malaria"],why:"Most animal diseases stay within one species.",pg:"p. 28"},
+  {q:["An organism that lives on or in a host and always harms it is a:"],a:"Parasite",w:["Pollinator","Legume","Hybrid"],why:"The host gets no benefit.",pg:"p. 28"},
+  {q:["A plant that is not affected by a harmful insect is:"],a:"Immune",w:["Hybrid","Organic","Dormant"],why:"It may still be vulnerable to other insects.",pg:"p. 29"},
+  {q:["Which insect is helpful because it eats harmful insects?"],a:"Lady bird beetle",w:["Cockroach","Pine beetle","Colorado potato beetle"],why:"Bees and other pollinators are helpful too.",pg:"p. 30"},
+  {q:["Why was DDT banned in 1972?"],a:"It weakened bird egg shells",w:["It stopped working on flies","It was too expensive","It killed crops"],why:"Rachel Carson's Silent Spring raised the alarm in the mid-1960s.",pg:"p. 30"},
+  {q:["What holds soil in place and prevents erosion?"],a:"Plants and their roots",w:["Fertilizer","Irrigation pipes","Pavement"],why:"Figure 2-17.",pg:"p. 31"}],
+ hist:[
+  {q:["Who invented the cotton gin in 1793?"],a:"Eli Whitney",w:["John Deere","Cyrus McCormick","Benjamin Holt"],why:"It separated cotton seeds from fiber.",pg:"pp. 36 to 37"},
+  {q:["Cyrus McCormick's 1834 invention was the:"],a:"Reaper",w:["Tractor","Cotton gin","Milking machine"],why:"Adding a threshing device made the combine.",pg:"p. 35"},
+  {q:["John Deere's steel moldboard plow (1837) was first made from:"],a:"A piece of a saw blade",w:["Cast iron","Wood","An old wagon wheel"],why:"Prairie soil stuck to cast-iron plows.",pg:"p. 36"},
+  {q:["Who invented the milking machine in 1878?"],a:"Anna Baldwin",w:["Edmund W. Quincy","Joseph Glidden","Thomas Jefferson"],why:"Figure 2-26.",pg:"p. 37"},
+  {q:["Benjamin Holt invented the tractor in:"],a:"1904",w:["1793","1834","1878"],why:"It powered belt-driven machines and pulling.",pg:"p. 37"},
+  {q:["The combine is a reaper plus a:"],a:"Threshing device",w:["Corn picker","Cotton gin","Milking machine"],why:"It cuts and threshes in one operation.",pg:"p. 36"},
+  {q:["Joseph Glidden's barbed wire allowed:"],a:"Ranches with definite boundaries",w:["Faster milking","Irrigation in deserts","Cotton to be ginned"],why:"Sharp points kept livestock off fences.",pg:"p. 37"},
+  {q:["Who invented the iron plow that replaced the wooden plow?"],a:"Thomas Jefferson",w:["John Deere","Eli Whitney","Cyrus McCormick"],why:"It did not work in sticky prairie soils.",pg:"p. 36"}],
+ res:[
+  {q:["The Chinese call the soybean the:"],a:"Yellow jewel",w:["Golden grain","Green pearl","Prairie gem"],why:"Grown in China about 3,000 years ago.",pg:"p. 39"},
+  {q:["A plant that hosts nitrogen-fixing bacteria is a:"],a:"Legume",w:["Hybrid","Parasite","Feedstuff"],why:"The soybean is a legume.",pg:"p. 39"},
+  {q:["The Beltsville Small White is a breed of:"],a:"Turkey",w:["Rabbit","Chicken","Potato"],why:"8 to 12 lb at maturity, for small families.",pg:"p. 40"},
+  {q:["Many countries became self-sufficient in food in the 1960s during the:"],a:"Green Revolution",w:["Great Leap Forward","Industrial Revolution","Dust Bowl"],why:"Improved varieties and proven practices.",pg:"p. 40"},
+  {q:["Physically putting specific genes into a plant or animal's cells is:"],a:"Genetic engineering",w:["Selective breeding","Hybridizing","Composting"],why:"Much faster than selective breeding.",pg:"p. 42"},
+  {q:["Choosing plants or animals with wanted traits as parents of the next generation is:"],a:"Selective breeding",w:["Genetic engineering","Cloning","Aquaculture"],why:"It works but can take years.",pg:"p. 42"},
+  {q:["George Washington Carver found more than 300 uses for the:"],a:"Peanut",w:["Soybean","Sweet potato","Cotton plant"],why:"Food, feed, oils, cosmetics, plastics, paints, and more.",pg:"p. 39"},
+  {q:["Bio-diesel can be made from tallow, which is:"],a:"Excess fat trimmed from meat carcasses",w:["Corn stalks","Used motor oil","Wood chips"],why:"It burns in an ordinary diesel engine.",pg:"p. 42"},
+  {q:["The offspring of crossing two different species or varieties is a:"],a:"Hybrid",w:["Clone","Legume","Parasite"],why:"New impatiens hybrids are an example.",pg:"p. 43"}]};
+function mc(bank,n){return shuffle(BANK[bank]).slice(0,n);}
+var DAYS=[
+ {name:"Monday",title:"Orientation Day",topic:"What agriscience is and who works in it (Unit 1)",intro:"Welcome to the research station. Learn the language of agriscience before you touch a single sample.",gen:function(){return mc("defs",4).concat([jobsItem()]);}},
+ {name:"Tuesday",title:"Lab Rotation",topic:"The fields and sciences of agriscience (Unit 1)",intro:"Rotate through every lab on the station and match each team to its science.",gen:function(){return mc("fields",5).concat([rnd([feedItem,foodItem])()]);}},
+ {name:"Wednesday",title:"Experiment Day",topic:"The agriscience project and scientific method (Unit 1)",intro:"Your first research project starts today. Follow the eight steps in order.",gen:function(){return [stepAfter(),stepNum()].concat(mc("method",3));}},
+ {name:"Thursday",title:"Field Survey",topic:"Living environments, climate, insects, and chemicals (Unit 2)",intro:"Head out with the survey crew and check how people, animals, insects, and chemicals shape the environment.",gen:function(){return mc("env",5);}},
+ {name:"Friday",title:"Records Room",topic:"Inventors, yields, population, and breakthroughs (Unit 2)",intro:"Dig through the station's records. Show how far agriscience has come, and do the math.",gen:function(){return [laborItem(),yieldItem(),rnd([popItem,riceItem])()].concat(mc("hist",2),mc("res",2));}}];
+
+// state
+var S = null;
+function bestText(){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");return b?("Best score on this device: "+b.pct+"% ("+b.name+")"):"";}catch(e){return "";}}
+function saveBest(pct,name){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");if(!b||pct>b.pct)localStorage.setItem(STORE,JSON.stringify({pct:pct,name:name}));}catch(e){}}
+$("best").textContent=bestText();
+
+function show(id){["start","play","done","teacher"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+
+function build(){
+  var qs=[];
+  DAYS.forEach(function(d,di){d.gen().forEach(function(it){var item;
+    if(it.num)item={q:it.q,a:it.a,num:true,unit:it.unit,why:it.why,pg:it.pg,f:it.f,tol:it.tol,svg:it.svg};
+    else item={q:Array.isArray(it.q)?pick(it.q):it.q,a:it.a,opts:shuffle([it.a].concat(it.w)),why:it.why,pg:it.pg,svg:it.svg};
+    item.day=di;qs.push(item);});});
+  return qs;
+}
+
+$("go").onclick=function(){
+  var f=$("first").value.trim(),l=$("last").value.trim(),p=$("period").value;
+  if(!f||!l){$("startErr").textContent="Type your first and last name.";return;}
+  if(!p){$("startErr").textContent="Choose your class period.";return;}
+  $("startErr").textContent="";
+  S={first:f,last:l,period:p,qs:build(),i:0,right:0,money:0,inc:0,byDay:[0,0,0,0,0],start:Date.now(),sel:[]};
+  show("play");render();
+};
+
+function render(){
+  var it=S.qs[S.i],d=DAYS[it.day];
+  $("hudDay").textContent=d.name+": "+d.title;
+  $("hudMoney").textContent="$"+S.money.toLocaleString();
+  $("hudInc").textContent="Denied grants: "+S.inc;
+  $("hudQ").textContent=(S.i+1)+" of "+S.qs.length;
+  $("dayBar").innerHTML=DAYS.map(function(_,k){return '<span class="'+(k<it.day?"done":k===it.day?"now":"")+'"></span>';}).join("");
+  var first=(S.i===0||S.qs[S.i-1].day!==it.day);
+  $("intro").classList.toggle("hidden",!first);
+  if(first)$("intro").innerHTML='<div class="kicker">'+esc(d.name)+'</div><h2>'+esc(d.title)+'</h2><p>'+esc(d.intro)+'</p>';
+  $("qtopic").textContent=d.topic;
+  $("qtext").textContent=it.q+(it.multi?" (Choose all that apply.)":"");
+  S.sel=[];
+  $("fb").classList.add("hidden");$("next").classList.add("hidden");$("submit").classList.remove("hidden");$("submit").disabled=true;
+  $("fbox").innerHTML=it.f?'<b>Formula:</b> '+esc(it.f):"";$("fbox").classList.toggle("hidden",!it.f);
+  if(it.num){$("qpic").innerHTML=it.svg||"";$("qpic").classList.toggle("hidden",!it.svg);$("opts").innerHTML="";$("numwrap").classList.remove("hidden");$("numIn").value="";$("numIn").disabled=false;$("numIn").focus();}
+  else{
+    $("numwrap").classList.add("hidden");
+    $("qpic").innerHTML=it.svg||"";$("qpic").classList.toggle("hidden",!it.svg);
+    $("opts").innerHTML=it.opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>';}).join("");
+    Array.prototype.forEach.call($("opts").children,function(b){b.onclick=function(){
+      var k=+b.dataset.k;
+      if(it.multi){var x=S.sel.indexOf(k);if(x>=0)S.sel.splice(x,1);else S.sel.push(k);}
+      else S.sel=[k];
+      Array.prototype.forEach.call($("opts").children,function(c){c.classList.toggle("sel",S.sel.indexOf(+c.dataset.k)>=0);});
+      $("submit").disabled=S.sel.length===0;
+    };});
+  }
+}
+$("numIn").oninput=function(){$("submit").disabled=$("numIn").value.trim()==="";};
+$("numIn").onkeydown=function(e){if(e.key==="Enter"&&!$("submit").disabled)$("submit").click();};
+
+$("submit").onclick=function(){
+  var it=S.qs[S.i],ok;
+  if(it.num){var v=parseFloat($("numIn").value.replace(/[$,\s]/g,""));ok=!isNaN(v)&&Math.abs(v-it.a)<=(it.tol||0.01)+1e-9;$("numIn").disabled=true;}
+  else if(it.multi){var chosen=S.sel.map(function(k){return it.opts[k];});ok=chosen.length===it.a.length&&it.a.every(function(a){return chosen.indexOf(a)>=0;});}
+  else ok=it.opts[S.sel[0]]===it.a;
+  if(!it.num)Array.prototype.forEach.call($("opts").children,function(c){var o=it.opts[+c.dataset.k];var isA=it.multi?it.a.indexOf(o)>=0:o===it.a;
+    if(isA)c.classList.add("right");else if(S.sel.indexOf(+c.dataset.k)>=0)c.classList.add("wrong");c.disabled=true;});
+  if(ok){S.right++;S.money+=500;S.byDay[it.day]++;}else{S.inc++;S.money=Math.max(0,S.money-200);}
+  var ans=it.num?(it.unit==="$"?"$"+fmt(it.a):n2(it.a)+(it.unit?" "+it.unit:"")):it.a;
+  $("fb").className="fb "+(ok?"ok":"no");
+  $("fb").innerHTML=(ok?"<b>Grant approved! +$500.</b> ":"<b>Grant denied. -$200.</b> Correct answer: <b>"+esc(ans)+"</b>. ")+esc(it.why)+' <span class="pg">('+esc(it.pg)+")</span>";
+  $("submit").classList.add("hidden");$("next").classList.remove("hidden");
+  $("next").textContent=S.i===S.qs.length-1?"See my certificate":"Next";
+  $("hudMoney").textContent="$"+S.money.toLocaleString();$("hudInc").textContent="Denied grants: "+S.inc;
+  $("next").focus();
+};
+$("next").onclick=function(){S.i++;if(S.i>=S.qs.length)finish();else render();};
+
+// code
+var ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"");}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function makeCode(first,last,period,pct,date,mins){
+  var key=SALT+"|"+norm(first)+norm(last)+"|"+norm(period)+"|"+pct+"|"+date+"|"+mins;
+  var h=fnv(key),h2=fnv(key+"#"),out="";
+  for(var i=0;i<6;i++){var src=i<3?h:h2;out+=ALPHA.charAt((src>>>(i%3*9))%ALPHA.length);}
+  return out.slice(0,3)+"-"+out.slice(3);
+}
+function pad(n){return (n<10?"0":"")+n;}
+function finish(){
+  var n=S.qs.length,pct=Math.round(S.right/n*100),now=new Date();
+  var mins=Math.max(1,Math.round((Date.now()-S.start)/60000));
+  var date=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+  var rank=pct>=90?"Lead Scientist":pct>=80?"Research Scientist":pct>=70?"Lab Technician":"Research Intern";
+  $("cName").textContent=S.first+" "+S.last;
+  $("cPeriod").textContent="Period "+S.period;
+  $("cPct").textContent=pct+"%";
+  $("cRight").textContent=S.right+" of "+n+" correct";
+  $("cRank").textContent=rank;
+  $("cMoney").textContent="Grant money earned: $"+S.money.toLocaleString()+"  •  Denied grants: "+S.inc;
+  $("cTime").textContent="Minutes played: "+mins+"  •  "+date+" "+pad(now.getHours())+":"+pad(now.getMinutes());
+  $("cCode").textContent=makeCode(S.first,S.last,S.period,pct,date,mins);
+  var per=[0,0,0,0,0];S.qs.forEach(function(q){per[q.day]++;});
+  $("cTable").innerHTML="<tr><th>Day</th><th>Topic</th><th>Score</th></tr>"+DAYS.map(function(d,k){return "<tr><td>"+d.name+"</td><td>"+esc(d.topic)+"</td><td>"+S.byDay[k]+" / "+per[k]+"</td></tr>";}).join("");
+  var weak=DAYS.filter(function(d,k){return S.byDay[k]/per[k]<0.8;}).map(function(d){return d.topic;});
+  $("cReview").textContent=weak.length?("Review before the quiz: "+weak.join("; ")+"."):"Great work. No day scored below 80%.";
+  saveBest(pct,S.first+" "+S.last);
+  show("done");
+}
+$("again").onclick=function(){$("best").textContent=bestText();show("start");};
+
+// teacher
+$("teacherLink").onclick=function(){show("teacher");$("pin").value="";$("checker").classList.add("hidden");};
+$("tBack").onclick=function(){show("start");};
+$("pinGo").onclick=function(){if($("pin").value===TEACHER_PIN){$("pinErr").textContent="";$("checker").classList.remove("hidden");}else $("pinErr").textContent="Wrong PIN.";};
+$("tCheck").onclick=function(){
+  var c=makeCode($("tFirst").value,$("tLast").value,$("tPeriod").value,parseInt($("tPct").value,10),$("tDate").value.trim(),parseInt($("tMin").value,10));
+  var typed=$("tCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+  var ok=typed===c.replace("-","");
+  $("tResult").textContent=ok?"MATCH: this certificate is genuine.":"NO MATCH. Expected "+c+" for those values. Check spelling, period, percent, date, and minutes.";
+  $("tResult").style.color=ok?"var(--ok)":"var(--bad)";
+};
+window.__research={DAYS:DAYS,makeCode:makeCode,state:function(){return S;}};
+})();
+</script>
+</body>
+</html>
