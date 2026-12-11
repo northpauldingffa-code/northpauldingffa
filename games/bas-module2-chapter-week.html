@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter Week | Basic Ag Module 2 Review</title>
+<style>
+:root{--red:#6B3226;--green:#3C6255;--tan:#D9C4A3;--cream:#F3ECE1;--ink:#2B2118;--muted:#6E6255;--gold:#C47A2C;--ok:#2F7A4A;--bad:#A33A2A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.4}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--red);margin:.2em 0 .4em}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:14px}
+.kicker{font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--green);text-transform:uppercase}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:2px solid var(--tan);border-radius:8px;background:#fff}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;background:var(--green);color:#fff}
+button.alt{background:var(--red)}
+button.ghost{background:transparent;color:var(--green);text-decoration:underline;padding:4px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{background:var(--green);color:#fff;border-radius:20px;padding:6px 12px;font-size:14px;font-weight:700}
+.pill.gold{background:var(--gold)}.pill.red{background:var(--red)}
+.opt{display:block;width:100%;text-align:left;background:var(--cream);color:var(--ink);border:2px solid var(--tan);margin:8px 0;font-weight:400}
+.opt.sel{border-color:var(--green);background:#E3ECE7}
+.opt.right{border-color:var(--ok);background:#E1F0E6}
+.opt.wrong{border-color:var(--bad);background:#F6E1DC}
+.fb{border-radius:8px;padding:12px;margin-top:10px}
+.fb.ok{background:#E1F0E6;border-left:0}.fb.no{background:#F6E1DC}
+.fb .pg{color:var(--muted);font-style:italic}
+.err{color:var(--bad);font-weight:700;min-height:1.2em}
+.day{display:flex;gap:6px;margin-bottom:10px}
+.day span{flex:1;height:8px;border-radius:4px;background:var(--tan)}
+.day span.done{background:var(--green)}.day span.now{background:var(--gold)}
+.hidden{display:none!important}
+.fbox{background:#F3ECE1;border-left:6px solid #C47A2C;border-radius:8px;padding:10px 12px;margin:6px 0 10px;font-size:1.02rem;line-height:1.4}.qpic{width:100%;max-width:380px;margin:4px auto 8px;background:#fff;border:2px solid var(--tan);border-radius:12px;padding:6px}.qpic svg{width:100%;height:auto;display:block;max-height:240px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:1px solid var(--tan);padding:6px;text-align:left}
+th{background:var(--green);color:#fff}
+.cert{border:6px double var(--green);text-align:center}
+.cert .big{font-size:42px;font-family:Cambria,Georgia,serif;color:var(--red);font-weight:700}
+.code{font-family:"Courier New",monospace;font-size:28px;letter-spacing:.1em;background:var(--cream);display:inline-block;padding:6px 14px;border-radius:8px}
+.small{font-size:14px;color:var(--muted)}
+.story{background:var(--green);color:#fff}
+.story h2{color:#fff}
+@media print{body{background:#fff}.noprint{display:none!important}.cert{box-shadow:none;border-color:#000}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- START -->
+<section id="start">
+  <div class="card story">
+    <div class="kicker" style="color:var(--tan)">Basic Ag Module 2 Review Game</div>
+    <h1 style="color:#fff">Chapter Week</h1>
+    <p>You just joined the North Paulding FFA chapter. Get through one big week: work the career fair, plan your SAE, update your record book, survive Greenhand training, and run the chapter meeting. Every right answer raises money for the chapter. Every wrong one costs the chapter. Math problems show their formula, so all you need is a calculator and scratch paper.</p>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div><label for="first">First name</label><input id="first" autocomplete="given-name"></div>
+      <div><label for="last">Last name</label><input id="last" autocomplete="family-name"></div>
+    </div>
+    <label for="period">Class period</label>
+    <select id="period"><option value="">Choose...</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+    <p class="err" id="startErr"></p>
+    <button id="go">Start the week</button>
+    <p class="small" id="best"></p>
+    <p class="small">Units 4, 5, and 6, <i>Agriscience Fundamentals and Applications</i>. All drawings in this game are original. Keep your textbook and guided notes handy.</p>
+    <button class="ghost noprint" id="teacherLink">Teacher check</button>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="hidden">
+  <div class="hud">
+    <span class="pill" id="hudDay">Monday</span>
+    <span class="pill gold" id="hudMoney">$0</span>
+    <span class="pill red" id="hudInc">Missed: 0</span>
+    <span class="pill" id="hudQ">1 of 28</span>
+  </div>
+  <div class="day" id="dayBar"></div>
+  <div class="card" id="intro"></div>
+  <div class="card" id="qcard">
+    <div class="kicker" id="qtopic"></div>
+    <h3 id="qtext"></h3>
+    <div id="qpic" class="qpic hidden"></div>
+    <div id="fbox" class="fbox hidden"></div>
+    <div id="opts"></div>
+    <div id="numwrap" class="hidden"><input id="numIn" inputmode="decimal" placeholder="Type your answer (numbers only)"></div>
+    <button id="submit" disabled>Lock it in</button>
+    <div id="fb" class="fb hidden"></div>
+    <button id="next" class="hidden alt">Next</button>
+  </div>
+</section>
+
+<!-- CERT -->
+<section id="done" class="hidden">
+  <div class="card cert" id="certCard">
+    <div class="kicker">Basic Agriculture Science, Module 2: FFA, SAE, and Careers</div>
+    <h2>Chapter Week Certificate</h2>
+    <p id="cName" style="font-size:24px;font-weight:700;margin:6px 0"></p>
+    <p id="cPeriod"></p>
+    <div class="big" id="cPct"></div>
+    <p id="cRight"></p>
+    <p id="cRank" style="font-weight:700;color:var(--green);font-size:20px"></p>
+    <p id="cMoney"></p>
+    <p id="cTime"></p>
+    <p>Completion code</p>
+    <div class="code" id="cCode"></div>
+    <h3 style="margin-top:18px">Day by day</h3>
+    <table id="cTable"></table>
+    <p id="cReview" class="small"></p>
+    <p class="small" style="font-weight:700;color:var(--red)">Take a screenshot of this whole certificate and upload it to the Canvas assignment.</p>
+  </div>
+  <div class="row noprint">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button class="alt" id="again">Play again</button>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section id="teacher" class="hidden noprint">
+  <div class="card">
+    <h2>Teacher Check</h2>
+    <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric">
+    <button id="pinGo">Unlock</button>
+    <p class="err" id="pinErr"></p>
+    <div id="checker" class="hidden">
+      <p class="small">Type the values exactly as they appear on the student's certificate.</p>
+      <div class="row"><div><label>First name</label><input id="tFirst"></div><div><label>Last name</label><input id="tLast"></div></div>
+      <div class="row"><div><label>Period</label><input id="tPeriod"></div><div><label>Percent (number only)</label><input id="tPct" inputmode="numeric"></div></div>
+      <div class="row"><div><label>Date (YYYY-MM-DD)</label><input id="tDate"></div><div><label>Minutes played</label><input id="tMin" inputmode="numeric"></div></div>
+      <label>Completion code</label><input id="tCode">
+      <button id="tCheck">Check code</button>
+      <p id="tResult" style="font-weight:700"></p>
+    </div>
+    <button class="ghost" id="tBack">Back to start</button>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var TEACHER_PIN = "0545";
+var SALT = "NPFFA-BAS2-chapterweek-2027";
+var STORE = "npffa_bas2_chapterweek_best";
+var PER_DAY = 5;
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+// Each item: q (string or array of wordings), a (answer), w (wrong options), why, pg. Optional multi:true with a as array. Optional gen() for math.
+
+
+
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(a,b,s){s=s||1;var n=Math.floor((b-a)/s)+1;return a+s*Math.floor(Math.random()*n);}
+function r2(x){return Math.round((x+1e-9)*100)/100;}
+function fmt(x){return x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function n2(x){return x.toLocaleString("en-US",{maximumFractionDigits:2});}
+// ---- original drawings ----
+var TXT='font-family="Calibri,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="bold" fill="#2B2118"';
+function bars(labels,vals,unit){var mx=Math.max.apply(null,vals),s='<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="160" x2="310" y2="160" stroke="#6E6255" stroke-width="2"/>';
+ var w=Math.floor(260/vals.length);vals.forEach(function(v,i){var bh=Math.max(3,Math.round(v/mx*120)),x=40+i*w;s+='<rect x="'+x+'" y="'+(160-bh)+'" width="'+(w-14)+'" height="'+bh+'" fill="#3C6255"/>'+'<text x="'+(x+(w-14)/2)+'" y="'+(154-bh)+'" '+TXT+' text-anchor="middle">'+v+'</text>'+'<text x="'+(x+(w-14)/2)+'" y="178" '+TXT+' text-anchor="middle">'+labels[i]+'</text>';});
+ return s+'<text x="12" y="20" '+TXT+'>'+unit+'</text></svg>';}
+function plate(){return '<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg"><circle cx="150" cy="80" r="66" fill="#F3ECE1" stroke="#6E6255" stroke-width="3"/><path d="M150 80 L150 14 A66 66 0 0 1 185 24 Z" fill="#C47A2C"/><text x="215" y="40" '+TXT+'>food share</text></svg>';}
+function mk(q,a,f,why,pg,o){o=o||{};return {q:q,a:a,num:true,unit:o.unit||"",f:f,why:why,pg:pg,svg:o.svg,tol:o.tol||Math.max(0.02,Math.abs(a)*0.005)};}
+// ---- numeric generators (basic math, formula always on screen) ----
+function calfItem(){var c=ri(20,80,10),pct=rnd([80,85,90,95]),b=c*pct/100;return mk("Your cow-calf SAE bred "+c+" cows and "+b+" calves were born alive. What is your percent calf crop?",pct,"Percent calf crop = calves born alive ÷ cows bred × 100",b+" ÷ "+c+" × 100 = "+pct+"%.","p. 100, Fig. 5-17",{unit:"%"});}
+function lambItem(){var e=ri(10,40,10),pct=rnd([110,120,130,150]),l=e*pct/100;return mk("A sheep SAE bred "+e+" ewes and "+l+" lambs were born alive. What is the percent lamb crop?",pct,"Percent lamb crop = lambs born alive ÷ ewes bred × 100",l+" ÷ "+e+" × 100 = "+pct+"%.","p. 100, Fig. 5-17",{unit:"%"});}
+function pigItem(){var s=ri(2,8,1),per=ri(8,12,1),p=s*per;return mk("Your swine SAE had "+p+" live pigs farrowed from "+s+" sows bred. How many pigs farrowed per litter?",per,"Pigs farrowed per litter = live pigs farrowed ÷ sows bred",p+" ÷ "+s+" = "+per+" pigs per litter.","p. 100, Fig. 5-17",{unit:"pigs"});}
+function returnItem(){var e=ri(1000,4000,500),r=rnd([110,120,125,150,160]),inc=e*r/100;return mk("Your SAE had total income of $"+inc.toLocaleString()+" and total expenses of $"+e.toLocaleString()+". What are the returns per $100 invested?",r,"Returns per $100 invested = total income ÷ total expenses × 100","$"+inc.toLocaleString()+" ÷ $"+e.toLocaleString()+" × 100 = $"+r+".","p. 100, Fig. 5-17",{unit:"$"});}
+function priceItem(){var u=ri(4,20,2),p=ri(150,600,25),v=u*p;return mk("You sold "+u+" market animals for a total of $"+v.toLocaleString()+". What is the average price received per animal?",p,"Average price received = total sales value ÷ units sold","$"+v.toLocaleString()+" ÷ "+u+" = $"+p+".","p. 100, Fig. 5-17",{unit:"$"});}
+function deathItem(){var t=rnd([50,100,200,250]),pct=rnd([2,4,5,10]),d=t*pct/100;return mk("Your poultry SAE produced and purchased "+t+" birds, and "+d+" died. What is the percent death loss?",pct,"Percent death loss = dead animals ÷ total produced and purchased × 100",d+" ÷ "+t+" × 100 = "+pct+"%. Low death loss = high rating.","p. 100, Fig. 5-17",{unit:"%"});}
+function offFarmItem(){var n=ri(6,60,6)*100,v=n*5/6;return mk("Five of every six agriscience workers have jobs off the farm. In a county with "+n.toLocaleString()+" agriscience workers, how many work off the farm?",v,"Off-farm workers = total workers × 5 ÷ 6",n.toLocaleString()+" × 5 ÷ 6 = "+v.toLocaleString()+" workers.","p. 67, Fig. 4-5",{unit:"workers"});}
+function feedItem(){var n=ri(2,12,1),v=n*167;return mk("The average U.S. farmer feeds about 167 people. How many people can "+n+" farmers feed?",v,"People fed = number of farmers × 167",n+" × 167 = "+v.toLocaleString()+" people.","p. 67, Fig. 4-4",{unit:"people"});}
+function gapItem(){return mk("About 400,000 agriscience workers are needed each year, but only 100,000 trained people are available. How many openings are left for more trained people?",300000,"Openings = workers needed - trained workers available","400,000 - 100,000 = 300,000 openings.","p. 66, Fig. 4-2",{unit:"openings"});}
+function speechItem(){var j=ri(3,6,1),pts=[200,100,100,100,200,200,100],t=0;return mk("A speech score sheet (Fig. 6-11) totals 1,000 points. A speaker earned 850 points but went "+j+" minutes over time. Each minute over costs 20 points. What is the grand total?",850-20*j,"Grand total = points earned - (20 × minutes over)","850 - (20 × "+j+") = "+(850-20*j)+" points.","p. 121, Fig. 6-11",{unit:"points"});}
+
+var BANK={
+ careers:[
+  {q:["Agriscience includes all jobs relating to:"],a:"Plants, animals, and renewable natural resources",w:["Only farming and ranching","Only food processing","Only machinery"],why:"Indoor and outdoor jobs across many industries.",pg:"p. 65"},
+  {q:["About how many people work in agriscience in the U.S.?"],a:"21 million",w:["2 million","100,000","400,000"],why:"The book's figure; about 400,000 are needed each year.",pg:"p. 65"},
+  {q:["About what percent of agriscience careers need a college degree?"],a:"20 percent",w:["80 percent","5 percent","50 percent"],why:"Many others need technical college training.",pg:"p. 65"},
+  {q:["The hub of the agriscience career wheel is:"],a:"Production agriculture",w:["Horticulture","Forestry","Agricultural mechanics"],why:"Farming and ranching, about one-sixth of the jobs.",pg:"p. 67, Fig. 4-5"},
+  {q:["Fruits, vegetables, and ornamentals belong to which division?"],a:"Horticulture",w:["Forestry","Production agriculture","Supplies and services"],why:"High-labor, high-income crops grown on small plots.",pg:"p. 68"},
+  {q:["A game warden works in which division?"],a:"Renewable natural resources",w:["Agricultural mechanics","Horticulture","Processing and distribution"],why:"Figure 4-14.",pg:"pp. 70 to 71"},
+  {q:["A farrier works in which division?"],a:"Agricultural supplies and services",w:["Forestry","Agriscience professions","Horticulture"],why:"Figure 4-16.",pg:"p. 71"},
+  {q:["A diesel mechanic and a welder work in:"],a:"Agricultural mechanics",w:["Renewable natural resources","Horticulture","Processing and distribution"],why:"Figure 4-18.",pg:"pp. 71 to 72"},
+  {q:["A grain buyer, meat inspector, or cotton grader works in:"],a:"Processing, products, and distribution",w:["Forestry","Agricultural mechanics","Horticulture"],why:"Figure 4-6.",pg:"pp. 67 to 68"},
+  {q:["Grass harvested roots and all for instant lawns is:"],a:"Turf",w:["Sod culture","Hay","Silage"],why:"Figure 4-11.",pg:"p. 69"},
+  {q:["A profession is a job that requires:"],a:"Specialized education",w:["No training","Only physical work","A family farm"],why:"Law, medicine, teaching, ministry.",pg:"p. 72"},
+  {q:["A career portfolio should contain:"],a:"Only your best work",w:["Every paper you ever wrote","Only your grades","Your social media posts"],why:"A mediocre portfolio shows mediocre work.",pg:"p. 74"},
+  {q:["Technicians have:"],a:"Specialized training beyond high school",w:["A doctorate","No training","Only a middle school diploma"],why:"Professionals need bachelor's, master's, or doctorate degrees.",pg:"p. 74"},
+  {q:["The producer's share of a cereal and bakery food dollar can be as low as:"],a:"15.4 cents",w:["50 cents","90 cents","5 dollars"],why:"The rest pays for handling, processing, and distribution.",pg:"p. 68"}],
+ sae:[
+  {q:["An SAE is made up of supervised agricultural experiences learned:"],a:"Outside the regularly scheduled classroom or lab",w:["Only during class","Only at summer camp","Only on a family farm"],why:"Supervised = looked after and directed.",pg:"p. 82"},
+  {q:["Experience gained while working in an actual job setting is:"],a:"On-the-job training",w:["Simulation","Agriscience literacy","A proficiency award"],why:"Key term, Unit 5.",pg:"p. 82"},
+  {q:["A student who owns or manages a business for profit has which SAE?"],a:"Entrepreneurship",w:["Placement","Exploratory","Improvement"],why:"Owner or manager for profit.",pg:"p. 88"},
+  {q:["A student who works at a garden center for wages has which SAE?"],a:"Placement",w:["Entrepreneurship","Exploratory","Research"],why:"Placed with an employer for wages.",pg:"p. 89"},
+  {q:["Building a deck at home with no pay is which kind of activity?"],a:"Improvement activity",w:["Placement","Entrepreneurship","Internship"],why:"Improves appearance, convenience, efficiency, safety, or value.",pg:"pp. 89 to 90, Fig. 5-8"},
+  {q:["Testing river water to answer a question uses which SAE?"],a:"Research",w:["Placement","Entrepreneurship","Improvement"],why:"Renee Burton's Snake River study (p. 90).",pg:"pp. 88 and 90"},
+  {q:["Which SAE fits a middle school student exploring many careers?"],a:"Exploratory",w:["Placement","Entrepreneurship","Research"],why:"It builds agriscience literacy and career exploration.",pg:"p. 87"},
+  {q:["A business that raises animals or plants is an:"],a:"Enterprise",w:["Internship","Improvement","Inventory"],why:"Dairy, beef, rabbits, corn, hay, turf, poinsettias.",pg:"p. 87"},
+  {q:["An agribusiness entrepreneur:"],a:"Buys and sells a commodity instead of raising it",w:["Only raises livestock","Works for wages","Gets no profit"],why:"Florist, feed sales, crop scouting.",pg:"pp. 88 to 89"},
+  {q:["In an improvement activity, who pays for the materials?"],a:"The owner of the facility",w:["The student","The FFA chapter","The school board"],why:"The student learns without the financial risk.",pg:"p. 90"},
+  {q:["A person you admire who has skills you would like to learn is a:"],a:"Mentor",w:["Sponsor","Supervisor","Delegate"],why:"Mentors help plan exploratory and research SAEs.",pg:"p. 87"},
+  {q:["Under SAE for All, every student starts with a:"],a:"Foundational SAE",w:["Placement SAE","Proficiency award","Research SAE"],why:"Then they may add Immersion SAEs (Then and Now table).",pg:"Then and Now: SAE for All"},
+  {q:["Who signs a Placement Agreement?"],a:"Student, parents, employer, and teacher",w:["Only the student","Only the employer","The FFA president"],why:"Figure 5-20.",pg:"p. 101"},
+  {q:["A resume is:"],a:"A one-page summary of information about a job applicant",w:["A list of every job in the county","A letter from your teacher","A record book"],why:"Ask at least three adults to be references.",pg:"p. 97"},
+  {q:["Employers stress which quality as one of the most important?"],a:"A positive attitude",w:["Expensive clothes","A firm grip","Knowing the boss"],why:"Employers will often train someone with a good attitude.",pg:"p. 99, Fig. 5-16"},
+  {q:["A listing of assets and sources of help for your SAE is a:"],a:"Resource inventory",w:["Resume","Placement agreement","Proficiency award"],why:"It includes a scale drawing of your property.",pg:"p. 92"}],
+ ffa:[
+  {q:["The eagle in the FFA emblem stands for:"],a:"The national scope of the organization",w:["Knowledge and wisdom","Work and labor","Progress"],why:"Figure 6-6.",pg:"p. 113"},
+  {q:["The owl in the FFA emblem stands for:"],a:"Knowledge and wisdom",w:["National scope","Common interest","Hard work"],why:"Education tempered with experience.",pg:"p. 113"},
+  {q:["The plow in the FFA emblem stands for:"],a:"Work, labor, and effort",w:["Progress","Wisdom","National scope"],why:"Needed to get results in agriscience.",pg:"p. 113"},
+  {q:["Corn appears in the FFA emblem because:"],a:"It is grown in every state",w:["It was the first FFA crop","It is the most valuable crop","It feeds the most animals"],why:"It shows our common interest in agriscience.",pg:"p. 113"},
+  {q:["The rising sun stands for:"],a:"The progressive nature of agriscience",w:["Early morning chores","The national scope","Knowledge"],why:"Cooperating toward common goals.",pg:"p. 113"},
+  {q:["The official FFA colors are:"],a:"National blue and corn gold",w:["Navy and silver","Royal blue and yellow","Green and gold"],why:"The gold is the yellow color of corn.",pg:"p. 113"},
+  {q:["The first line of the FFA motto is:"],a:"Learning to Do",w:["Doing to Learn","Earning to Live","Living to Serve"],why:"Learning to Do, Doing to Learn, Earning to Live, Living to Serve.",pg:"p. 114"},
+  {q:["The FFA Creed was written by:"],a:"E. M. Tiffany",w:["Bill Sarpalius","George Washington Carver","Henry Groseclose"],why:"Adopted at the 3rd National Convention.",pg:"p. 114"},
+  {q:["The official FFA salute is:"],a:"The Pledge of Allegiance",w:["The FFA Creed","The motto","The opening ceremony"],why:"Page 114.",pg:"p. 114"},
+  {q:["Which FFA degree is awarded by the National FFA?"],a:"American",w:["Greenhand","Chapter","State"],why:"Greenhand and Chapter are chapter degrees; State is the state association.",pg:"p. 115"},
+  {q:["The first FFA degree, showing a member in a learning mode, is:"],a:"Greenhand",w:["Chapter","State","American"],why:"Requires reciting the creed, motto, and salute.",pg:"p. 115"},
+  {q:["Which organization is sponsored by the Cooperative Extension System?"],a:"4-H",w:["FFA","Scouting America","Girl Scouts"],why:"Head, heart, hands, and health.",pg:"pp. 110 to 111"},
+  {q:["The primary aim of FFA is developing agriscience leadership, cooperation, and:"],a:"Citizenship",w:["Profit","Athletics","Fundraising"],why:"Page 112.",pg:"p. 112"},
+  {q:["Bill Sarpalius presented the historic motion to:"],a:"Open FFA membership to female members",w:["Adopt the FFA Creed","Choose the FFA colors","Start the American degree"],why:"He later served in the Texas Senate and U.S. House.",pg:"p. 117"}],
+ lead:[
+  {q:["Leadership is the ability to solve problems and set a:"],a:"Direction",w:["Budget","Record","Schedule"],why:"To lead is to show the way.",pg:"p. 108"},
+  {q:["Integrity means:"],a:"Honesty",w:["Energy","Loyalty","Tact"],why:"Without it, others cannot trust you.",pg:"p. 110"},
+  {q:["The skill of encouraging others in positive ways is:"],a:"Tact",w:["Courage","Selflessness","Knowledge"],why:"Key term, Unit 6.",pg:"p. 110"},
+  {q:["Placing the desires and welfare of others above yourself is:"],a:"Selflessness",w:["Loyalty","Enthusiasm","Integrity"],why:"Key term, Unit 6.",pg:"p. 110"},
+  {q:["Willingness to proceed under difficult conditions is:"],a:"Courage",w:["Tact","Knowledge","Citizenship"],why:"Good leaders are dependable and have courage.",pg:"p. 110"},
+  {q:["Which is NOT a trait of a good leader?"],a:"Selfishness",w:["Courage","Integrity","Tact"],why:"Self-evaluation A2.",pg:"pp. 110, 128"},
+  {q:["Delivering a speech with little or no time to prepare is:"],a:"Extemporaneous speaking",w:["Prepared speaking","Creed speaking","Reading minutes"],why:"Key term, Unit 6.",pg:"p. 117"},
+  {q:["The largest part of a speech is the:"],a:"Body",w:["Introduction","Conclusion","Summary"],why:"It holds most of the information.",pg:"p. 119"},
+  {q:["Why give a speech from an outline instead of memorizing it?"],a:"Memorized speeches can sound unnatural and you may lose your place",w:["Outlines are required by law","Judges cannot read outlines","Memorizing is against FFA rules"],why:"Two pitfalls of memorizing.",pg:"pp. 119 to 120"},
+  {q:["In Creed Speaking, the emphasis is on:"],a:"Accuracy and delivery",w:["Original research","A typed manuscript","Drawing a topic"],why:"Then the speaker answers a question about a creed statement.",pg:"p. 118"}],
+ parli:[
+  {q:["Parliamentary procedure is:"],a:"A system of rules for conducting meetings",w:["A type of speech contest","A record book","A way to elect officers only"],why:"Key term, Unit 6.",pg:"p. 122"},
+  {q:["The official written record of a business meeting is the:"],a:"Minutes",w:["Agenda","Motion","Gavel"],why:"Kept by the secretary in a permanent book.",pg:"p. 123"},
+  {q:["What is the first item in an order of business?"],a:"Call to order",w:["Old business","New business","Treasurer's report"],why:"Then minutes, treasurer's report, reports, old, new, adjournment.",pg:"p. 124"},
+  {q:["One of the last items in an order of business is:"],a:"New business",w:["Officer reports","Reading of the minutes","Treasurer's report"],why:"Self-evaluation A10.",pg:"pp. 124, 128"},
+  {q:["Three taps of the gavel mean:"],a:"Members stand up",w:["Members sit down","The meeting is adjourned","A decision was announced"],why:"Two taps = come to order and sit down.",pg:"p. 125"},
+  {q:["One tap of the gavel means:"],a:"A decision has been announced",w:["Members stand","Come to order","Recess"],why:"Page 125.",pg:"p. 125"},
+  {q:["The correct way to start a motion is to say:"],a:"\"I move...\"",w:["\"I make a motion that...\"","\"I believe...\"","\"I think...\""],why:"Self-evaluation A12.",pg:"p. 125"},
+  {q:["A motion used to change a motion by adding or striking words is:"],a:"Amend",w:["Refer","Adjourn","Point of order"],why:"\"I move to amend the motion by...\"",pg:"p. 125"},
+  {q:["A motion that sends an item to a committee is:"],a:"Refer",w:["Amend","Lay on the table","Adjourn"],why:"\"I move to refer this motion to...\"",pg:"p. 125"},
+  {q:["To object that something is not being done properly, a member says:"],a:"\"I rise to a point of order\"",w:["\"I move to adjourn\"","\"I second the motion\"","\"I move to amend\""],why:"The chair answers, \"State your point.\"",pg:"p. 126"},
+  {q:["Previous question (stop debate and vote) requires what vote?"],a:"Two-thirds",w:["Majority","Unanimous","None"],why:"Figure 6-14.",pg:"p. 126"},
+  {q:["Before a motion is discussed, it needs a:"],a:"Second",w:["Gavel tap","Committee","Treasurer's report"],why:"\"I second the motion.\"",pg:"p. 125"},
+  {q:["On the precedence pyramid, which motion is at the very top?"],a:"Adjournment",w:["The main motion","Amend","Refer to committee"],why:"The main motion is at the bottom (Fig. 6-15).",pg:"p. 127"},
+  {q:["Parliamentary procedure protects the rights of the:"],a:"Minority",w:["President only","Advisor only","Treasurer"],why:"And decides by the wishes of the majority.",pg:"p. 122"}]};
+function mc(bank,n){return shuffle(BANK[bank]).slice(0,n);}
+var DAYS=[
+ {name:"Monday",title:"Career Fair",topic:"The agriscience career wheel (Unit 4)",intro:"The chapter is hosting a career fair. Match every booth to its division and size up the job market.",gen:function(){return mc("careers",5).concat([rnd([offFarmItem,feedItem,gapItem])()]);}},
+ {name:"Tuesday",title:"SAE Planning Day",topic:"Types of SAE and planning (Unit 5)",intro:"Sit down with your advisor and plan your SAE. Name each type and know your paperwork.",gen:function(){return mc("sae",6);}},
+ {name:"Wednesday",title:"Record Book Night",topic:"SAE goals and efficiency factors (Unit 5)",intro:"Update your record book. Every formula is on screen; grab a calculator.",gen:function(){var g=shuffle([calfItem,lambItem,pigItem,returnItem,priceItem,deathItem]).slice(0,4).map(function(f){return f();});return g;}},
+ {name:"Thursday",title:"Greenhand Training",topic:"FFA emblem, motto, degrees, and leadership (Unit 6)",intro:"Officer training for new members. Know your emblem, your motto, and what makes a leader.",gen:function(){return mc("ffa",4).concat(mc("lead",2));}},
+ {name:"Friday",title:"Chapter Meeting",topic:"Parliamentary procedure and public speaking (Unit 6)",intro:"You have the floor tonight. Run the meeting the right way.",gen:function(){return mc("parli",5).concat([speechItem()]);}}];
+
+// state
+var S = null;
+function bestText(){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");return b?("Best score on this device: "+b.pct+"% ("+b.name+")"):"";}catch(e){return "";}}
+function saveBest(pct,name){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");if(!b||pct>b.pct)localStorage.setItem(STORE,JSON.stringify({pct:pct,name:name}));}catch(e){}}
+$("best").textContent=bestText();
+
+function show(id){["start","play","done","teacher"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+
+function build(){
+  var qs=[];
+  DAYS.forEach(function(d,di){d.gen().forEach(function(it){var item;
+    if(it.num)item={q:it.q,a:it.a,num:true,unit:it.unit,why:it.why,pg:it.pg,f:it.f,tol:it.tol,svg:it.svg};
+    else item={q:Array.isArray(it.q)?pick(it.q):it.q,a:it.a,opts:shuffle([it.a].concat(it.w)),why:it.why,pg:it.pg,svg:it.svg};
+    item.day=di;qs.push(item);});});
+  return qs;
+}
+
+$("go").onclick=function(){
+  var f=$("first").value.trim(),l=$("last").value.trim(),p=$("period").value;
+  if(!f||!l){$("startErr").textContent="Type your first and last name.";return;}
+  if(!p){$("startErr").textContent="Choose your class period.";return;}
+  $("startErr").textContent="";
+  S={first:f,last:l,period:p,qs:build(),i:0,right:0,money:0,inc:0,byDay:[0,0,0,0,0],start:Date.now(),sel:[]};
+  show("play");render();
+};
+
+function render(){
+  var it=S.qs[S.i],d=DAYS[it.day];
+  $("hudDay").textContent=d.name+": "+d.title;
+  $("hudMoney").textContent="$"+S.money.toLocaleString();
+  $("hudInc").textContent="Missed: "+S.inc;
+  $("hudQ").textContent=(S.i+1)+" of "+S.qs.length;
+  $("dayBar").innerHTML=DAYS.map(function(_,k){return '<span class="'+(k<it.day?"done":k===it.day?"now":"")+'"></span>';}).join("");
+  var first=(S.i===0||S.qs[S.i-1].day!==it.day);
+  $("intro").classList.toggle("hidden",!first);
+  if(first)$("intro").innerHTML='<div class="kicker">'+esc(d.name)+'</div><h2>'+esc(d.title)+'</h2><p>'+esc(d.intro)+'</p>';
+  $("qtopic").textContent=d.topic;
+  $("qtext").textContent=it.q+(it.multi?" (Choose all that apply.)":"");
+  S.sel=[];
+  $("fb").classList.add("hidden");$("next").classList.add("hidden");$("submit").classList.remove("hidden");$("submit").disabled=true;
+  $("fbox").innerHTML=it.f?'<b>Formula:</b> '+esc(it.f):"";$("fbox").classList.toggle("hidden",!it.f);
+  if(it.num){$("qpic").innerHTML=it.svg||"";$("qpic").classList.toggle("hidden",!it.svg);$("opts").innerHTML="";$("numwrap").classList.remove("hidden");$("numIn").value="";$("numIn").disabled=false;$("numIn").focus();}
+  else{
+    $("numwrap").classList.add("hidden");
+    $("qpic").innerHTML=it.svg||"";$("qpic").classList.toggle("hidden",!it.svg);
+    $("opts").innerHTML=it.opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>';}).join("");
+    Array.prototype.forEach.call($("opts").children,function(b){b.onclick=function(){
+      var k=+b.dataset.k;
+      if(it.multi){var x=S.sel.indexOf(k);if(x>=0)S.sel.splice(x,1);else S.sel.push(k);}
+      else S.sel=[k];
+      Array.prototype.forEach.call($("opts").children,function(c){c.classList.toggle("sel",S.sel.indexOf(+c.dataset.k)>=0);});
+      $("submit").disabled=S.sel.length===0;
+    };});
+  }
+}
+$("numIn").oninput=function(){$("submit").disabled=$("numIn").value.trim()==="";};
+$("numIn").onkeydown=function(e){if(e.key==="Enter"&&!$("submit").disabled)$("submit").click();};
+
+$("submit").onclick=function(){
+  var it=S.qs[S.i],ok;
+  if(it.num){var v=parseFloat($("numIn").value.replace(/[$,\s]/g,""));ok=!isNaN(v)&&Math.abs(v-it.a)<=(it.tol||0.01)+1e-9;$("numIn").disabled=true;}
+  else if(it.multi){var chosen=S.sel.map(function(k){return it.opts[k];});ok=chosen.length===it.a.length&&it.a.every(function(a){return chosen.indexOf(a)>=0;});}
+  else ok=it.opts[S.sel[0]]===it.a;
+  if(!it.num)Array.prototype.forEach.call($("opts").children,function(c){var o=it.opts[+c.dataset.k];var isA=it.multi?it.a.indexOf(o)>=0:o===it.a;
+    if(isA)c.classList.add("right");else if(S.sel.indexOf(+c.dataset.k)>=0)c.classList.add("wrong");c.disabled=true;});
+  if(ok){S.right++;S.money+=500;S.byDay[it.day]++;}else{S.inc++;S.money=Math.max(0,S.money-200);}
+  var ans=it.num?(it.unit==="$"?"$"+fmt(it.a):n2(it.a)+(it.unit?" "+it.unit:"")):it.a;
+  $("fb").className="fb "+(ok?"ok":"no");
+  $("fb").innerHTML=(ok?"<b>Funds raised! +$500.</b> ":"<b>That cost the chapter. -$200.</b> Correct answer: <b>"+esc(ans)+"</b>. ")+esc(it.why)+' <span class="pg">('+esc(it.pg)+")</span>";
+  $("submit").classList.add("hidden");$("next").classList.remove("hidden");
+  $("next").textContent=S.i===S.qs.length-1?"See my certificate":"Next";
+  $("hudMoney").textContent="$"+S.money.toLocaleString();$("hudInc").textContent="Missed: "+S.inc;
+  $("next").focus();
+};
+$("next").onclick=function(){S.i++;if(S.i>=S.qs.length)finish();else render();};
+
+// code
+var ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"");}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function makeCode(first,last,period,pct,date,mins){
+  var key=SALT+"|"+norm(first)+norm(last)+"|"+norm(period)+"|"+pct+"|"+date+"|"+mins;
+  var h=fnv(key),h2=fnv(key+"#"),out="";
+  for(var i=0;i<6;i++){var src=i<3?h:h2;out+=ALPHA.charAt((src>>>(i%3*9))%ALPHA.length);}
+  return out.slice(0,3)+"-"+out.slice(3);
+}
+function pad(n){return (n<10?"0":"")+n;}
+function finish(){
+  var n=S.qs.length,pct=Math.round(S.right/n*100),now=new Date();
+  var mins=Math.max(1,Math.round((Date.now()-S.start)/60000));
+  var date=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+  var rank=pct>=90?"Chapter President":pct>=80?"Chapter Officer":pct>=70?"Committee Chair":"Greenhand";
+  $("cName").textContent=S.first+" "+S.last;
+  $("cPeriod").textContent="Period "+S.period;
+  $("cPct").textContent=pct+"%";
+  $("cRight").textContent=S.right+" of "+n+" correct";
+  $("cRank").textContent=rank;
+  $("cMoney").textContent="Chapter funds raised: $"+S.money.toLocaleString()+"  •  Missed: "+S.inc;
+  $("cTime").textContent="Minutes played: "+mins+"  •  "+date+" "+pad(now.getHours())+":"+pad(now.getMinutes());
+  $("cCode").textContent=makeCode(S.first,S.last,S.period,pct,date,mins);
+  var per=[0,0,0,0,0];S.qs.forEach(function(q){per[q.day]++;});
+  $("cTable").innerHTML="<tr><th>Day</th><th>Topic</th><th>Score</th></tr>"+DAYS.map(function(d,k){return "<tr><td>"+d.name+"</td><td>"+esc(d.topic)+"</td><td>"+S.byDay[k]+" / "+per[k]+"</td></tr>";}).join("");
+  var weak=DAYS.filter(function(d,k){return S.byDay[k]/per[k]<0.8;}).map(function(d){return d.topic;});
+  $("cReview").textContent=weak.length?("Review before the quiz: "+weak.join("; ")+"."):"Great work. No day scored below 80%.";
+  saveBest(pct,S.first+" "+S.last);
+  show("done");
+}
+$("again").onclick=function(){$("best").textContent=bestText();show("start");};
+
+// teacher
+$("teacherLink").onclick=function(){show("teacher");$("pin").value="";$("checker").classList.add("hidden");};
+$("tBack").onclick=function(){show("start");};
+$("pinGo").onclick=function(){if($("pin").value===TEACHER_PIN){$("pinErr").textContent="";$("checker").classList.remove("hidden");}else $("pinErr").textContent="Wrong PIN.";};
+$("tCheck").onclick=function(){
+  var c=makeCode($("tFirst").value,$("tLast").value,$("tPeriod").value,parseInt($("tPct").value,10),$("tDate").value.trim(),parseInt($("tMin").value,10));
+  var typed=$("tCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+  var ok=typed===c.replace("-","");
+  $("tResult").textContent=ok?"MATCH: this certificate is genuine.":"NO MATCH. Expected "+c+" for those values. Check spelling, period, percent, date, and minutes.";
+  $("tResult").style.color=ok?"var(--ok)":"var(--bad)";
+};
+window.__chapter={DAYS:DAYS,makeCode:makeCode,state:function(){return S;}};
+})();
+</script>
+</body>
+</html>
