@@ -24,7 +24,7 @@ const b64 = (u8) => Buffer.from(u8).toString("base64");
 async function encrypt(text) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password.trim().toLowerCase()), "PBKDF2", false, ["deriveKey"]);
   const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: ITER, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
   const data = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(text)));
   return { s: b64(salt), i: b64(iv), d: b64(data), n: ITER };
@@ -60,9 +60,9 @@ const shell = (payload) => `<!DOCTYPE html>
 <form class="box" id="f">
   <div class="brand">north paulding <span>ffa</span></div>
   <h1>Plan for Mastery</h1>
-  <p>This area is for North Paulding Agricultural Education students. Enter the password your teacher gave you.</p>
+  <p>This area is for North Paulding Agricultural Education students. Enter the password your teacher gave you. Capital letters do not matter.</p>
   <label for="pw">Password</label>
-  <input id="pw" type="password" autocomplete="current-password" required>
+  <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
   <label class="rem"><input id="rm" type="checkbox" checked> Remember on this device</label>
   <button type="submit" id="go">Open</button>
   <p id="msg" role="status"></p>
@@ -71,27 +71,32 @@ const shell = (payload) => `<!DOCTYPE html>
 <script id="payload" type="application/json">${JSON.stringify(payload)}</script>
 <script>
 {
+  if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { location.replace("https:" + location.href.slice(5)); }
   const P = JSON.parse(document.getElementById("payload").textContent);
+  const norm = (pw) => String(pw).trim().toLowerCase();
+  const canUnlock = !!(window.crypto && crypto.subtle);
   const KEY = "npffa-mastery-pass";
   const u8 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   async function open(pw) {
-    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(pw)), "PBKDF2", false, ["deriveKey"]);
     const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: u8(P.s), iterations: P.n, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
     return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u8(P.i) }, key, u8(P.d)));
   }
   const show = (html) => { document.open(); document.write(html); document.close(); };
   const f = document.getElementById("f"), msg = document.getElementById("msg");
   let saved = null; try { saved = localStorage.getItem(KEY) || sessionStorage.getItem(KEY); } catch (e) {}
-  if (saved) { msg.textContent = "Opening..."; open(saved).then(show).catch(() => { msg.textContent = ""; try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} }); }
+  if (!canUnlock) { msg.textContent = "This browser cannot open the page. Make sure the address starts with https://, or try Chrome, Edge, or Safari."; }
+  if (saved && canUnlock) { msg.textContent = "Opening..."; open(saved).then(show).catch(() => { msg.textContent = ""; try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} }); }
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const pw = document.getElementById("pw").value, remember = document.getElementById("rm").checked;
+    if (!canUnlock) { msg.textContent = "This browser cannot open the page. Make sure the address starts with https://, or try Chrome, Edge, or Safari."; return; }
     msg.textContent = "Checking...";
     try {
       const html = await open(pw);
       try { (remember ? localStorage : sessionStorage).setItem(KEY, pw); } catch (e2) {}
       show(html);
-    } catch (err) { msg.textContent = "That password is not right. Check capital letters and try again."; }
+    } catch (err) { msg.textContent = (err && err.name === "OperationError") ? "That password is not right. Check the spelling and try again." : "Something went wrong opening the page. Reload and try again, or try a different browser."; }
   });
 }
 </script>
