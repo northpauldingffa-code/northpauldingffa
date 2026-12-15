@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Crew | Module 7 Review</title>
+<style>
+:root{--red:#6B3226;--green:#3C6255;--tan:#D9C4A3;--cream:#F3ECE1;--ink:#2B2118;--muted:#6E6255;--gold:#C47A2C;--ok:#2F7A4A;--bad:#A33A2A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.4}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--red);margin:.2em 0 .4em}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:14px}
+.kicker{font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--green);text-transform:uppercase}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:2px solid var(--tan);border-radius:8px;background:#fff}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;background:var(--green);color:#fff}
+button.alt{background:var(--red)}
+button.ghost{background:transparent;color:var(--green);text-decoration:underline;padding:4px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{background:var(--green);color:#fff;border-radius:20px;padding:6px 12px;font-size:14px;font-weight:700}
+.pill.gold{background:var(--gold)}.pill.red{background:var(--red)}
+.opt{display:block;width:100%;text-align:left;background:var(--cream);color:var(--ink);border:2px solid var(--tan);margin:8px 0;font-weight:400}
+.opt.sel{border-color:var(--green);background:#E3ECE7}
+.opt.right{border-color:var(--ok);background:#E1F0E6}
+.opt.wrong{border-color:var(--bad);background:#F6E1DC}
+.fb{border-radius:8px;padding:12px;margin-top:10px}
+.fb.ok{background:#E1F0E6;border-left:0}.fb.no{background:#F6E1DC}
+.fb .pg{color:var(--muted);font-style:italic}
+.err{color:var(--bad);font-weight:700;min-height:1.2em}
+.day{display:flex;gap:6px;margin-bottom:10px}
+.day span{flex:1;height:8px;border-radius:4px;background:var(--tan)}
+.day span.done{background:var(--green)}.day span.now{background:var(--gold)}
+.hidden{display:none!important}
+.fbox{background:#F3ECE1;border-left:6px solid #C47A2C;border-radius:8px;padding:10px 12px;margin:6px 0 10px;font-size:1.02rem;line-height:1.4}.qpic{width:100%;max-width:380px;margin:4px auto 8px;background:#fff;border:2px solid var(--tan);border-radius:12px;padding:6px}.qpic svg{width:100%;height:auto;display:block;max-height:240px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:1px solid var(--tan);padding:6px;text-align:left}
+th{background:var(--green);color:#fff}
+.cert{border:6px double var(--green);text-align:center}
+.cert .big{font-size:42px;font-family:Cambria,Georgia,serif;color:var(--red);font-weight:700}
+.code{font-family:"Courier New",monospace;font-size:28px;letter-spacing:.1em;background:var(--cream);display:inline-block;padding:6px 14px;border-radius:8px}
+.small{font-size:14px;color:var(--muted)}
+.story{background:var(--green);color:#fff}
+.story h2{color:#fff}
+@media print{body{background:#fff}.noprint{display:none!important}.cert{box-shadow:none;border-color:#000}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- START -->
+<section id="start">
+  <div class="card story">
+    <div class="kicker" style="color:var(--tan)">Module 7 Review Game</div>
+    <h1 style="color:#fff">Install Crew</h1>
+    <p>You just joined a landscape install crew. Get through one week: plant a tree, build the beds, pick the grass, build a lawn, and calibrate the spreader before the rain. Every math problem shows its formula, so all you need is a calculator and scratch paper. Every right call is a job done right. Every wrong one is a callback.</p>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div><label for="first">First name</label><input id="first" autocomplete="given-name"></div>
+      <div><label for="last">Last name</label><input id="last" autocomplete="family-name"></div>
+    </div>
+    <label for="period">Class period</label>
+    <select id="period"><option value="">Choose...</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+    <p class="err" id="startErr"></p>
+    <button id="go">Clock in</button>
+    <p class="small" id="best"></p>
+    <p class="small"><i>Landscaping Principles and Practices</i> Chapters 20 to 22, plus the Module 7 slides. Keep your Installation and Turf Math Card handy. All drawings in this game are original. Keep your textbook and guided notes handy.</p>
+    <button class="ghost noprint" id="teacherLink">Teacher check</button>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="hidden">
+  <div class="hud">
+    <span class="pill" id="hudDay">Monday</span>
+    <span class="pill gold" id="hudMoney">$0</span>
+    <span class="pill red" id="hudInc">Callbacks: 0</span>
+    <span class="pill" id="hudQ">1 of 28</span>
+  </div>
+  <div class="day" id="dayBar"></div>
+  <div class="card" id="intro"></div>
+  <div class="card" id="qcard">
+    <div class="kicker" id="qtopic"></div>
+    <h3 id="qtext"></h3>
+    <div id="qpic" class="qpic hidden"></div>
+    <div id="fbox" class="fbox hidden"></div>
+    <div id="opts"></div>
+    <div id="numwrap" class="hidden"><input id="numIn" inputmode="decimal" placeholder="Type your answer (numbers only)"></div>
+    <button id="submit" disabled>Lock it in</button>
+    <div id="fb" class="fb hidden"></div>
+    <button id="next" class="hidden alt">Next</button>
+  </div>
+</section>
+
+<!-- CERT -->
+<section id="done" class="hidden">
+  <div class="card cert" id="certCard">
+    <div class="kicker">Module 7: Installation and Turf</div>
+    <h2>Install Crew Certificate</h2>
+    <p id="cName" style="font-size:24px;font-weight:700;margin:6px 0"></p>
+    <p id="cPeriod"></p>
+    <div class="big" id="cPct"></div>
+    <p id="cRight"></p>
+    <p id="cRank" style="font-weight:700;color:var(--green);font-size:20px"></p>
+    <p id="cMoney"></p>
+    <p id="cTime"></p>
+    <p>Completion code</p>
+    <div class="code" id="cCode"></div>
+    <h3 style="margin-top:18px">Day by day</h3>
+    <table id="cTable"></table>
+    <p id="cReview" class="small"></p>
+    <p class="small" style="font-weight:700;color:var(--red)">Take a screenshot of this whole certificate and upload it to the Canvas assignment.</p>
+  </div>
+  <div class="row noprint">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button class="alt" id="again">Play again</button>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section id="teacher" class="hidden noprint">
+  <div class="card">
+    <h2>Teacher Check</h2>
+    <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric">
+    <button id="pinGo">Unlock</button>
+    <p class="err" id="pinErr"></p>
+    <div id="checker" class="hidden">
+      <p class="small">Type the values exactly as they appear on the student's certificate.</p>
+      <div class="row"><div><label>First name</label><input id="tFirst"></div><div><label>Last name</label><input id="tLast"></div></div>
+      <div class="row"><div><label>Period</label><input id="tPeriod"></div><div><label>Percent (number only)</label><input id="tPct" inputmode="numeric"></div></div>
+      <div class="row"><div><label>Date (YYYY-MM-DD)</label><input id="tDate"></div><div><label>Minutes played</label><input id="tMin" inputmode="numeric"></div></div>
+      <label>Completion code</label><input id="tCode">
+      <button id="tCheck">Check code</button>
+      <p id="tResult" style="font-weight:700"></p>
+    </div>
+    <button class="ghost" id="tBack">Back to start</button>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var TEACHER_PIN = "0545";
+var SALT = "NPFFA-M7-install-2027";
+var STORE = "npffa_m7_install_best";
+var PER_DAY = 5;
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+// Each item: q (string or array of wordings), a (answer), w (wrong options), why, pg. Optional multi:true with a as array. Optional gen() for math.
+
+
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(a,b,s){s=s||1;var n=Math.floor((b-a)/s)+1;return a+s*Math.floor(Math.random()*n);}
+function r2(x){return Math.round((x+1e-9)*100)/100;}
+function fmt(x){return x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function n2(x){return x.toLocaleString("en-US",{maximumFractionDigits:2});}
+function sh(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+// ---- original drawings ----
+var INK="#2B2118",ST="#3C6255",TXT='font-family="Calibri,Segoe UI,Roboto,Arial,sans-serif" font-size="15" font-weight="bold" fill="#6B3226"';
+function lab(x,y,t,a){return '<text x="'+x+'" y="'+y+'" '+TXT+' text-anchor="'+(a||"middle")+'">'+t+'</text>';}
+function pitSvg(b){return '<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="60" width="300" height="130" fill="#B98B5E"/><path d="M40 60 V150 H260 V60 Z" fill="#7A5A44" stroke="'+INK+'" stroke-dasharray="6 5"/>'+
+ '<rect x="146" y="10" width="8" height="60" fill="#6B4F3A"/><ellipse cx="150" cy="105" rx="45" ry="42" fill="#D9C4A3" stroke="'+ST+'" stroke-width="3"/>'+lab(150,110,"ball "+b+" in")+lab(150,178,"pit width = ?")+'<line x1="40" y1="165" x2="260" y2="165" stroke="#C47A2C" stroke-width="3"/></svg>';}
+function lawnSvg(L,W){return '<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg"><rect x="50" y="30" width="200" height="120" fill="#A8C98A" stroke="'+ST+'" stroke-width="3"/>'+lab(150,95,"new lawn")+lab(150,172,L+" ft")+lab(262,95,W+" ft","start")+'</svg>';}
+function hopSvg(left){return '<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg"><path d="M90 30 H210 L190 110 H110 Z" fill="#F3ECE1" stroke="'+ST+'" stroke-width="3"/><circle cx="110" cy="150" r="22" fill="#2B2118"/><circle cx="190" cy="150" r="22" fill="#2B2118"/><line x1="150" y1="110" x2="150" y2="140" stroke="'+INK+'" stroke-width="4"/>'+
+ lab(150,62,"started: 5 lb")+lab(150,88,"left: "+left+" lb")+'</svg>';}
+function mk(q,a,f,why,pg,o){o=o||{};return {q:q,a:a,num:true,unit:o.unit||"",f:f,why:why,pg:pg,svg:o.svg,tol:o.tol||Math.max(0.02,Math.abs(a)*0.005)};}
+// ---- tables ----
+var LIME={"4.0":[90,172,217],"4.5":[82,157,202],"5.0":[67,127,150],"5.5":[52,97,120],"6.0":[20,35,60]},TEX=["sandy","loam","clay or silt"];
+var BULB=[["Tulips","4 to 5 inches","6 to 8 inches"],["Daffodil","4 to 5 inches","6 to 8 inches"],["Crocus","3 inches","2 to 4 inches"],["Gladiolus","3 to 4 inches","6 to 8 inches"],["Dahlia","5 to 6 inches","2 to 3 feet"],["Hyacinths","4 to 6 inches depending on size","6 to 8 inches"],["Lilies","Two to three times the thickness of the bulb","1 foot"],["Anemones","2 inches","12 inches"],["Elephant ears","Just below the soil surface","As desired for effect"],["Amaryllis","Leave the upper 1/3 of the bulb exposed","One bulb per pot"]];
+var GRASS=[["Bermudagrass","Warm","Plugging or seeded at 1 to 1 1/2 lb"],["Zoysiagrass (Japanese)","Warm","Plugging"],["St. Augustinegrass","Warm","Sprigging"],["Centipedegrass","Warm","Seeded at 1/4 to 1/2 lb"],["Bahiagrass","Warm","Seeded at 6 to 8 lb"],["Kentucky bluegrass","Cool","Seeded at 1 to 2 lb"],["Tall fescue","Cool","Seeded at 4 to 8 lb"],["Perennial ryegrass","Cool","Seeded at 4 to 8 lb"],["Creeping red fescue","Cool","Seeded at 3 to 5 lb"]];
+// ---- numeric items ----
+function pitItem(){var b=rnd([18,24,30,36,40]),c=Math.random()<0.4;var m=c?3:2;return mk("A B&B tree has a "+b+"-inch soil ball."+(c?" The site is compacted by construction equipment.":"")+" What is the minimum pit width?",b*m,"Pit width = ball width × "+m+(c?"  (compacted site: 3 times)":"  (at least twice the ball)"),b+" × "+m+" = "+(b*m)+" inches.","p. 268",{unit:"in",svg:pitSvg(b)});}
+function limeItem(){var ph=rnd(Object.keys(LIME)),k=ri(0,2),L=rnd([40,50,60,80,100]),W=rnd([20,25,30,40,50]),sf=L*W,rate=LIME[ph][k],v=r2(rate*sf/1000);
+ return mk("New lawn, "+TEX[k]+" soil, pH "+ph+". How many pounds of dolomitic limestone? (Table 22-1 rate shown in the formula.)",v,"Table 22-1: "+TEX[k]+" at pH "+ph+" = "+rate+" lb per 1,000 SF.  Lime = rate × (L × W ÷ 1,000)",L+" × "+W+" = "+sf.toLocaleString()+" SF. "+rate+" × "+(sf/1000)+" = "+n2(v)+" lb.","p. 293, Table 22-1",{unit:"lb",svg:lawnSvg(L,W)});}
+function limeLook(){var ph=rnd(Object.keys(LIME)),k=ri(0,2),v=LIME[ph][k];var row=Object.keys(LIME).map(function(p){return "pH "+p+": "+LIME[p][k];}).join(", ");
+ return mk("Use Table 22-1. How many pounds of dolomitic limestone per 1,000 sq ft for a "+TEX[k]+" soil at pH "+ph+"?",v,"Table 22-1, "+TEX[k]+" column: "+row+" lb","Find pH "+ph+" and the "+TEX[k]+" column: "+v+" lb.","p. 293, Table 22-1",{unit:"lb"});}
+function seedItem(){var g=rnd([["Kentucky bluegrass",2],["tall fescue",6],["tall fescue",8],["perennial ryegrass",6],["Bermudagrass",1.5]]),L=rnd([40,50,60,80]),W=rnd([20,25,30,40,50]),sf=L*W,v=r2(g[1]*sf/1000);
+ return mk("You will seed "+g[0]+" at "+g[1]+" lb per 1,000 sq ft. How many pounds of seed for this lawn?",v,"Seed = rate per 1,000 SF × (L × W ÷ 1,000)",L+" × "+W+" = "+sf.toLocaleString()+" SF. "+g[1]+" × "+(sf/1000)+" = "+n2(v)+" lb.","Table 21-2; Math Card",{unit:"lb",svg:lawnSvg(L,W)});}
+function bagItem(){var bw=rnd([40,50]),need=ri(60,480),v=Math.ceil(need/bw);return mk("You need "+need+" lb of lime. Bags weigh "+bw+" lb. How many bags?",v,"Bags = pounds needed ÷ pounds per bag, then round UP",need+" ÷ "+bw+" = "+n2(r2(need/bw))+", round up to "+v+" bags.","Math Card",{unit:"bags"});}
+function sprItem(){var left=r2(ri(30,46)/10),ap=r2(5-left);if(Math.random()<0.5)return mk("Calibration test: the spreader started with 5 lb and covered 100 sq ft. How many pounds went down?",ap,"Pounds applied per 100 SF = 5 lb - pounds left","5 - "+left+" = "+n2(ap)+" lb per 100 sq ft.","p. 295",{unit:"lb",svg:hopSvg(left)});
+ return mk("Calibration test: 5 lb started, "+left+" lb left after 100 sq ft. What rate is that per 1,000 sq ft?",r2(ap*10),"Lb per 100 SF = 5 - lb left.  Lb per 1,000 SF = lb per 100 SF × 10","5 - "+left+" = "+n2(ap)+" lb per 100 sq ft. × 10 = "+n2(r2(ap*10))+" lb per 1,000 sq ft.","p. 295",{unit:"lb",svg:hopSvg(left)});}
+function fallItem(){var L=rnd([100,150,200,250,300,400]),v=r2(L/100*6);return mk("A flat lawn runs "+L+" feet from the house to the street. What is the minimum fall (in inches) it needs to drain?",v,"Minimum fall = 6 inches for every 100 feet.  Fall = (length ÷ 100) × 6",L+" ÷ 100 = "+(L/100)+". × 6 = "+n2(v)+" inches.","p. 291",{unit:"in"});}
+function mixItem(){var m=rnd([["A",[12.76,6.00]],["B",[38.03,34.82]],["C",[44.30,36.00,13.54]]]),v=r2(m[1].reduce(function(a,b){return a+b;},0));
+ return mk("Table 21-3, Mixture "+m[0]+": the fine-textured grasses are "+m[1].map(function(x){return x.toFixed(2)+"%";}).join(" + ")+". What percent of the bag is fine-textured grass?",v,"Add the fine-textured percentages",m[1].map(function(x){return x.toFixed(2);}).join(" + ")+" = "+v.toFixed(2)+"%.","p. 286, Table 21-3",{unit:"%"});}
+// ---- generated multiple choice ----
+function bulbMC(){var b=rnd(BULB),depth=Math.random()<0.5;var col=depth?1:2;var w=sh(BULB.filter(function(x){return x[col]!==b[col];}).map(function(x){return x[col];})).filter(function(v,i,a){return a.indexOf(v)===i;}).slice(0,3);
+ return {q:[depth?"Table 20-1: how deep (to the top of the bulb) do you plant "+b[0].toLowerCase()+"?":"Table 20-1: how far apart do you space "+b[0].toLowerCase()+"?"],a:b[col],w:w,why:b[0]+": depth "+b[1]+", spacing "+b[2]+".",pg:"p. 273, Table 20-1"};}
+function grassMC(){var g=rnd(GRASS);if(Math.random()<0.5){var w=sh(GRASS.filter(function(x){return x[2]!==g[2];}).map(function(x){return x[2];})).filter(function(v,i,a){return a.indexOf(v)===i;}).slice(0,3);
+ return {q:["Table 21-2: how is "+g[0]+" usually established?"],a:g[2],w:w,why:g[0]+" is a "+g[1].toLowerCase()+"-season grass: "+g[2]+" (lb per 1,000 sq ft).",pg:"Table 21-2"};}
+ var warm=g[1]==="Warm";return {q:["Is "+g[0]+" a warm-season or cool-season grass, and when should it be planted?"],a:warm?"Warm-season; plant in spring":"Cool-season; plant in early fall",w:[warm?"Cool-season; plant in early fall":"Warm-season; plant in spring","Warm-season; plant in late fall","Cool-season; plant in midsummer"],why:"Warm-season grasses grow best at 80 to 95°F and go in just before summer; cool-season grasses grow best at 60 to 75°F and go in early fall or very early spring.",pg:"Table 21-2; p. 291"};}
+
+var BANK={
+ plant:[
+  {q:["For most plants, the best time to transplant is:"],a:"Early autumn",w:["Midsummer","Late winter","Any time"],why:"Roots keep growing in unfrozen soil while tops go dormant. Early spring is second best.",pg:"p. 265"},
+  {q:["What is usually the best backfill for a planting pit?"],a:"The existing soil dug from the pit",w:["Pure potting mix","Pure sand","Bagged topsoil only"],why:"Roots must grow out into the site soil, not stay in a pit of rich mix.",pg:"p. 265"},
+  {q:["Roots circling inside a pot are called:"],a:"Potbound",w:["Butterflied","Guyed","Girdled bark"],why:"Unwind them or cut vertically every 2 inches.",pg:"p. 266"},
+  {q:["What must ALWAYS come off a balled and burlapped tree?"],a:"Non-biodegradable rope or twine",w:["All of the soil ball","Natural burlap","The root flare"],why:"Twine left around the trunk can girdle and kill the plant.",pg:"p. 267"},
+  {q:["The root flare should be:"],a:"At grade level",w:["6 inches below grade","Covered with mulch","Under the backfill"],why:"A buried flare can suffocate the plant; in heavy clay set it 3 to 5 inches high.",pg:"p. 268"},
+  {q:["A tree 5 feet tall with a 3/4-inch caliper needs:"],a:"No staking",w:["Three stakes","Two guy wires","A deadman anchor"],why:"Trees 6 ft or less, or under 1 inch caliper, do not need staking.",pg:"p. 269"},
+  {q:["A single stake goes on which side of a tree?"],a:"The upwind side",w:["The downwind side","The sunny side","The street side"],why:"It keeps the prevailing wind from pushing the tree off center.",pg:"p. 270"},
+  {q:["Guying anchors are driven at what angle?"],a:"45 degrees, pointed toward the tree",w:["Straight down","45 degrees, pointed away","Flat on the ground"],why:"Pointed away, they can work loose.",pg:"pp. 270 to 271"},
+  {q:["When should stakes and guy wires come off?"],a:"After one year",w:["After one week","Never","After five years"],why:"Leaving them on causes injury and girdling.",pg:"p. 271"},
+  {q:["Mulch around a new tree should be pulled back from the root flare at least:"],a:"3 inches",w:["0 inches","1 foot","3 feet"],why:"Thick mulch on the flare robs the roots of oxygen.",pg:"p. 269, Fig. 20-6"}],
+ bed:[
+  {q:["Which pots can stay on when planting bedding plants?"],a:"Peat pots, with the rim buried",w:["Plastic pots","Clay pots","Any pot"],why:"An exposed rim wicks water away.",pg:"p. 271"},
+  {q:["Groundcovers fill in fastest when planted in:"],a:"A staggered pattern",w:["Straight square rows","One clump","A single line"],why:"Fig. 20-12.",pg:"p. 272"},
+  {q:["Bulbs go in the ground:"],a:"Base down, nose up",w:["Nose down","On their side","Any direction"],why:"Fig. 20-13.",pg:"p. 272"},
+  {q:["Hardy bulbs that bloom in spring are planted in:"],a:"The fall",w:["The spring","Midsummer","Winter only"],why:"Tender summer bulbs go in the spring.",pg:"p. 265"},
+  {q:["To control weeds, mulch must be how deep?"],a:"3 to 4 inches",w:["1/2 inch","10 to 12 inches","It doesn't matter"],why:"A shallow layer lets light through.",pg:"p. 274"},
+  {q:["Weed-barrier fabric is a poor choice:"],a:"On slopes",w:["On flat beds","Under 1 to 2 inches of mulch","Around a single tree"],why:"Rain washes mulch off the fabric; it can also drown roots in heavy clay.",pg:"p. 274"},
+  {q:["Which mulch can be thrown by a mower blade?"],a:"Crushed stone",w:["Pine needles","Shredded bark","Peat moss"],why:"Inorganic mulches are a mower hazard (Table 20-2).",pg:"p. 274"},
+  {q:["Antitranspirants work by:"],a:"Reducing water lost through the leaves",w:["Adding nitrogen","Killing weeds","Raising pH"],why:"Spray the underside of the leaves, where most stomata are.",pg:"p. 274"}],
+ grass:[
+  {q:["Cool-season grasses grow best at daytime temperatures of:"],a:"60 to 75°F",w:["80 to 95°F","40 to 50°F","100°F or more"],why:"Warm-season grasses like 80 to 95°F.",pg:"p. 279"},
+  {q:["A grass that spreads by underground stems is:"],a:"Rhizomatous",w:["Stoloniferous","Bunch-type","Annual"],why:"Stolons run above ground.",pg:"p. 278"},
+  {q:["Grass texture describes:"],a:"The width of the leaf blade",w:["The color","The root depth","The seed size only"],why:"Wider blade = coarser texture.",pg:"p. 278"},
+  {q:["A pound of fine Kentucky bluegrass seed plants about how much area?"],a:"500 square feet",w:["166 square feet","50 square feet","5,000 square feet"],why:"Tall fescue plants only 166 sq ft per pound.",pg:"p. 278"},
+  {q:["Paulding County falls in which grass region on Figure 21-3?"],a:"Region 2",w:["Region 1","Region 4","Region 6"],why:"Bermuda and zoysia; tall fescue in some northern parts. The NE Georgia mountains act like Region 1.",pg:"p. 280"},
+  {q:["A cabin lawn near Blue Ridge in the mountains would do best with:"],a:"A cool-season grass like Kentucky bluegrass or fescue",w:["Bahiagrass","Centipedegrass","St. Augustinegrass"],why:"The mountains act like Region 1, where cool-season grasses fit.",pg:"Fig. 21-3; Table 21-2"},
+  {q:["Which grass in Table 21-2 is used for quick, temporary lawns and winter color?"],a:"Annual ryegrass",w:["Bermudagrass","Centipedegrass","Zoysiagrass"],why:"It does not come back the next year.",pg:"Table 21-2"},
+  {q:["What does percent germination on a seed label tell you?"],a:"How much pure seed sprouted on the test date",w:["How much weed seed is in the bag","How heavy the bag is","How many grasses are mixed"],why:"Older test dates mean lower germination.",pg:"p. 286"},
+  {q:["A blend is:"],a:"Two or more varieties of ONE species",w:["Two or more species","A single variety","Seed plus fertilizer"],why:"A mixture combines two or more species.",pg:"p. 287"},
+  {q:["Which Table 21-3 mixture is most likely to be sparse in its second year?"],a:"Mixture A",w:["Mixture B","Mixture C","All the same"],why:"Over half of A is annual ryegrass, which does not come back.",pg:"pp. 286 to 288"}],
+ lawn:[
+  {q:["The most common and least expensive way to start a lawn is:"],a:"Seeding",w:["Sodding","Plugging","Sprigging"],why:"It takes the longest to establish.",pg:"p. 289"},
+  {q:["A sprayer that applies seed, water, fertilizer, and mulch at once is a:"],a:"Hydroseeder",w:["Drop spreader","Sod cutter","Cultipacker"],why:"Used on large sites.",pg:"p. 290"},
+  {q:["Which method gives an instant lawn on a slope where seed would wash away?"],a:"Sodding",w:["Seeding","Stolonizing","Plugging"],why:"Sod is costlier but immediate.",pg:"p. 290"},
+  {q:["Drainage tile for a lawn is usually set:"],a:"18 to 24 inches deep, about 15 feet apart",w:["2 inches deep, 1 foot apart","10 feet deep","On top of the soil"],why:"4-inch tile runs to a 6 to 8 inch main.",pg:"p. 291"},
+  {q:["Most turfgrasses grow best at a soil pH of:"],a:"6.5 to 7.0",w:["4.0 to 5.0","8.0 to 9.0","Below 4.0"],why:"Add dolomitic limestone if it is too acidic.",pg:"p. 292"},
+  {q:["When seeding, the second half of the seed is sown:"],a:"At a 90-degree angle to the first half",w:["In the same direction","Only along the edges","A month later"],why:"Fig. 22-6: it spreads evenly.",pg:"p. 293"},
+  {q:["When laying sod you should:"],a:"Stagger the seams and never stretch it",w:["Line up all the ends","Stretch it to fit","Lay it on dry dust"],why:"Stretched sod shrinks and leaves gaps.",pg:"p. 294"},
+  {q:["When should a new lawn get its first mowing?"],a:"At 2 1/2 to 3 inches tall",w:["At 1 inch tall","At 6 inches tall","Not the first year"],why:"Cut back to 1 1/4 to 1 1/2 inches.",pg:"p. 294"},
+  {q:["To calibrate a spreader, start with exactly:"],a:"5 pounds over 100 square feet",w:["50 pounds over 1 acre","1 pound over 10 square feet","Any amount"],why:"Weigh what is left and subtract.",pg:"p. 295"}],
+ erosion:[
+  {q:["A silt fence works by:"],a:"Making water pond and drop its sediment",w:["Stopping all water","Adding fertilizer","Holding mulch on fabric"],why:"It must be partly buried or water runs under it.",pg:"slides; Plaster p. 425"},
+  {q:["Long rolls of straw or coconut fiber laid across a slope are:"],a:"Wattles",w:["Deadmen","Sprigs","Plugs"],why:"They slow water and break up long slopes.",pg:"slides; Plaster p. 425"},
+  {q:["Rip-rap stone is an example of:"],a:"Hard armoring",w:["Soft armoring","Hydromulching","Mulching a bed"],why:"Blankets, straw, and plants are soft armoring.",pg:"slides; Plaster p. 425"},
+  {q:["The first principle of erosion control is to:"],a:"Keep disturbed areas small",w:["Strip the whole site at once","Wait for rain","Add more sand"],why:"Disturb only the area being built on.",pg:"slides; Plaster p. 424"},
+  {q:["On a seeded slope that was not hydroseeded, the book recommends:"],a:"Erosion netting over the mulched seed",w:["Weed-barrier fabric","Crushed stone","Nothing"],why:"Fig. 22-7.",pg:"p. 293"},
+  {q:["Straw mulch at 2 tons per acre cuts the bare-soil erosion factor from 1.0 to about:"],a:"0.06",w:["0.90","2.0","1.5"],why:"Mulch protects soil from raindrop impact.",pg:"slides; Plaster Fig. 19-11"}]};
+function mc(bank,n){return sh(BANK[bank]).slice(0,n||1);}
+var DAYS=[
+ {name:"Monday",title:"Plant the Tree",topic:"Timing, root balls, pits, staking (Ch. 20)",intro:"A B&B maple and two container shrubs are on the truck. Get them in the ground right.",gen:function(){return [pitItem(),pitItem()].concat(mc("plant",4));}},
+ {name:"Tuesday",title:"Beds and Bulbs",topic:"Groundcovers, bulbs, mulch (Ch. 20)",intro:"Install the beds out front: groundcover, a bulb border, and mulch.",gen:function(){return [bulbMC(),bulbMC()].concat(mc("bed",3));}},
+ {name:"Wednesday",title:"Pick the Grass",topic:"Turfgrass types, regions, seed labels (Ch. 21)",intro:"One job is in Dallas and one is up near Blue Ridge. Pick the right grass for each.",gen:function(){return [grassMC(),grassMC(),mixItem()].concat(mc("grass",3));}},
+ {name:"Thursday",title:"Build the Lawn",topic:"Lime, seed, drainage, bags (Ch. 22)",intro:"Grade it, lime it, seed it. Every number shows its formula.",gen:function(){return [limeLook(),limeItem(),seedItem(),bagItem(),fallItem()].concat(mc("lawn",2));}},
+ {name:"Friday",title:"Spreader and Silt Fence",topic:"Calibration and erosion control (Ch. 22, slides)",intro:"Calibrate the spreader, then keep the soil on the job site before it rains.",gen:function(){return [sprItem(),sprItem()].concat(mc("erosion",3));}}];
+
+// state
+var S = null;
+function bestText(){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");return b?("Best score on this device: "+b.pct+"% ("+b.name+")"):"";}catch(e){return "";}}
+function saveBest(pct,name){try{var b=JSON.parse(localStorage.getItem(STORE)||"null");if(!b||pct>b.pct)localStorage.setItem(STORE,JSON.stringify({pct:pct,name:name}));}catch(e){}}
+$("best").textContent=bestText();
+
+function show(id){["start","play","done","teacher"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+
+function build(){
+  var qs=[];
+  DAYS.forEach(function(d,di){d.gen().forEach(function(it){var item;
+    if(it.num)item={q:it.q,a:it.a,num:true,unit:it.unit,why:it.why,pg:it.pg,f:it.f,tol:it.tol,svg:it.svg};
+    else item={q:Array.isArray(it.q)?pick(it.q):it.q,a:it.a,opts:shuffle([it.a].concat(it.w)),why:it.why,pg:it.pg,svg:it.svg};
+    item.day=di;qs.push(item);});});
+  return qs;
+}
+
+$("go").onclick=function(){
+  var f=$("first").value.trim(),l=$("last").value.trim(),p=$("period").value;
+  if(!f||!l){$("startErr").textContent="Type your first and last name.";return;}
+  if(!p){$("startErr").textContent="Choose your class period.";return;}
+  $("startErr").textContent="";
+  S={first:f,last:l,period:p,qs:build(),i:0,right:0,money:0,inc:0,byDay:[0,0,0,0,0],start:Date.now(),sel:[]};
+  show("play");render();
+};
+
+function render(){
+  var it=S.qs[S.i],d=DAYS[it.day];
+  $("hudDay").textContent=d.name+": "+d.title;
+  $("hudMoney").textContent="$"+S.money.toLocaleString();
+  $("hudInc").textContent="Callbacks: "+S.inc;
+  $("hudQ").textContent=(S.i+1)+" of "+S.qs.length;
+  $("dayBar").innerHTML=DAYS.map(function(_,k){return '<span class="'+(k<it.day?"done":k===it.day?"now":"")+'"></span>';}).join("");
+  var first=(S.i===0||S.qs[S.i-1].day!==it.day);
+  $("intro").classList.toggle("hidden",!first);
+  if(first)$("intro").innerHTML='<div class="kicker">'+esc(d.name)+'</div><h2>'+esc(d.title)+'</h2><p>'+esc(d.intro)+'</p>';
+  $("qtopic").textContent=d.topic;
+  $("qtext").textContent=it.q+(it.multi?" (Choose all that apply.)":"");
+  S.sel=[];
+  $("fb").classList.add("hidden");$("next").classList.add("hidden");$("submit").classList.remove("hidden");$("submit").disabled=true;
+  $("fbox").innerHTML=it.f?'<b>Formula:</b> '+esc(it.f):"";$("fbox").classList.toggle("hidden",!it.f);
+  if(it.num){$("qpic").innerHTML=it.svg||"";$("qpic").classList.toggle("hidden",!it.svg);$("opts").innerHTML="";$("numwrap").classList.remove("hidden");$("numIn").value="";$("numIn").disabled=false;$("numIn").focus();}
+  else{
+    $("numwrap").classList.add("hidden");
+    $("qpic").innerHTML=it.svg||"";$("qpic").classList.toggle("hidden",!it.svg);
+    $("opts").innerHTML=it.opts.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>';}).join("");
+    Array.prototype.forEach.call($("opts").children,function(b){b.onclick=function(){
+      var k=+b.dataset.k;
+      if(it.multi){var x=S.sel.indexOf(k);if(x>=0)S.sel.splice(x,1);else S.sel.push(k);}
+      else S.sel=[k];
+      Array.prototype.forEach.call($("opts").children,function(c){c.classList.toggle("sel",S.sel.indexOf(+c.dataset.k)>=0);});
+      $("submit").disabled=S.sel.length===0;
+    };});
+  }
+}
+$("numIn").oninput=function(){$("submit").disabled=$("numIn").value.trim()==="";};
+$("numIn").onkeydown=function(e){if(e.key==="Enter"&&!$("submit").disabled)$("submit").click();};
+
+$("submit").onclick=function(){
+  var it=S.qs[S.i],ok;
+  if(it.num){var v=parseFloat($("numIn").value.replace(/[$,\s]/g,""));ok=!isNaN(v)&&Math.abs(v-it.a)<=(it.tol||0.01)+1e-9;$("numIn").disabled=true;}
+  else if(it.multi){var chosen=S.sel.map(function(k){return it.opts[k];});ok=chosen.length===it.a.length&&it.a.every(function(a){return chosen.indexOf(a)>=0;});}
+  else ok=it.opts[S.sel[0]]===it.a;
+  if(!it.num)Array.prototype.forEach.call($("opts").children,function(c){var o=it.opts[+c.dataset.k];var isA=it.multi?it.a.indexOf(o)>=0:o===it.a;
+    if(isA)c.classList.add("right");else if(S.sel.indexOf(+c.dataset.k)>=0)c.classList.add("wrong");c.disabled=true;});
+  if(ok){S.right++;S.money+=500;S.byDay[it.day]++;}else{S.inc++;S.money=Math.max(0,S.money-200);}
+  var ans=it.num?(it.unit==="$"?"$"+fmt(it.a):n2(it.a)+(it.unit?" "+it.unit:"")):it.a;
+  $("fb").className="fb "+(ok?"ok":"no");
+  $("fb").innerHTML=(ok?"<b>Done right! +$500.</b> ":"<b>Callback. -$200.</b> Correct answer: <b>"+esc(ans)+"</b>. ")+esc(it.why)+' <span class="pg">('+esc(it.pg)+")</span>";
+  $("submit").classList.add("hidden");$("next").classList.remove("hidden");
+  $("next").textContent=S.i===S.qs.length-1?"See my certificate":"Next";
+  $("hudMoney").textContent="$"+S.money.toLocaleString();$("hudInc").textContent="Callbacks: "+S.inc;
+  $("next").focus();
+};
+$("next").onclick=function(){S.i++;if(S.i>=S.qs.length)finish();else render();};
+
+// code
+var ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"");}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function makeCode(first,last,period,pct,date,mins){
+  var key=SALT+"|"+norm(first)+norm(last)+"|"+norm(period)+"|"+pct+"|"+date+"|"+mins;
+  var h=fnv(key),h2=fnv(key+"#"),out="";
+  for(var i=0;i<6;i++){var src=i<3?h:h2;out+=ALPHA.charAt((src>>>(i%3*9))%ALPHA.length);}
+  return out.slice(0,3)+"-"+out.slice(3);
+}
+function pad(n){return (n<10?"0":"")+n;}
+function finish(){
+  var n=S.qs.length,pct=Math.round(S.right/n*100),now=new Date();
+  var mins=Math.max(1,Math.round((Date.now()-S.start)/60000));
+  var date=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+  var rank=pct>=90?"Crew Leader":pct>=80?"Lead Installer":pct>=70?"Installer":"Crew Trainee";
+  $("cName").textContent=S.first+" "+S.last;
+  $("cPeriod").textContent="Period "+S.period;
+  $("cPct").textContent=pct+"%";
+  $("cRight").textContent=S.right+" of "+n+" correct";
+  $("cRank").textContent=rank;
+  $("cMoney").textContent="Job pay earned: $"+S.money.toLocaleString()+"  •  Callbacks: "+S.inc;
+  $("cTime").textContent="Minutes played: "+mins+"  •  "+date+" "+pad(now.getHours())+":"+pad(now.getMinutes());
+  $("cCode").textContent=makeCode(S.first,S.last,S.period,pct,date,mins);
+  var per=[0,0,0,0,0];S.qs.forEach(function(q){per[q.day]++;});
+  $("cTable").innerHTML="<tr><th>Day</th><th>Topic</th><th>Score</th></tr>"+DAYS.map(function(d,k){return "<tr><td>"+d.name+"</td><td>"+esc(d.topic)+"</td><td>"+S.byDay[k]+" / "+per[k]+"</td></tr>";}).join("");
+  var weak=DAYS.filter(function(d,k){return S.byDay[k]/per[k]<0.8;}).map(function(d){return d.topic;});
+  $("cReview").textContent=weak.length?("Review before the quiz: "+weak.join("; ")+"."):"Great work. No day scored below 80%.";
+  saveBest(pct,S.first+" "+S.last);
+  show("done");
+}
+$("again").onclick=function(){$("best").textContent=bestText();show("start");};
+
+// teacher
+$("teacherLink").onclick=function(){show("teacher");$("pin").value="";$("checker").classList.add("hidden");};
+$("tBack").onclick=function(){show("start");};
+$("pinGo").onclick=function(){if($("pin").value===TEACHER_PIN){$("pinErr").textContent="";$("checker").classList.remove("hidden");}else $("pinErr").textContent="Wrong PIN.";};
+$("tCheck").onclick=function(){
+  var c=makeCode($("tFirst").value,$("tLast").value,$("tPeriod").value,parseInt($("tPct").value,10),$("tDate").value.trim(),parseInt($("tMin").value,10));
+  var typed=$("tCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+  var ok=typed===c.replace("-","");
+  $("tResult").textContent=ok?"MATCH: this certificate is genuine.":"NO MATCH. Expected "+c+" for those values. Check spelling, period, percent, date, and minutes.";
+  $("tResult").style.color=ok?"var(--ok)":"var(--bad)";
+};
+window.__crew={DAYS:DAYS,makeCode:makeCode,state:function(){return S;}};
+})();
+</script>
+</body>
+</html>
